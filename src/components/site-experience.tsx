@@ -201,7 +201,7 @@ export default function HomeExperience() {
                     <p>Play Group to Senior KG, with activity-based learning, discovery and values.</p>
                     <span className="text-link">Explore the School <ArrowUpRight size={14} /></span>
                   </div>
-                </Link>
+                </a>
               </Reveal>
             </div>
           </div>

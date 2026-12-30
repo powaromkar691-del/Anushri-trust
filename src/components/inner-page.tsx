@@ -25,15 +25,16 @@ function GalleryBrowser() {
   useEffect(() => {
     let mounted = true;
     async function loadApprovedMedia() {
-      if (!supabase) return;
-      const { data, error } = await supabase
+      const client = supabase;
+      if (!client) return;
+      const { data, error } = await client
         .from("gallery_assets")
         .select("id, storage_path, alt_text, caption, institution, media_type")
         .eq("approved_for_publication", true)
         .order("sort_order", { ascending: true });
       if (error || !data || !mounted) return;
       const assets: GalleryMedia[] = data.map((asset) => ({
-        src: supabase.storage.from("trust-gallery-public").getPublicUrl(asset.storage_path).data.publicUrl,
+        src: client.storage.from("trust-gallery-public").getPublicUrl(asset.storage_path).data.publicUrl,
         alt: asset.alt_text,
         category: asset.institution,
         label: asset.caption || asset.institution,
