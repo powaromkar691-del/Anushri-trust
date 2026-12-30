@@ -63,7 +63,7 @@ function IntroExperience({ onEnter }: { onEnter: () => void }) {
         <div className="intro-bottom">
           <p>Where every act of care becomes a chance to learn,<br className="intro-desktop-break" /> grow and shape a brighter tomorrow.</p>
           <button className="intro-enter" onClick={onEnter}>
-            <span>ENTER THE EXPERIENCE</span><ArrowUpRight size={16} />
+            <span>LET’S GO</span><ArrowUpRight size={16} />
           </button>
         </div>
       </div>
