@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, GraduationCap, HeartHandshake, Lightbulb, MapPin, Phone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, HeartHandshake, Lightbulb, Phone, X } from "lucide-react";
 import gsap from "gsap";
 import Navigation, { SiteFooter } from "./navigation";
 import BrandSceneLoader from "./brand-scene-loader";
@@ -41,7 +41,7 @@ function IntroExperience({ onEnter }: { onEnter: () => void }) {
         <div className="intro-overlay" />
         <div className="intro-grain" />
       </div>
-      <div className="intro-topline"><span>ANUSHRI CHARITABLE TRUST · SHAHUWADI</span><span>EST. 2025</span></div>
+      <div className="intro-topline"><span>ANUSHRI CHARITABLE TRUST · SHAHUWADI</span><span>EST. 2025 · DEMO PHOTOGRAPHY</span></div>
       <div className="intro-crest"><BrandSceneLoader /></div>
       <div className="intro-content">
         <div className="intro-brand">
@@ -97,7 +97,6 @@ function ImageLightbox({ image, onClose }: { image: (typeof demoImages)[number] 
 export default function HomeExperience() {
   const [entered, setEntered] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
   const currentImage = lightboxIndex === null ? null : demoImages[lightboxIndex];
@@ -183,6 +182,7 @@ export default function HomeExperience() {
               <Reveal>
                 <a className="institution-card" href="/academy">
                   <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1500&q=85" alt="Students studying together in a classroom" loading="lazy" />
+                  <span className="demo-photo-tag">Illustrative photograph</span>
                   <div className="institution-card-content">
                     <small>Malkapur · Standards 1–12</small>
                     <h3>Anushri Educational Academy</h3>

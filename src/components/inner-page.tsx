@@ -1,41 +1,79 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, CreditCard, MapPin, Phone, Smartphone, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, CreditCard, Phone, Smartphone, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Navigation, { SiteFooter } from "./navigation";
 import ContactForm from "./contact-form";
 import { academy, demoImages, pageContent, school, trust } from "@/lib/site-content";
-import { Reveal, SectionIntro } from "./ui-collection";
+import { supabase } from "@/lib/supabase";
+import { SectionIntro } from "./ui-collection";
+
+type GalleryMedia = {
+  src: string;
+  alt: string;
+  category: string;
+  label: string;
+  media_type: "image" | "video";
+};
 
 function GalleryBrowser() {
   const [filter, setFilter] = useState("All");
-  const [active, setActive] = useState<(typeof demoImages)[number] | null>(null);
-  const filters = ["All", "Learning", "Students", "School", "Early years"];
-  const images = filter === "All" ? demoImages : demoImages.filter((item) => item.category === filter);
+  const [active, setActive] = useState<GalleryMedia | null>(null);
+  const [liveItems, setLiveItems] = useState<GalleryMedia[]>([]);
+  useEffect(() => {
+    let mounted = true;
+    async function loadApprovedMedia() {
+      if (!supabase) return;
+      const { data, error } = await supabase
+        .from("gallery_assets")
+        .select("id, storage_path, alt_text, caption, institution, media_type")
+        .eq("approved_for_publication", true)
+        .order("sort_order", { ascending: true });
+      if (error || !data || !mounted) return;
+      const assets: GalleryMedia[] = data.map((asset) => ({
+        src: supabase.storage.from("trust-gallery-public").getPublicUrl(asset.storage_path).data.publicUrl,
+        alt: asset.alt_text,
+        category: asset.institution,
+        label: asset.caption || asset.institution,
+        media_type: asset.media_type === "video" ? "video" : "image"
+      }));
+      if (mounted && assets.length) setLiveItems(assets);
+    }
+    void loadApprovedMedia();
+    return () => { mounted = false; };
+  }, []);
+  const demoItems: GalleryMedia[] = demoImages.map((item) => ({ ...item, media_type: "image" }));
+  const items = liveItems.length ? liveItems : demoItems;
+  const filters = ["All", ...Array.from(new Set(items.map((item) => item.category)))];
+  const visible = filter === "All" ? items : items.filter((item) => item.category === filter);
   return (
     <>
       <div className="gallery-filters" role="group" aria-label="Filter gallery">
         {filters.map((name) => <button className={filter === name ? "filter-chip active" : "filter-chip"} key={name} onClick={() => setFilter(name)}>{name}</button>)}
       </div>
       <div className="gallery-full">
-        {images.map((item) => (
+        {visible.map((item) => (
           <button className="gallery-tile" key={item.src} onClick={() => setActive(item)} aria-label={"View " + item.label}>
-            <img src={item.src} alt={item.alt} loading="lazy" /><span>{item.label}</span>
+            {item.media_type === "video"
+              ? <video src={item.src} muted playsInline preload="metadata" />
+              : <img src={item.src} alt={item.alt} loading="lazy" />}
+            <span>{item.media_type === "video" ? "▶ " : ""}{item.label}</span>
           </button>
         ))}
       </div>
-      <p className="gallery-footnote">All images shown here are illustrative stock photography and are not actual Anushri students, staff or Trust activities.</p>
+      <p className="gallery-footnote">{liveItems.length ? "Approved Anushri gallery photographs and videos." : "Illustrative Unsplash stock photography. These are not actual Anushri students, staff or Trust activities."}</p>
       <AnimatePresence>
         {active ? <motion.div className="lightbox" role="dialog" aria-modal="true" aria-label={active.label} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActive(null)}>
           <button className="lightbox-close" onClick={() => setActive(null)} aria-label="Close"><X /></button>
-          <img src={active.src} alt={active.alt} onClick={(event) => event.stopPropagation()} />
+          {active.media_type === "video"
+            ? <video src={active.src} controls autoPlay playsInline onClick={(event) => event.stopPropagation()} />
+            : <img src={active.src} alt={active.alt} onClick={(event) => event.stopPropagation()} />}
         </motion.div> : null}
       </AnimatePresence>
     </>
   );
 }
-
 function ExtraInstitutionContent({ slug }: { slug: string }) {
   if (slug === "academy") {
     return (
@@ -43,6 +81,10 @@ function ExtraInstitutionContent({ slug }: { slug: string }) {
         <div className="inner-list">
           {academy.mediums.map((item) => <div className="inner-list-item" key={item}>{item}</div>)}
           {academy.preparation.map((item) => <div className="inner-list-item" key={item}>{item} guidance</div>)}
+        </div>
+        <div className="academy-experience-stats">
+          <div><strong>10+</strong><span>Years of teaching experience</span></div>
+          <div><strong>1,000+</strong><span>Students guided</span></div>
         </div>
         <div className="page-callout">
           <span className="eyebrow">SSC 2025 · Results supplied by the Trust</span>
@@ -88,7 +130,7 @@ export default function InnerPage({ slug }: { slug: string }) {
         <section className="inner-hero">
           <img src={content.image} alt="" fetchPriority="high" />
           <div className="inner-hero-content">
-            <span className="photo-note">Anushri · {content.eyebrow}</span>
+            <span className="photo-note">Illustrative photography · {content.eyebrow}</span>
             <span className="eyebrow" style={{ color: "#e3b497", marginTop: 24 }}>{content.eyebrow}</span>
             <h1>{content.title}</h1>
             <p>{content.description}</p>

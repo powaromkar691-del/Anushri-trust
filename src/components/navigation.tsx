@@ -67,9 +67,12 @@ export default function Navigation() {
         {menuOpen ? (
           <motion.nav className="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .22 }}>
             <div className="mobile-menu-mark"><BrandLockup /></div>
-            {navigation.map((item) => (
-              <a href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
-            ))}
+            {navigation.flatMap((item) => item.children
+              ? [
+                  <a href={item.href} key={item.label} onClick={() => setMenuOpen(false)}>{item.label}</a>,
+                  ...item.children.map((child) => <a className="mobile-menu-sub-link" href={child.href} key={child.href} onClick={() => setMenuOpen(false)}>{child.label}</a>)
+                ]
+              : [<a href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>])}
             <a className="btn btn-copper" href="/donate" onClick={() => setMenuOpen(false)}>Donate to the Trust <ArrowUpRight size={15} /></a>
           </motion.nav>
         ) : null}
