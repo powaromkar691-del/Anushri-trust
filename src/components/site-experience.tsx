@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, HeartHandshake, Lightbulb, Phone, X } from "lucide-react";
 import gsap from "gsap";
 import Navigation, { SiteFooter } from "./navigation";
-import BrandSceneLoader from "./brand-scene-loader";\nimport IntroTubes from "./intro-tubes";
+import IntroTubes from "./intro-tubes";
 import { NumberTicker, Reveal, SectionIntro, ShimmerAction } from "./ui-collection";
 import { demoImages, trust } from "@/lib/site-content";
 
