@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import StructuredData from "@/components/structured-data";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anushri-trust.example";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anushri-trust-live-op-76b1.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
