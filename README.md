@@ -11,7 +11,7 @@ A premium, photography-led institutional website for Anushri Charitable Trust an
 - **Location:** Ganesh Nagar, Shahuwadi, District Kolhapur, Maharashtra, India
 - **Phone:** +91 9405262503
 
-The custom logo combines a traditional arch (shelter and continuity), an open book (education), and a flame (knowledge and service). The SVG files in the public/brand directory are editable vector artwork.
+The custom logo combines a traditional arch (shelter and continuity), an open book (education) and a flame (knowledge and service). The SVG files in `public/brand` are editable vector artwork. This is a proposed concept awaiting Trust approval, not a previously supplied official logo.
 
 ## Institutions
 
@@ -36,56 +36,73 @@ The custom logo combines a traditional arch (shelter and continuity), an open bo
 - Supabase PostgreSQL, Auth and Storage-ready integration
 - Lucide React icons
 
-The selected component ecosystems (React Bits, Magic UI, Aceternity UI, Motion Primitives, Cult UI and shadcn/ui) are documented in docs/component-system.md. They are source registries; the project owns locally customised patterns rather than loading six overlapping runtime frameworks.
+Selected component ecosystems (React Bits, Magic UI, Aceternity UI, Motion Primitives, Cult UI and shadcn/ui) are documented in `docs/component-system.md`. The repo owns locally customised patterns rather than loading six overlapping component frameworks.
+
+## Routes
+
+- `/` — cinematic intro and homepage
+- `/about` — Trust, mission and governing body
+- `/our-work` — focus areas
+- `/academy` — Educational Academy
+- `/school` — Bal Sanskar & Brain Development School
+- `/gallery` — image/video gallery and lightbox
+- `/contact` — contact details and enquiry form
+- `/donate` — UPI/card setup preview, not live payment collection
+- `/admin` — Supabase-authenticated media upload/review console
 
 ## Run locally
 
 Requires Node.js 20.9+ (Node 22 recommended).
 
-1. Run npm install.
-2. Copy .env.example to .env.local.
-3. Run npm run dev.
+1. Run `npm install`.
+2. Copy `.env.example` to `.env.local`.
+3. Run `npm run dev`.
 4. Open http://localhost:3000.
 
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.
-3. Run supabase/schema.sql in the SQL editor.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to `.env.local`.
+3. Run `supabase/schema.sql` in the SQL editor.
 4. Create two Storage buckets:
-   - trust-gallery-pending — private
-   - trust-gallery-public — public, containing approved media only
-5. Run supabase/storage-policies.sql.
-6. Create the first Auth user, then insert its user UUID into public.admin_profiles with role super_admin.
+   - `trust-gallery-pending` — private
+   - `trust-gallery-public` — public, approved media only
+5. Run `supabase/storage-policies.sql`.
+6. Create the first Auth user, then insert its user UUID into `public.admin_profiles` with role `super_admin`.
 7. Never expose the service-role key in browser code.
 
-The admin route /admin supports authorised sign-in and private gallery uploads. Uploads remain in the pending bucket and must be reviewed before publication. The public gallery currently uses illustrative stock images until approved Trust assets are uploaded and published.
+The admin route `/admin` supports authorised sign-in and private gallery uploads, a pending review queue, and approval/rejection. Test every Storage and RLS policy before using real photographs. Uploads are not public until reviewed and approved.
 
 ## Demo photography and authenticity
 
-Current photo backgrounds come from Unsplash image CDN URLs and are illustrative stock photography. They do not depict verified Anushri students, staff, facilities or Trust activities. The interface labels this clearly. Replace them with the Trust's original, consent-cleared photographs and videos before representing them as the organisation's work.
+Current photo backgrounds use real Unsplash image CDN photographs as illustrative stock photography. They do not depict verified Anushri students, staff, facilities, trustees or Trust events. The interface labels these images as illustrative. Replace them with the Trust's original, permission-cleared photographs and videos before launch.
 
-No invented trustees, student testimonials, programme counts, awards, school addresses or social-media URLs are included. Only the President and Secretary names supplied by the Trust are shown.
+No invented trustees, student testimonials, programme counts, awards, Academy/School addresses or social-media URLs are included. Only the President and Secretary names supplied by the Trust are shown.
 
 ## Donations
 
-The /donate page shows UPI and card options as setup-pending. Live payment collection is intentionally disabled until the Trust supplies verified bank details, relevant registration documents, gateway onboarding and Razorpay credentials. Do not claim 80G/12A tax benefits until verified.
+The `/donate` page shows UPI and card options as setup-pending. Live payment collection is intentionally disabled until the Trust supplies verified bank details, required registration documents and payment-gateway onboarding. Do not claim 80G/12A tax benefits until the relevant approvals are verified.
 
 ## SEO
 
-Page metadata, canonical routes, robots.txt, sitemap.xml and Open Graph artwork are included. Set NEXT_PUBLIC_SITE_URL to the real domain before launch. Add verified Google Business Profile details, Search Console ownership, official social accounts, email and address details as they become available.
+Page metadata, canonical routes, robots.txt, sitemap.xml, structured data and Open Graph artwork are included. Set `NEXT_PUBLIC_SITE_URL` to the real canonical domain before launch. Add verified Google Business Profile details, Search Console ownership, official social accounts, email and institution addresses as they become available.
 
 ## Items still required from the Trust
 
-- Official logo approval / supplied official logo
+- Official logo approval / supplied logo
 - Complete governing body and approved portraits
 - Original institution and activity photos/videos
-- Full Academy address and any separate school contact details
+- Full Academy and School addresses and contact information
 - Official email and verified social-media URLs
-- Supabase project credentials
+- Supabase project credentials and admin user
 - Donation documents, bank details and payment-gateway onboarding
 - Domain name and publication permissions
 
-## Important
+## Quality checks
 
-This is a working initial implementation committed to GitHub. Because no Supabase or payment credentials were supplied, those integrations are prepared but not activated. The site must be tested with npm install, npm run typecheck and npm run build in an environment with package-registry access before production deployment.
+GitHub Actions is configured to run `npm install`, `npm run lint`, `npm run typecheck` and `npm run build` on pushes and pull requests. Confirm the latest workflow result before production release. The first initial run surfaced lint failures; internal navigation and effect lifecycle fixes were subsequently committed, and the latest commit still requires an updated CI result.
+
+## Deployment status
+
+Source is committed to the `main` branch. Vercel Git project creation was attempted, but Vercel reported that its GitHub integration must first be installed for this repository. No production deployment is claimed. Connect the GitHub integration in Vercel, then link this repo to create automatic preview/production deployments.
+
