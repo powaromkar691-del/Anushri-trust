@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";\nimport type { MutableRefObject } from "react";
 import * as THREE from "three";
 
 const palettes = [
@@ -11,7 +11,7 @@ const palettes = [
   ["#fb7185", "#22d3ee", "#c084fc"],
 ];
 
-function Trail({ color, phase, pointer }: { color: string; phase: number; pointer: React.MutableRefObject<THREE.Vector2> }) {
+function Trail({ color, phase, pointer }: { color: string; phase: number; pointer: MutableRefObject<THREE.Vector2> }) {
   const mesh = useRef<THREE.Mesh>(null);
   const material = useMemo(() => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .86 }), [color]);
   const frame = useRef(0);
