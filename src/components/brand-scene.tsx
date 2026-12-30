@@ -5,7 +5,7 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
 function OpenBookCrest() {
-  const group = useRef<THREE.Group | null>(null);
+  const group = useRef<THREE.Group>(null);
   const left = useMemo(() => {
     const shape = new THREE.Shape();
     shape.moveTo(0, 0);

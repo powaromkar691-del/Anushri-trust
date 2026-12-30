@@ -1,6 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
-import StructuredData from "@/components/structured-data";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anushri-trust.example";
@@ -35,8 +33,7 @@ export const metadata: Metadata = {
     description: "Education, service and opportunity for every child.",
     images: ["/brand/social-cover.svg"]
   },
-  robots: { index: true, follow: true },
-  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] }
+  robots: { index: true, follow: true }
 };
 
 export const viewport: Viewport = {
@@ -45,14 +42,10 @@ export const viewport: Viewport = {
   themeColor: "#252B31"
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        <a className="skip-link" href="#main-content">Skip to main content</a>
-        <StructuredData />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ChevronDown, Facebook, Instagram, Linkedin, Menu, X, Youtube } from "lucide-react";
 import { navigation, trust } from "@/lib/site-content";
 
 export function BrandLockup({ light = false }: { light?: boolean }) {
   return (
-    <a href="/" aria-label="Anushri Charitable Trust home" className={"brand-lockup" + (light ? " brand-lockup-light" : "")}>
+    <Link href="/" aria-label="Anushri Charitable Trust home" className={"brand-lockup" + (light ? " brand-lockup-light" : "")}>
       <img src="/brand/anushri-lockup.svg" alt="Anushri Charitable Trust, Shahuwadi — Manava Seva, Madhava Seva" />
-    </a>
+    </Link>
   );
 }
 
@@ -45,19 +46,19 @@ export default function Navigation() {
                   {institutionsOpen ? (
                     <motion.div className="nav-dropdown-panel" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: .2 }}>
                       {item.children.map((child) => (
-                        <a href={child.href} key={child.href} onClick={() => setInstitutionsOpen(false)}>
+                        <Link href={child.href} key={child.href} onClick={() => setInstitutionsOpen(false)}>
                           <strong>{child.label}</strong><small>{child.description}</small>
-                        </a>
+                        </Link>
                       ))}
                     </motion.div>
                   ) : null}
                 </AnimatePresence>
               </div>
             ) : (
-              <a href={item.href} key={item.href}>{item.label}</a>
+              <Link href={item.href} key={item.href}>{item.label}</Link>
             ))}
           </nav>
-          <a className="btn nav-cta nav-cta-desktop" href="/donate">Donate <ArrowUpRight size={14} /></a>
+          <Link className="btn nav-cta nav-cta-desktop" href="/donate">Donate <ArrowUpRight size={14} /></Link>
           <button className="nav-mobile-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -69,11 +70,11 @@ export default function Navigation() {
             <div className="mobile-menu-mark"><BrandLockup /></div>
             {navigation.flatMap((item) => item.children
               ? [
-                  <a href={item.href} key={item.label} onClick={() => setMenuOpen(false)}>{item.label}</a>,
-                  ...item.children.map((child) => <a className="mobile-menu-sub-link" href={child.href} key={child.href} onClick={() => setMenuOpen(false)}>{child.label}</a>)
+                  <Link href={item.href} key={item.label} onClick={() => setMenuOpen(false)}>{item.label}</Link>,
+                  ...item.children.map((child) => <Link className="mobile-menu-sub-link" href={child.href} key={child.href} onClick={() => setMenuOpen(false)}>{child.label}</Link>)
                 ]
-              : [<a href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>])}
-            <a className="btn btn-copper" href="/donate" onClick={() => setMenuOpen(false)}>Donate to the Trust <ArrowUpRight size={15} /></a>
+              : [<Link href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>])}
+            <Link className="btn btn-copper" href="/donate" onClick={() => setMenuOpen(false)}>Donate to the Trust <ArrowUpRight size={15} /></Link>
           </motion.nav>
         ) : null}
       </AnimatePresence>
@@ -98,16 +99,16 @@ export function SiteFooter() {
           </div>
           <div className="footer-col">
             <small>Explore</small>
-            <a href="/about">The Trust</a>
-            <a href="/our-work">Our work</a>
-            <a href="/gallery">Gallery</a>
-            <a href="/contact">Contact</a>
+            <Link href="/about">The Trust</Link>
+            <Link href="/our-work">Our work</Link>
+            <Link href="/gallery">Gallery</Link>
+            <Link href="/contact">Contact</Link>
           </div>
           <div className="footer-col">
             <small>Institutions</small>
-            <a href="/academy">Educational Academy</a>
-            <a href="/school">Bal Sanskar School</a>
-            <a href="/donate">Support the Trust</a>
+            <Link href="/academy">Educational Academy</Link>
+            <Link href="/school">Bal Sanskar School</Link>
+            <Link href="/donate">Support the Trust</Link>
           </div>
           <div className="footer-col">
             <small>Find us</small>

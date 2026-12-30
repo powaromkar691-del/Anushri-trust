@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, HeartHandshake, Lightbulb, Phone, X } from "lucide-react";
 import gsap from "gsap";
 import Navigation, { SiteFooter } from "./navigation";
 import BrandSceneLoader from "./brand-scene-loader";
 import { NumberTicker, Reveal, SectionIntro, ShimmerAction } from "./ui-collection";
-import { academy, demoImages, school, trust } from "@/lib/site-content";
+import { demoImages, trust } from "@/lib/site-content";
 
 function ParallaxPhoto({ src, alt, className = "", speed = 70 }: { src: string; alt: string; className?: string; speed?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -124,7 +125,7 @@ export default function HomeExperience() {
             <p>Rooted in service. Focused on children. Working towards a future in which learning and opportunity reach further into our communities.</p>
             <div className="home-hero-actions">
               <ShimmerAction href="/about">Discover the Trust <ArrowUpRight size={15} /></ShimmerAction>
-              <a className="btn btn-outline" href="/academy">Explore our institutions <ArrowRight size={15} /></a>
+              <Link className="btn btn-outline" href="/academy">Explore our institutions <ArrowRight size={15} /></Link>
             </div>
           </div>
           <div className="hero-aside">Service to humanity is service to God</div>
@@ -138,7 +139,7 @@ export default function HomeExperience() {
               <h2 className="display">A future is built<br />one act of <em>care</em><br />at a time.</h2>
               <p className="trust-intro-copy">Established in 2025, {trust.name} works to promote quality education, health awareness, social service and rural development, with a special focus on children and students from rural areas.</p>
               <p className="trust-intro-copy">Our guiding belief is simple: service to humanity is service to God. We carry that belief into the way we think about learning, opportunity and the wellbeing of our communities.</p>
-              <a className="text-link" href="/about">The story of the Trust <ArrowUpRight size={15} /></a>
+              <Link className="text-link" href="/about">The story of the Trust <ArrowUpRight size={15} /></Link>
             </Reveal>
             <Reveal delay={.12}>
               <ParallaxPhoto className="trust-intro-image" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1500&q=85" alt="A student focused on learning and reading" speed={55} />
@@ -180,7 +181,7 @@ export default function HomeExperience() {
             <SectionIntro eyebrow="Two institutions · One purpose" title="Where learning takes shape." copy="From academic preparation through the school years to joyful discovery in early childhood, Anushri brings together two distinct learning environments." />
             <div className="institution-grid">
               <Reveal>
-                <a className="institution-card" href="/academy">
+                <Link className="institution-card" href="/academy">
                   <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1500&q=85" alt="Students studying together in a classroom" loading="lazy" />
                   <span className="demo-photo-tag">Illustrative photograph</span>
                   <div className="institution-card-content">
@@ -189,10 +190,10 @@ export default function HomeExperience() {
                     <p>School learning, structured preparation and guidance for competitive examinations.</p>
                     <span className="text-link">Explore the Academy <ArrowUpRight size={14} /></span>
                   </div>
-                </a>
+                </Link>
               </Reveal>
               <Reveal delay={.12}>
-                <a className="institution-card" href="/school">
+                <Link className="institution-card" href="/school">
                   <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=1500&q=85" alt="Young children learning through a classroom activity" loading="lazy" />
                   <div className="institution-card-content">
                     <small>Shahuwadi · Ages 2–6</small>
@@ -211,7 +212,7 @@ export default function HomeExperience() {
             <Reveal className="impact-intro">
               <span className="eyebrow">Academy · Learning outcomes</span>
               <h2>Progress made possible through guidance.</h2>
-              <p>These figures relate to the Academy's stated teaching experience and the SSC 2025 result information supplied by the Trust.</p>
+              <p>These figures relate to the Academy&apos;s stated teaching experience and the SSC 2025 result information supplied by the Trust.</p>
             </Reveal>
             <div>
               <div className="impact-stats">
@@ -220,30 +221,30 @@ export default function HomeExperience() {
                 <div className="impact-stat"><NumberTicker value={100} suffix="%" label="SSC 2025 result" /><small>SSC 2025 result</small></div>
                 <div className="impact-stat"><NumberTicker value={22} label="distinction students" /><small>Distinction · SSC 2025</small></div>
               </div>
-              <div className="results-strip"><span><b>41</b> First Class</span><span><b>25</b> Second Class</span><span><b>88</b> Total students in supplied breakdown</span><a className="text-link" href="/academy">Academy details <ArrowUpRight size={13} /></a></div>
+              <div className="results-strip"><span><b>41</b> First Class</span><span><b>25</b> Second Class</span><span><b>88</b> Total students in supplied breakdown</span><Link className="text-link" href="/academy">Academy details <ArrowUpRight size={13} /></Link></div>
             </div>
           </div>
         </section>
 
         <section className="section work">
           <div className="container">
-            <SectionIntro eyebrow="Our work & focus" title="Education is the beginning, not the boundary." copy="The Trust's stated mission reaches beyond classrooms into awareness, service and the development of rural communities." />
+            <SectionIntro eyebrow="Our work & focus" title="Education is the beginning, not the boundary." copy="The Trust&apos;s stated mission reaches beyond classrooms into awareness, service and the development of rural communities." />
             <div className="work-grid">
               <Reveal><article className="work-card"><small>01 / Learning</small><div><h3>Learning that opens doors.</h3><p>Academic support, school education and guidance that helps children and students build the confidence to take their next step.</p></div><BookOpen size={24} strokeWidth={1.3} /></article></Reveal>
               <Reveal delay={.08}><article className="work-card"><small>02 / Early years</small><div><h3>Curiosity with care.</h3><p>Play-led activities, brain-development experiences and values for the formative years of childhood.</p></div><Lightbulb size={24} strokeWidth={1.3} /></article></Reveal>
-              <Reveal delay={.16}><article className="work-card"><small>03 / Community</small><div><h3>Wellbeing beyond the classroom.</h3><p>Health awareness and social service are among the Trust's stated areas of focus.</p></div><HeartHandshake size={24} strokeWidth={1.3} /></article></Reveal>
+              <Reveal delay={.16}><article className="work-card"><small>03 / Community</small><div><h3>Wellbeing beyond the classroom.</h3><p>Health awareness and social service are among the Trust&apos;s stated areas of focus.</p></div><HeartHandshake size={24} strokeWidth={1.3} /></article></Reveal>
               <Reveal delay={.24}><article className="work-card"><small>04 / Rural development</small><div><h3>Opportunity closer to home.</h3><p>A special focus on rural children and students, and on contributing to the overall development of society.</p></div><GraduationCap size={24} strokeWidth={1.3} /></article></Reveal>
             </div>
-            <div style={{ marginTop: 35 }}><a className="text-link" href="/our-work">Explore our areas of work <ArrowUpRight size={14} /></a></div>
+            <div style={{ marginTop: 35 }}><Link className="text-link" href="/our-work">Explore our areas of work <ArrowUpRight size={14} /></Link></div>
           </div>
         </section>
 
         <section className="section gallery-section">
           <div className="container">
-            <SectionIntro eyebrow="Moments of learning" title="A gallery waiting for its stories." copy="This initial visual preview uses illustrative stock photographs. The Trust's approved photographs and videos will replace these images in the published gallery." />
+            <SectionIntro eyebrow="Moments of learning" title="A gallery waiting for its stories." copy="This initial visual preview uses illustrative stock photographs. The Trust&apos;s approved photographs and videos will replace these images in the published gallery." />
             <GalleryPreview onOpen={(index) => setLightboxIndex(index)} />
             <p className="gallery-footnote">Illustrative photography from Unsplash · Not actual photographs of Anushri students, staff or activities.</p>
-            <div style={{ marginTop: 32 }}><a className="text-link" href="/gallery">Explore the gallery <ArrowUpRight size={14} /></a></div>
+            <div style={{ marginTop: 32 }}><Link className="text-link" href="/gallery">Explore the gallery <ArrowUpRight size={14} /></Link></div>
           </div>
         </section>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowLeft, Check, ImagePlus, LogOut, ShieldCheck, Trash2, UploadCloud } from "lucide-react";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
@@ -60,8 +61,14 @@ export default function AdminConsole() {
     }
   }, []);
 
-  useEffect(() => { void loadProfile(); }, [loadProfile]);
-  useEffect(() => { void loadPending(); }, [loadPending]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void loadProfile(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loadProfile]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void loadPending(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loadPending]);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -177,11 +184,11 @@ export default function AdminConsole() {
 
   return (
     <main id="main-content" className="admin-page">
-      <div className="admin-top"><a href="/" className="admin-back"><ArrowLeft size={15} /> Back to website</a><span><ShieldCheck size={15} /> Secure content area</span></div>
+      <div className="admin-top"><Link href="/" className="admin-back"><ArrowLeft size={15} /> Back to website</Link><span><ShieldCheck size={15} /> Secure content area</span></div>
       <section className="admin-panel">
         <img className="admin-logo" src="/brand/anushri-lockup.svg" alt="Anushri Charitable Trust" />
         {!isSupabaseConfigured ? (
-          <div className="admin-notice"><h1>Administration is prepared.</h1><p>Connect the Trust's Supabase project by adding the environment variables in .env.local. Then run the SQL schema, create the private and public Storage buckets and create an authorised administrator profile.</p></div>
+          <div className="admin-notice"><h1>Administration is prepared.</h1><p>Connect the Trust&apos;s Supabase project by adding the environment variables in .env.local. Then run the SQL schema, create the private and public Storage buckets and create an authorised administrator profile.</p></div>
         ) : !profile ? (
           <form className="admin-form" onSubmit={signIn}>
             <span className="eyebrow">Authorised access only</span><h1>Trust administration</h1>
@@ -216,7 +223,7 @@ export default function AdminConsole() {
                 </div>
               </>
             ) : (
-              <div className="admin-notice"><h2>Finance administration</h2><p>Donation reporting will be activated after the Trust's payment gateway and verified bank details are configured.</p></div>
+              <div className="admin-notice"><h2>Finance administration</h2><p>Donation reporting will be activated after the Trust&apos;s payment gateway and verified bank details are configured.</p></div>
             )}
             <p className="admin-note"><ImagePlus size={15} /> Confirm usage rights and parent/guardian permissions before publishing photographs of children.</p>
           </div>

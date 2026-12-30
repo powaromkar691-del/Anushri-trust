@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, CreditCard, Phone, Smartphone, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Navigation, { SiteFooter } from "./navigation";
@@ -95,7 +96,7 @@ function ExtraInstitutionContent({ slug }: { slug: string }) {
           </div>
         </div>
         <div style={{ marginTop: 46 }}>
-          <SectionIntro eyebrow="The learning environment" title="Structure, attention and guidance." copy="The Academy's stated approach includes experienced teaching staff, smart classrooms, regular tests, study materials and personal attention." />
+          <SectionIntro eyebrow="The learning environment" title="Structure, attention and guidance." copy="The Academy&apos;s stated approach includes experienced teaching staff, smart classrooms, regular tests, study materials and personal attention." />
           <div className="work-grid">
             {academy.features.map((item, i) => <div className="work-card compact-card" key={item}><small>0{i + 1}</small><h3>{item}</h3></div>)}
           </div>
@@ -158,7 +159,7 @@ export default function InnerPage({ slug }: { slug: string }) {
             {slug === "our-work" ? (
               <div className="work-grid" style={{ marginTop: 42 }}>
                 <article className="work-card"><small>01 / Education</small><h3>Quality learning</h3><p>Promoting access to educational support for children and students, particularly in rural areas.</p></article>
-                <article className="work-card"><small>02 / Awareness</small><h3>Health awareness</h3><p>Health awareness is one of the Trust's stated areas of work. Specific programmes will be added when documented.</p></article>
+                <article className="work-card"><small>02 / Awareness</small><h3>Health awareness</h3><p>Health awareness is one of the Trust&apos;s stated areas of work. Specific programmes will be added when documented.</p></article>
                 <article className="work-card"><small>03 / Service</small><h3>Social service</h3><p>A commitment to service and the wellbeing of the communities the Trust seeks to support.</p></article>
                 <article className="work-card"><small>04 / Development</small><h3>Rural development</h3><p>Supporting the wider development of society, with a particular focus on rural communities.</p></article>
               </div>
@@ -175,7 +176,7 @@ export default function InnerPage({ slug }: { slug: string }) {
                 <div className="page-callout">
                   <span className="eyebrow">Write to us</span>
                   <h2>Tell us what you would like to know.</h2>
-                  <p>The enquiry form will send messages once the Trust's Supabase project is connected. Until then, please use the phone number above.</p>
+                  <p>The enquiry form will send messages once the Trust&apos;s Supabase project is connected. Until then, please use the phone number above.</p>
                   <ContactForm />
                 </div>
               </>
@@ -184,11 +185,11 @@ export default function InnerPage({ slug }: { slug: string }) {
             {slug === "donate" ? (
               <div className="donation-options">
                 <div className="donation-option"><Smartphone size={25} /><h3>UPI</h3><p>Google Pay, PhonePe, BHIM and supported UPI apps will be available after payment-gateway onboarding.</p><span className="status-pill">Setup pending</span></div>
-                <div className="donation-option"><CreditCard size={25} /><h3>Debit & credit cards</h3><p>Secure card checkout will be enabled after the Trust's merchant account and verification details are approved.</p><span className="status-pill">Setup pending</span></div>
+                <div className="donation-option"><CreditCard size={25} /><h3>Debit & credit cards</h3><p>Secure card checkout will be enabled after the Trust&apos;s merchant account and verification details are approved.</p><span className="status-pill">Setup pending</span></div>
                 <div className="page-callout" style={{ gridColumn: "1 / -1", marginTop: 8 }}>
                   <h2>Donate responsibly.</h2>
-                  <p>Bank details, payment-gateway credentials and donation-related legal documents have not yet been provided. No payment is currently accepted through this preview. We will not display an unverified UPI ID or claim tax-deductibility without the Trust's verified approvals.</p>
-                  <a className="text-link" href="/contact">Contact the Trust <ArrowUpRight size={14} /></a>
+                  <p>Bank details, payment-gateway credentials and donation-related legal documents have not yet been provided. No payment is currently accepted through this preview. We will not display an unverified UPI ID or claim tax-deductibility without the Trust&apos;s verified approvals.</p>
+                  <Link className="text-link" href="/contact">Contact the Trust <ArrowUpRight size={14} /></Link>
                 </div>
               </div>
             ) : null}
@@ -200,7 +201,7 @@ export default function InnerPage({ slug }: { slug: string }) {
             <span className="eyebrow">Anushri Charitable Trust · Shahuwadi</span>
             <h2>Service to humanity is service to God.</h2>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              <a className="btn btn-light" href="/contact">Contact the Trust <ArrowUpRight size={15} /></a>
+              <Link className="btn btn-light" href="/contact">Contact the Trust <ArrowUpRight size={15} /></Link>
               <a className="btn btn-outline" href={trust.phoneHref}><Phone size={14} /> {trust.phone}</a>
             </div>
           </div>
