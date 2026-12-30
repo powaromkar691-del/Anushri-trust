@@ -3,6 +3,7 @@
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 /**
  * Local, source-owned components informed by the selected registries:
@@ -74,14 +75,9 @@ export function NumberTicker({ value, suffix = "", label }: { value: number; suf
 }
 export function ShimmerAction({ href, children, light = false }: { href: string; children: ReactNode; light?: boolean }) {
   return (
-    <motion.a
-      href={href}
-      className={"btn " + (light ? "btn-light" : "btn-copper")}
-      whileHover={{ y: -3 }}
-      whileTap={{ scale: .98 }}
-    >
+    <Link href={href} className={"btn " + (light ? "btn-light" : "btn-copper")}>
       {children}
-    </motion.a>
+    </Link>
   );
 }
 
