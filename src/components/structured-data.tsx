@@ -1,6 +1,6 @@
 import { trust, academy, school } from "@/lib/site-content";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anushri-trust.example";
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anushri-trust-live-op-76b1.vercel.app";
 
 const jsonLd = {
   "@context": "https://schema.org",
