@@ -6,7 +6,6 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, HeartHandshake, Lightbulb, Phone, X } from "lucide-react";
 import gsap from "gsap";
 import Navigation, { SiteFooter } from "./navigation";
-import IntroTubes from "./intro-tubes";
 import { NumberTicker, Reveal, SectionIntro, ShimmerAction } from "./ui-collection";
 import { demoImages, trust } from "@/lib/site-content";
 
@@ -24,26 +23,28 @@ function ParallaxPhoto({ src, alt, className = "", speed = 70 }: { src: string; 
 function IntroExperience({ onEnter }: { onEnter: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+
   useEffect(() => {
     if (!root.current || reduced) return;
     const context = gsap.context(() => {
       const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
-      timeline.fromTo(".intro-kicker", { opacity: 0, y: 14, letterSpacing: ".4em" }, { opacity: 1, y: 0, letterSpacing: ".24em", duration: .9 });
-      timeline.fromTo(".intro-wordmark", { opacity: 0, y: 46, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.25 }, "-=.35");
-      timeline.fromTo(".intro-sanskrit", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .7 }, "-=.5");
-      timeline.fromTo(".intro-bottom", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .85 }, "-=.25");
-      gsap.to(".intro-orbit", { rotate: 360, duration: 42, repeat: -1, ease: "none" });
-      gsap.to(".intro-glow", { opacity: .72, scale: 1.12, duration: 4, yoyo: true, repeat: -1, ease: "sine.inOut" });
+      timeline.fromTo(".intro-emblem-wrap", { opacity: 0, y: 18, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: 1 });
+      timeline.fromTo(".intro-kicker", { opacity: 0, y: 12, letterSpacing: ".34em" }, { opacity: 1, y: 0, letterSpacing: ".19em", duration: .8 }, "-=.45");
+      timeline.fromTo(".intro-wordmark", { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1 }, "-=.3");
+      timeline.fromTo(".intro-sanskrit, .intro-translation", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7, stagger: .12 }, "-=.5");
+      timeline.fromTo(".intro-bottom", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .8 }, "-=.25");
+      gsap.to(".intro-halo", { rotate: 360, duration: 90, repeat: -1, ease: "none" });
+      gsap.to(".intro-ambient-glow", { opacity: .72, scale: 1.08, duration: 7, yoyo: true, repeat: -1, ease: "sine.inOut" });
+      gsap.to(".intro-emblem", { y: -5, duration: 3.8, yoyo: true, repeat: -1, ease: "sine.inOut" });
     }, root);
     return () => context.revert();
   }, [reduced]);
 
   return (
-    <motion.div ref={root} className="intro intro-cinematic" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.025, filter: "blur(10px)" }} transition={{ duration: 1.05, ease: [0.76, 0, .24, 1] }}>
+    <motion.div ref={root} className="intro intro-cinematic intro-heritage" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.015, filter: "blur(8px)" }} transition={{ duration: .9, ease: [0.76, 0, .24, 1] }}>
       <div className="intro-cinematic-bg">
-        <div className="intro-glow" />
-        <div className="intro-orbit" />
-        <IntroTubes />
+        <div className="intro-ambient-glow" />
+        <div className="intro-halo"><span /><span /><span /><i /></div>
         <div className="intro-grain" />
       </div>
       <div className="intro-topline">
@@ -53,23 +54,23 @@ function IntroExperience({ onEnter }: { onEnter: () => void }) {
       <div className="intro-center">
         <div className="intro-emblem-wrap">
           <span className="intro-emblem-line" />
-          <img className="intro-emblem" src="/brand/anushri-emblem.svg" alt="Anushri Trust emblem" />
+          <img className="intro-emblem" src="/brand/anushri-emblem.svg" alt="Anushri Trust emblem: traditional arch, lamp and open book" />
           <span className="intro-emblem-line" />
         </div>
-        <span className="intro-kicker">A LEGACY OF LEARNING · A FUTURE OF POSSIBILITY</span>
+        <span className="intro-kicker">EDUCATION · SERVICE · COMMUNITY</span>
         <h1 className="intro-wordmark"><span>ANUSHRI</span><small>CHARITABLE TRUST</small></h1>
         <p className="intro-sanskrit">मानवसेवा माधवसेवा</p>
-        <p className="intro-translation">MANAVA SEVA · MADHAVA SEVA</p>
+        <p className="intro-translation">SERVICE TO HUMANITY IS SERVICE TO GOD</p>
         <div className="intro-bottom">
-          <p>Where every act of care becomes a chance to learn,<br className="intro-desktop-break" /> grow and shape a brighter tomorrow.</p>
+          <p>Growing brighter futures through education, care and opportunity for our communities.</p>
           <button className="intro-enter" onClick={onEnter}>
-            <span>LET’S GO</span><ArrowUpRight size={16} />
+            <span>EXPLORE THE TRUST</span><ArrowUpRight size={16} />
           </button>
         </div>
       </div>
       <div className="intro-footerline">
-        <span>EDUCATION · SERVICE · COMMUNITY</span>
-        <span>SCROLL LESS. DREAM BIGGER.</span>
+        <span>ROOTED IN SHAHUWADI, MAHARASHTRA</span>
+        <span>A PURPOSE THAT GROWS</span>
       </div>
     </motion.div>
   );
