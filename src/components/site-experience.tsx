@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { ArrowRight, ArrowUpRight, BookOpen, GraduationCap, HeartHandshake, Lightbulb, Phone, X } from "lucide-react";
 import gsap from "gsap";
 import Navigation, { SiteFooter } from "./navigation";
-import BrandSceneLoader from "./brand-scene-loader";
+import BrandSceneLoader from "./brand-scene-loader";\nimport IntroTubes from "./intro-tubes";
 import { NumberTicker, Reveal, SectionIntro, ShimmerAction } from "./ui-collection";
 import { demoImages, trust } from "@/lib/site-content";
 
@@ -27,37 +27,49 @@ function IntroExperience({ onEnter }: { onEnter: () => void }) {
   useEffect(() => {
     if (!root.current || reduced) return;
     const context = gsap.context(() => {
-      gsap.fromTo(".intro-media img", { scale: 1.1 }, { scale: 1.02, duration: 4.2, ease: "power2.out" });
-      gsap.from(".intro-brand", { opacity: 0, y: 18, duration: .8, delay: .2, ease: "power3.out" });
-      gsap.from(".intro h1", { opacity: 0, y: 38, duration: 1.05, delay: .55, ease: "power3.out" });
-      gsap.from(".intro-bottom", { opacity: 0, y: 20, duration: .8, delay: 1, ease: "power3.out" });
+      const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+      timeline.fromTo(".intro-kicker", { opacity: 0, y: 14, letterSpacing: ".4em" }, { opacity: 1, y: 0, letterSpacing: ".24em", duration: .9 });
+      timeline.fromTo(".intro-wordmark", { opacity: 0, y: 46, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.25 }, "-=.35");
+      timeline.fromTo(".intro-sanskrit", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .7 }, "-=.5");
+      timeline.fromTo(".intro-bottom", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .85 }, "-=.25");
+      gsap.to(".intro-orbit", { rotate: 360, duration: 42, repeat: -1, ease: "none" });
+      gsap.to(".intro-glow", { opacity: .72, scale: 1.12, duration: 4, yoyo: true, repeat: -1, ease: "sine.inOut" });
     }, root);
     return () => context.revert();
   }, [reduced]);
 
   return (
-    <motion.div ref={root} className="intro" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.015 }} transition={{ duration: .9, ease: [0.76, 0, .24, 1] }}>
-      <div className="intro-media">
-        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=2400&q=90" alt="" fetchPriority="high" />
-        <div className="intro-overlay" />
+    <motion.div ref={root} className="intro intro-cinematic" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.025, filter: "blur(10px)" }} transition={{ duration: 1.05, ease: [0.76, 0, .24, 1] }}>
+      <div className="intro-cinematic-bg">
+        <div className="intro-glow" />
+        <div className="intro-orbit" />
+        <IntroTubes />
         <div className="intro-grain" />
       </div>
-      <div className="intro-topline"><span>ANUSHRI CHARITABLE TRUST · SHAHUWADI</span><span>EST. 2025 · DEMO PHOTOGRAPHY</span></div>
-      <div className="intro-crest"><BrandSceneLoader /></div>
-      <div className="intro-content">
-        <div className="intro-brand">
-          <img src="/brand/anushri-emblem.svg" alt="" />
-          <p>Education · Service · Possibility</p>
+      <div className="intro-topline">
+        <span>ANUSHRI CHARITABLE TRUST</span>
+        <span>SHAHUWADI · EST. 2025</span>
+      </div>
+      <div className="intro-center">
+        <div className="intro-emblem-wrap">
+          <span className="intro-emblem-line" />
+          <img className="intro-emblem" src="/brand/anushri-emblem.svg" alt="Anushri Trust emblem" />
+          <span className="intro-emblem-line" />
         </div>
-        <span className="eyebrow" style={{ color: "#e3b497" }}>A purpose rooted in service</span>
-        <h1>Every child deserves<br />a wider <em>horizon.</em></h1>
+        <span className="intro-kicker">A LEGACY OF LEARNING · A FUTURE OF POSSIBILITY</span>
+        <h1 className="intro-wordmark"><span>ANUSHRI</span><small>CHARITABLE TRUST</small></h1>
+        <p className="intro-sanskrit">मानवसेवा माधवसेवा</p>
+        <p className="intro-translation">MANAVA SEVA · MADHAVA SEVA</p>
         <div className="intro-bottom">
-          <p>We believe education can open doors, strengthen communities and help every child imagine a future beyond what they see today.</p>
-          <div className="intro-actions">
-            <button className="btn intro-enter" onClick={onEnter}>Enter the experience <ArrowUpRight size={16} /></button>
-            <button className="intro-skip" onClick={onEnter}>Skip intro</button>
-          </div>
+          <p>Where every act of care becomes a chance to learn,<br className="intro-desktop-break" /> grow and shape a brighter tomorrow.</p>
+          <button className="intro-enter" onClick={onEnter}>
+            <span>ENTER THE EXPERIENCE</span><ArrowUpRight size={16} />
+          </button>
         </div>
+      </div>
+      <div className="intro-footerline">
+        <span>EDUCATION · SERVICE · COMMUNITY</span>
+        <span>SCROLL LESS. DREAM BIGGER.</span>
       </div>
     </motion.div>
   );
