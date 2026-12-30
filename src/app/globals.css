@@ -646,7 +646,7 @@ p { text-wrap: pretty; }
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
 .intro-glow { position: absolute; z-index: 0; width: min(66vw, 780px); aspect-ratio: 1; left: 50%; top: 50%; transform: translate(-50%,-50%); border-radius: 50%; background: radial-gradient(circle, rgba(103,72,174,.2), rgba(24,128,120,.08) 42%, transparent 70%); filter: blur(28px); }
-.intro-orbit { position: absolute; z-index: 0; width: min(76vw, 900px); aspect-ratio: 1; left: 50%; top: 50%; margin: - min(38vw,450px) 0 0 - min(38vw,450px); border: 1px solid rgba(229,214,255,.08); border-radius: 50%; box-shadow: 0 0 90px rgba(114,82,180,.06), inset 0 0 90px rgba(114,82,180,.04); }
+.intro-orbit { position: absolute; z-index: 0; width: min(76vw, 900px); aspect-ratio: 1; left: 50%; top: 50%; margin-top: calc(-1 * min(38vw, 450px)); margin-left: calc(-1 * min(38vw, 450px)); border: 1px solid rgba(229,214,255,.08); border-radius: 50%; box-shadow: 0 0 90px rgba(114,82,180,.06), inset 0 0 90px rgba(114,82,180,.04); }
 .intro-orbit:before, .intro-orbit:after { content: ""; position: absolute; border: 1px solid rgba(226,191,225,.1); border-radius: 50%; inset: 8%; transform: rotateX(68deg) rotate(-18deg); }
 .intro-orbit:after { inset: 17%; transform: rotateX(68deg) rotate(48deg); border-color: rgba(104,224,198,.12); }
 .intro-tubes { position: absolute; inset: 0; z-index: 1; cursor: crosshair; }
