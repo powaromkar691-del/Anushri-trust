@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 /**
@@ -48,20 +49,29 @@ export function SplitText({ children, className = "" }: { children: string; clas
 }
 
 export function NumberTicker({ value, suffix = "", label }: { value: number; suffix?: string; label: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.6 });
+  const count = useMotionValue(0);
+  const display = useTransform(count, (latest) => Math.round(latest).toLocaleString("en-IN"));
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!isInView) return;
+    if (reduced) {
+      count.set(value);
+      return;
+    }
+    const controls = animate(count, value, { duration: 1.5, ease: "easeOut" });
+    return () => controls.stop();
+  }, [count, isInView, reduced, value]);
+
   return (
-    <motion.strong
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: reduced ? 0 : .8, ease: "easeOut" }}
-    >
-      {value.toLocaleString("en-IN")}{suffix}
+    <motion.strong initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : .8, ease: "easeOut" }}>
+      <motion.span ref={ref}>{display}</motion.span>{suffix}
       <span className="sr-only"> {label}</span>
     </motion.strong>
   );
 }
-
 export function ShimmerAction({ href, children, light = false }: { href: string; children: ReactNode; light?: boolean }) {
   return (
     <motion.a
