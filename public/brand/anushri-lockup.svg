@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 180" fill="none">
+  <title>Anushri Charitable Trust logo lockup</title>
+  <desc>Emblem and wordmark for Anushri Charitable Trust, Shahuwadi.</desc>
+  <g transform="translate(0 2) scale(.67)">
+    <path d="M42 188V105C42 61.4 77.4 26 121 26C164.6 26 200 61.4 200 105V188" stroke="#A9573A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M58 188V106C58 70.2 87.2 41 123 41C158.8 41 188 70.2 188 106V188" stroke="#A9573A" stroke-width="2.5" opacity=".6"/>
+    <path d="M121 60C109 76 105 88 112 101C116 108 124 113 125 122C142 105 143 87 130 71C127 67 124 63 121 60Z" fill="#A9573A"/>
+    <path d="M121 84C116 93 117 102 125 109C129 101 128 92 121 84Z" fill="#F7E9D4"/>
+    <path d="M120 159C100 145 77 145 57 157V214C78 201 100 202 120 216V159ZM122 159C142 145 165 145 185 157V214C164 201 142 202 122 216V159Z" fill="#F2E8D9" stroke="#8B3F2B" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M121 158V218M43 228C88 245 154 245 199 228" stroke="#8B3F2B" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="160" y="72" fill="#252B31" font-family="Georgia, 'Times New Roman', serif" font-size="49" letter-spacing="2">ANUSHRI</text>
+  <text x="163" y="101" fill="#A9573A" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4">CHARITABLE TRUST · SHAHUWADI</text>
+  <text x="163" y="129" fill="#4A4A43" font-family="Georgia, serif" font-size="16">मानवसेवा माधवसेवा</text>
+  <text x="163" y="151" fill="#77736B" font-family="Arial, sans-serif" font-size="9.5" letter-spacing="1.2">SERVICE TO HUMANITY IS SERVICE TO GOD</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" fill="none">
+  <title>Anushri Charitable Trust emblem</title>
+  <desc>An original emblem combining a traditional Indian arch, a lamp flame and an open book to represent shelter, service and education.</desc>
+  <defs>
+    <linearGradient id="copper" x1="35" y1="25" x2="205" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C77A55"/>
+      <stop offset="1" stop-color="#8B3F2B"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="55" y1="160" x2="185" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F0E2"/>
+      <stop offset="1" stop-color="#D9C9B2"/>
+    </linearGradient>
+  </defs>
+  <path d="M42 188V105C42 61.4 77.4 26 121 26C164.6 26 200 61.4 200 105V188" stroke="url(#copper)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M58 188V106C58 70.2 87.2 41 123 41C158.8 41 188 70.2 188 106V188" stroke="url(#copper)" stroke-width="2.5" opacity=".6"/>
+  <path d="M121 60C109 76 105 88 112 101C116 108 124 113 125 122C142 105 143 87 130 71C127 67 124 63 121 60Z" fill="url(#copper)"/>
+  <path d="M121 84C116 93 117 102 125 109C129 101 128 92 121 84Z" fill="#F7E9D4"/>
+  <path d="M107 126C107 133 113 139 121 139C129 139 135 133 135 126" stroke="#A9573A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M121 140V151" stroke="#A9573A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 159C100 145 77 145 57 157V214C78 201 100 202 120 216V159Z" fill="url(#paper)" stroke="#8B3F2B" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M122 159C142 145 165 145 185 157V214C164 201 142 202 122 216V159Z" fill="url(#paper)" stroke="#8B3F2B" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M121 158V218" stroke="#8B3F2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70 171C83 166 95 168 106 175M70 184C83 179 95 181 106 188M136 175C147 168 159 166 172 171M136 188C147 181 159 179 172 184" stroke="#B26B4B" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <path d="M43 228C88 245 154 245 199 228" stroke="url(#copper)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="121" cy="244" r="3.5" fill="#A9573A"/>
+</svg>

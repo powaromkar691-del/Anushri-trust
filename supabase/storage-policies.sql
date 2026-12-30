@@ -1,0 +1,2 @@
+-- Storage access policies are in a separate file so they can be reviewed and applied after the buckets exist.
+-- Create the private trust-gallery-pending and public trust-gallery-public buckets first.
