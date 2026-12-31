@@ -1,6 +1,6 @@
 # Project status
 
-Updated 31 December 2026. The window design is on branch `feat/window-design`; production still shows the previous design.
+Updated 31 December 2026. The window design is published to production from `main`.
 
 ## Done
 
