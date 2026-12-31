@@ -6,10 +6,12 @@ export const metadata = pageMetadata("/contact", "Contact", "Call Anushri Charit
 
 export default function ContactPage() {
   return (
-    <section className="wrap contact-page">
+    <section className="contact-page">
       <div className="contact-side">
-        <h1>Talk to us</h1>
-        <p className="lead">Ask about admission, the Trust’s work, or how you can help.</p>
+        <div>
+          <h1>Talk to us</h1>
+          <p className="lead">Ask about admission, the Trust’s work, or how you can help.</p>
+        </div>
         <a className="contact-phone" href={trust.phoneHref}>{trust.phone}</a>
         <address>
           Ganesh Nagar, Shahuwadi<br />District Kolhapur, Maharashtra

@@ -25,14 +25,17 @@ To fill a slot: add the file to `public/images/approved/`, add an entry to `pict
 
 ## Pictures (`public/images/approved/`), all crops of the courtyard scene
 
-| File | Size | Used on | Focal point desktop / mobile | Alt text |
-|---|---|---|---|---|
-| `courtyard-wide.webp` | 2424×1364 | Home hero (over 760px), Gallery | 78% 50% / n/a | A banyan tree spreading over a tiled-roof courtyard at sunrise, with hills behind |
-| `courtyard-tall.webp` | 1024×1506 | Home hero (phones) | n/a / 50% 30% | shares the hero alt text |
-| `banyan-roots.webp` | 955×1257 | Home, About, Gallery | centre | The trunk and hanging roots of a banyan tree beside a verandah |
-| `veranda.webp` | 1120×800 | Home, Support (60% 50%), Gallery | centre | A long verandah with a tiled roof, seen across a courtyard |
-| `hills-at-dawn.webp` | 1120×800 | Our Work, Gallery | centre | Mist over wooded hills at sunrise |
-| `canopy.webp` | 1530×952 | Home (decorative), About, Academy | about 32% 50% | Sunlight breaking through the branches of a banyan tree |
+| File | Size | Used on |
+|---|---|---|
+| `courtyard-wide.webp` | 2424×1364 | Home gateway and colonnade, About, Support, Gallery |
+| `courtyard-tall.webp` | 1024×1506 | Home gateway on phones |
+| `banyan-roots.webp` | 955×1257 | About, Gallery |
+| `veranda.webp` | 1120×800 | Gallery |
+| `hills-at-dawn.webp` | 1120×800 | Our Work, Gallery |
+| `canopy.webp` | 1530×952 | Home |
+| `steps.webp` | 1600×932 | Academy steps, menu (decorative) |
+
+Alt text is kept beside each picture in `src/lib/site-content.ts`; focal points are set where each picture is used.
 
 Crops are enlarged 1.45 to 2 times from a 1672px original. A larger original would look sharper on big monitors. The scene appears to be generated artwork, so the site calls it illustrative.
 

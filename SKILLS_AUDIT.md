@@ -5,6 +5,7 @@
 | `impeccable` | Yes | Whole build | Craft rules: no labels above headings, no icon-card grids, no gradient text. Its detector returned no findings. Its "choose a direction" page was skipped because the brief fixed palette, type style and structure and asked for no pause |
 | `design-taste-frontend` (Taste) | Yes | Composition, copy | One dominant idea in the opening, scale changes between sections, honest labels. Its layout generator was not run |
 | `emil-design-eng` | Yes | All motion | Easing curves, durations, press feedback, hover gating, tool choice |
+| `frontend-design` | Yes | Second layout pass | Moved away from the common cream-serif-terracotta look; one memorable moment; no section fade-ins |
 | `choreograph` | Yes (read in part) | Hero, emblem story | Lead / support roles, uneven stagger |
 | `mobile-native` | Yes (read in part) | Phones | `svh`/`dvh`, 16px+ inputs, safe areas, gated hover |
 | `taste-copywriting` | Yes (read in part) | All text | Plain wording, buttons that name the action, no assumed success |

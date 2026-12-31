@@ -1,28 +1,24 @@
 import { academy } from "@/lib/site-content";
 
-const total = academy.results.reduce((sum, row) => sum + row.students, 0);
+const students = academy.results.flatMap((row, group) => Array.from({ length: row.students }, () => group));
 
-/** The supplied SSC 2025 breakdown, drawn to scale: one bar, split by students. */
-export default function Results({ heading = "h2" }: { heading?: "h2" | "h3" }) {
-  const Heading = heading;
+/** SSC 2025 as supplied: one small arch for each of the 88 students, so the result is counted, not claimed. */
+export default function Results({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="results">
+    <div className={"results" + (compact ? " results-compact" : "")}>
       <div className="results-head">
-        <Heading>Every SSC student passed in 2025.</Heading>
-        <p>A 100% result, with {academy.results[0].students} of {total} students earning Distinction.</p>
+        <h2>Every SSC student passed in 2025.</h2>
+        <p>Each arch is one of {students.length} students.</p>
       </div>
-      <div className="results-bar" data-grow aria-hidden="true">
-        {academy.results.map((row) => <span key={row.label} style={{ flexGrow: row.students }} />)}
+      <div className="results-field" aria-hidden="true">
+        {students.map((group, index) => <i key={index} data-group={group} />)}
       </div>
       <dl className="results-key">
-        {academy.results.map((row) => (
-          <div key={row.label} style={{ flexGrow: row.students }}>
-            <dt>{row.label}</dt>
-            <dd>{row.students} students</dd>
-          </div>
+        {academy.results.map((row, group) => (
+          <div key={row.label} data-group={group}><dt>{row.label}</dt><dd>{row.students}</dd></div>
         ))}
       </dl>
-      <p className="source">Results as supplied by the Academy.</p>
+      <p className="source">A 100% result. Figures as supplied by the Academy.</p>
     </div>
   );
 }

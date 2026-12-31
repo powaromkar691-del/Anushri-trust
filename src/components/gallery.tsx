@@ -11,8 +11,8 @@ import { PhotoSlot } from "./picture";
 type Item = { src: string; alt: string; caption: string; type: "image" | "video"; width: number; height: number; remote?: boolean };
 
 const illustrative: Item[] = [
-  { ...pictures.wide, caption: "The courtyard at sunrise", type: "image" },
   { ...pictures.roots, caption: "Banyan roots", type: "image" },
+  { ...pictures.wide, caption: "The courtyard at sunrise", type: "image" },
   { ...pictures.veranda, caption: "The verandah", type: "image" },
   { ...pictures.hills, caption: "Hills at dawn", type: "image" }
 ];
@@ -51,9 +51,12 @@ export default function Gallery() {
 
   return (
     <>
-      <p className="lead gallery-lead">{approved.length
-        ? "Photographs and videos from the Academy, the school and the Trust’s work."
+      <div className="gallery-head">
+        <h1>Gallery</h1>
+        <p className="lead">{approved.length
+          ? "Photographs and videos from the Academy, the school and the Trust’s work."
         : "For now, these are illustrative pictures. They do not show the Trust’s own buildings, students or events."}</p>
+      </div>
       <ul className={"gallery-grid" + (approved.length ? " is-approved" : "")}>
         {items.map((item, index) => (
           <li key={item.src}>
@@ -69,8 +72,8 @@ export default function Gallery() {
 
       {approved.length ? null : (
         <section className="gallery-next" aria-labelledby="next-title">
-          <h2 id="next-title" data-reveal="lead">Our own photographs come next</h2>
-          <p data-reveal>Photographs of the Academy, the school and our community work will appear here once the Trust has approved them.</p>
+          <h2 id="next-title">Our own photographs come next</h2>
+          <p>Photographs of the Academy, the school and our community work will appear here once the Trust has approved them.</p>
           <div className="slots">
             <PhotoSlot label="Academy" shape="left" />
             <PhotoSlot label="Bal Sanskar school" shape="arch" />

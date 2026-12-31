@@ -6,10 +6,10 @@
   /* Support */
   --forest-deep: #0f2c23;
   --forest-soft: #2a5445;
-  --gold-light: #d8be8a;
-  --sand: #e9dfcb;
-  --copper: #87492c;
-  --charcoal: #232a27;
+  --gold-light: #d8be8a;      /* the emblem's sun on green */
+  --sand: #dde5da;            /* pale leaf */
+  --sage: #b9cbbe;
+    --charcoal: #232a27;
   --ink-soft: #4b5650;      /* 7:1 on ivory */
   --on-forest: #d9dfd6;     /* body text on forest */
   --line: rgb(23 63 50 / .2);
@@ -33,10 +33,12 @@
   --max: 82rem;
   --s-section: clamp(5rem, 3.2rem + 7vw, 10rem);
   --s-block: clamp(2.25rem, 1.6rem + 2.6vw, 4.5rem);
-  --header: 5.75rem;
+  --header: 4.75rem;
 
   --radius: 4px;
+  --arch: clamp(3.5rem, 13vw, 13rem);   /* rise of the footer arch */
   --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
   --ease-in-out: cubic-bezier(.77, 0, .175, 1);
 }
-@media (max-width: 760px) { :root { --header: 4.75rem; } }
+@media (max-width: 760px) { :root { --header: 5rem; } }

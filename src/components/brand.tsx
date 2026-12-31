@@ -44,3 +44,13 @@ export function Lockup() {
     </span>
   );
 }
+
+/** The stacked version from the logo sheet, used in the hanging header mark. */
+export function StackedLockup() {
+  return (
+    <span className="stacked">
+      <Emblem />
+      <svg className="wordmark" viewBox={box(wordmark.viewBox)} aria-hidden="true" focusable="false"><use href="#brand-wordmark" /></svg>
+    </span>
+  );
+}

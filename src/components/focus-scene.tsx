@@ -9,76 +9,59 @@ import { Emblem } from "./brand";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+/** Order follows the drawing: light, child, shelter. */
 const areas = [
-  {
-    title: "Education",
-    text: "School support from Standard 1 to 12, and guidance for competitive and scholarship examinations, through Anushri Educational Academy in Malkapur.",
-    mark: "In our emblem, the light above.",
-    href: "/academy", link: "About the Academy"
-  },
-  {
-    title: "Child development",
-    text: "Activity-based, play-led early years for children aged 2 to 6, with room for values and personality to grow, at our Bal Sanskar school in Shahuwadi.",
-    mark: "In our emblem, the child at the centre.",
-    href: "/school", link: "About Bal Sanskar"
-  },
-  {
-    title: "Community welfare",
-    text: "Health awareness, social service and rural development. The Trust’s purpose reaches beyond the classroom to the communities its students come from.",
-    mark: "In our emblem, the figure that shelters them both.",
-    href: "/our-work", link: "About our work"
-  }
+  { id: "sun", title: "Education", text: "School support from Standard 1 to 12, and guidance for competitive and scholarship examinations.", mark: "The light above", href: "/academy", link: "About the Academy" },
+  { id: "child", title: "Child development", text: "Activity-based, play-led early years for children aged 2 to 6, with room for values to grow.", mark: "The child at the centre", href: "/school", link: "About Bal Sanskar" },
+  { id: "figure", title: "Community welfare", text: "Health awareness, social service and rural development, beyond the classroom.", mark: "The figure that shelters them", href: "/our-work", link: "About our work" }
 ];
 
-/** Scroll story: each focus area draws its own part of the Trust's emblem. */
+/** The emblem as a labelled diagram of the Trust's work. Text is always visible; scrolling draws the mark. */
 export default function FocusScene() {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
-    media.add({ wide: "(min-width: 900px) and (prefers-reduced-motion: no-preference)", small: "(max-width: 899px) and (prefers-reduced-motion: no-preference)" }, (context) => {
+    media.add({ wide: "(min-width: 1100px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)", rest: "(prefers-reduced-motion: no-preference)" }, (context) => {
       const { wide } = context.conditions as { wide: boolean };
-      const live = ".focus-live ";
-      const parts = [
-        { targets: live + ".emblem-sun", from: { y: 90, opacity: 0 }, to: { y: 0, opacity: 1 } },
-        { targets: live + ".emblem-child > *", from: { strokeDasharray: 1, strokeDashoffset: 1.002 }, to: { strokeDashoffset: 0 } },
-        { targets: live + ".emblem-line", from: { strokeDasharray: 1, strokeDashoffset: 1.002 }, to: { strokeDashoffset: 0 } }
-      ];
-      if (wide) {
-        const articles = gsap.utils.toArray<HTMLElement>(".focus-area");
-        parts.forEach((part, index) => {
-          gsap.fromTo(part.targets, part.from, { ...part.to, ease: "none", scrollTrigger: { trigger: articles[index], start: index ? "top 80%" : "top 72%", end: index === 2 ? "center 52%" : "top 28%", scrub: 0.5 } });
-        });
-      } else {
-        const timeline = gsap.timeline({ scrollTrigger: { trigger: ".focus-mark", start: "top 78%", once: true } });
-        [parts[2], parts[1], parts[0]].forEach((part, index) => {
-          timeline.fromTo(part.targets, part.from, { ...part.to, duration: index ? 0.7 : 1.5, ease: index ? "expo.out" : "power2.inOut" }, index ? "-=0.45" : 0);
-        });
-      }
+      const el = root.current;
+      if (!el) return;
+      const undrawn = { strokeDasharray: 1, strokeDashoffset: 1.002 };
+      const timeline = gsap.timeline({
+        defaults: { ease: wide ? "none" : "power2.inOut" },
+        scrollTrigger: wide ? { trigger: el, start: "top 55%", end: "bottom bottom", scrub: 0.5 } : { trigger: ".mark-emblem", start: "top 75%", once: true }
+      });
+      if (wide) el.classList.add("is-staged");
+      timeline
+        .fromTo(".mark-live .emblem-sun", { y: 110, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0)
+        .fromTo(".mark-lead-sun", { scaleX: 0 }, { scaleX: 1, duration: 0.25 }, 0.4)
+        .fromTo(".mark-live .emblem-child > *", undrawn, { strokeDashoffset: 0, duration: 0.6 }, 0.65)
+        .fromTo(".mark-lead-child", { scaleX: 0 }, { scaleX: 1, duration: 0.25 }, 1.15)
+        .fromTo(".mark-live .emblem-line", undrawn, { strokeDashoffset: 0, duration: 1 }, 1.35)
+        .fromTo(".mark-lead-figure", { scaleX: 0 }, { scaleX: 1, duration: 0.25 }, 2.25)
+        .to({}, { duration: 0.35 });
+      return () => el.classList.remove("is-staged");
     });
     return () => media.revert();
   }, { scope: root });
 
   return (
-    <section ref={root} className="focus" aria-labelledby="focus-title">
-      <div className="wrap focus-grid">
-        <div className="focus-mark" aria-hidden="true">
-          <div className="focus-emblem">
-            <Emblem className="focus-ghost" />
-            <Emblem className="focus-live" draw />
-          </div>
+    <section ref={root} className="mark" aria-labelledby="mark-title">
+      <div className="wrap mark-stage">
+        <h2 id="mark-title">Three commitments, one shelter.</h2>
+        <div className="mark-emblem" aria-hidden="true">
+          <Emblem className="mark-ghost" />
+          <Emblem className="mark-live" draw />
+          {areas.map((area) => <i key={area.id} className={"mark-lead mark-lead-" + area.id} />)}
         </div>
-        <div className="focus-list">
-          <h2 id="focus-title">Three commitments, one shelter.</h2>
-          {areas.map((area) => (
-            <article className="focus-area" key={area.title}>
-              <h3>{area.title}</h3>
-              <p>{area.text}</p>
-              <p className="focus-note">{area.mark}</p>
-              <Link className="link" href={area.href}>{area.link}</Link>
-            </article>
-          ))}
-        </div>
+        {areas.map((area) => (
+          <article key={area.id} className={"mark-area mark-area-" + area.id}>
+            <h3>{area.title}</h3>
+            <p className="mark-note">{area.mark}</p>
+            <p>{area.text}</p>
+            <Link className="link" href={area.href}>{area.link}</Link>
+          </article>
+        ))}
       </div>
     </section>
   );

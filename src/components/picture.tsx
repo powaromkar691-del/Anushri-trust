@@ -18,7 +18,7 @@ export function Picture({ name, sizes, shape = "plain", className = "", position
   const picture = pictures[name];
   return (
     <div className={`frame frame-${shape} ${className}`}>
-      <div className="frame-reveal" data-arch={priority ? undefined : ""}>
+      <div className="frame-reveal">
         <Image src={picture.src} width={picture.width} height={picture.height} alt={decorative ? "" : picture.alt} sizes={sizes} preload={priority}
           data-parallax={parallax || undefined} style={position ? { objectPosition: position } : undefined} />
       </div>
