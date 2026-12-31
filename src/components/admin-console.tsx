@@ -194,7 +194,7 @@ export default function AdminConsole() {
             <span className="eyebrow">Authorised access only</span><h1>Trust administration</h1>
             <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" /></label>
             <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" /></label>
-            <button className="btn btn-solid" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+            <button className="cnl-pill" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
           </form>
         ) : (
           <div className="admin-dashboard">
@@ -207,7 +207,7 @@ export default function AdminConsole() {
                   <label>Institution<select value={institution} onChange={(e) => setInstitution(e.target.value as typeof institution)}><option value="trust">Trust</option><option value="academy">Educational Academy</option><option value="school">Bal Sanskar School</option></select></label>
                   <label>Photo or video<input type="file" accept="image/*,video/*" onChange={(e: ChangeEvent<HTMLInputElement>) => setFile(e.target.files?.[0] || null)} required /></label>
                   <label>Accessible image description<input value={alt} onChange={(e) => setAlt(e.target.value)} maxLength={300} required placeholder="Describe what is visible, without identifying children by name." /></label>
-                  <button className="btn btn-solid" type="submit" disabled={busy || !file}><UploadCloud size={16} /> {busy ? "Uploading…" : "Upload for review"}</button>
+                  <button className="cnl-pill" type="submit" disabled={busy || !file}><UploadCloud size={16} /> {busy ? "Uploading…" : "Upload for review"}</button>
                 </form>
                 <div className="pending-review">
                   <div className="pending-review-heading"><div><span className="eyebrow">Private review queue</span><h2>Awaiting approval <span>{pending.length}</span></h2></div></div>

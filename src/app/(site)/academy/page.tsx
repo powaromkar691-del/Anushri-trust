@@ -1,5 +1,7 @@
-import type { CSSProperties } from "react";
-import Link from "next/link";
+import { Pill } from "@/components/window/pill";
+import ExamMarquee from "@/components/window/marquee";
+import Stats from "@/components/window/stats";
+import { AppCard, PageTop, Vista } from "@/components/window/vista";
 import { PhotoSlot } from "@/components/picture";
 import Results from "@/components/results";
 import { academy, trust } from "@/lib/site-content";
@@ -10,45 +12,32 @@ export const metadata = pageMetadata("/academy", "Anushri Educational Academy, M
 export default function AcademyPage() {
   return (
     <>
-      <section className="steps-open">
-        <div className="wrap steps-text">
-          <h1>Anushri Educational Academy, Malkapur</h1>
-          <p className="lead">Steady support from Standard 1 to Standard 12, and guidance for the examinations that open the next door.</p>
-          <div className="actions">
-            <Link className="btn btn-light" href="/contact?about=academy">Ask about admission</Link>
-            <a className="btn btn-outline" href={trust.phoneHref}>Call {trust.phone}</a>
-          </div>
+      <PageTop title={"Anushri Educational\nAcademy, Malkapur"} sub="Steady support from Standard 1 to Standard 12, and guidance for the examinations that open the next door."
+        actions={<><Pill label="Ask about admission" talk={0} /><Pill label={"Call " + trust.phone} href={trust.phoneHref} tone="ghost" /></>}>
+        <Vista picture="noon" className="cnl-hero-vista" position="50% 45%" priority>
+          <AppCard title="At a glance">
+            <dl className="card-list">
+              <div><dt>Standards</dt><dd>1 to 12</dd></div>
+              <div><dt>Boards</dt><dd>{academy.boards.join(" and ")}</dd></div>
+              <div><dt>Medium</dt><dd>{academy.mediums.join(" and ")}</dd></div>
+            </dl>
+          </AppCard>
+        </Vista>
+      </PageTop>
+      <ExamMarquee />
+      <section className="cnl-stats">
+        <h2 className="cnl-h2" data-reveal="">What each examination is</h2>
+        <dl className="cnl-stat-grid is-words is-three">{academy.exams.map((exam) => <div key={exam.short} className="cnl-stat" data-reveal=""><dt>{exam.short}</dt><dd>{exam.full}</dd></div>)}</dl>
+      </section>
+      <section className="split" aria-labelledby="taught-title">
+        <div className="split-copy">
+          <h2 className="cnl-h2" id="taught-title" data-reveal="">How students are taught</h2>
+          <ul className="big-rows" data-reveal="">{academy.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
         </div>
-        <ol className="steps" aria-label="Standards taught">
-          {Array.from({ length: 12 }, (_, index) => <li key={index} style={{ "--i": index } as CSSProperties}><span>{index + 1}</span></li>)}
-        </ol>
+        <PhotoSlot label="Reserved for a photograph of an Academy classroom" />
       </section>
-
-      <section className="wrap strip" aria-label="At a glance">
-        <dl>
-          <div><dt>Boards</dt><dd>{academy.boards.join(" and ")}</dd></div>
-          <div><dt>Medium</dt><dd>{academy.mediums.join(" and ")}</dd></div>
-          <div><dt>Teaching experience</dt><dd>10+ years</dd></div>
-          <div><dt>Students guided</dt><dd>1,000+</dd></div>
-        </dl>
-      </section>
-
-      <section className="section wrap" aria-labelledby="exams-title">
-        <h2 id="exams-title" className="measure">Guidance for competitive examinations</h2>
-        <dl className="exam-wall">
-          {academy.exams.map((exam) => <div key={exam.short}><dt>{exam.short}</dt><dd>{exam.full}</dd></div>)}
-        </dl>
-      </section>
-
-      <section className="bleed bleed-forest" aria-labelledby="taught-title">
-        <div className="bleed-text">
-          <h2 id="taught-title">How students are taught</h2>
-          <ul className="big-list">{academy.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-        </div>
-        <PhotoSlot label="Reserved for a photograph of an Academy classroom" shape="left" />
-      </section>
-
-      <section className="section wrap"><Results compact /></section>
+      <section className="results-section"><Results /></section>
+      <Stats title="Experience behind every class." items={[{ value: 10, suffix: "+", label: "Years of teaching experience" }, { value: 1000, suffix: "+", label: "Students guided" }]} source="Figures as supplied by the Academy." />
     </>
   );
 }

@@ -28,12 +28,11 @@ To fill a slot: add the file to `public/images/approved/`, add an entry to `pict
 | File | Size | Used on |
 |---|---|---|
 | `courtyard-wide.webp` | 2424×1364 | Home gateway and colonnade, About, Support, Gallery |
-| `courtyard-tall.webp` | 1024×1506 | Home gateway on phones |
 | `banyan-roots.webp` | 955×1257 | About, Gallery |
 | `veranda.webp` | 1120×800 | Gallery |
 | `hills-at-dawn.webp` | 1120×800 | Our Work, Gallery |
 | `canopy.webp` | 1530×952 | Home |
-| `steps.webp` | 1600×932 | Academy steps, menu (decorative) |
+| `hour-noon.webp`, `hour-dusk.webp`, `hour-night.webp` | 1700, 1900 and 2300 wide | The same scene recoloured for noon, dusk and night (stars drawn in). Windows across the site |
 
 Alt text is kept beside each picture in `src/lib/site-content.ts`; focal points are set where each picture is used.
 

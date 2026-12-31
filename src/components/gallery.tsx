@@ -6,18 +6,33 @@ import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { pictures } from "@/lib/site-content";
 import { GALLERY_BUCKET, supabase } from "@/lib/supabase";
-import { PhotoSlot } from "./picture";
+import GlassFolder, { type ArtRecipe, type FolderFile } from "./glass-folder";
+import { PageTop } from "./window/vista";
 
-type Item = { src: string; alt: string; caption: string; type: "image" | "video"; width: number; height: number; remote?: boolean };
+type Item = { album: string; src: string; alt: string; caption: string; type: "image" | "video"; width: number; height: number; remote?: boolean };
 
 const illustrative: Item[] = [
-  { ...pictures.roots, caption: "Banyan roots", type: "image" },
-  { ...pictures.wide, caption: "The courtyard at sunrise", type: "image" },
-  { ...pictures.veranda, caption: "The verandah", type: "image" },
-  { ...pictures.hills, caption: "Hills at dawn", type: "image" }
+  { ...pictures.wide, album: "courtyard", caption: "The courtyard at sunrise", type: "image" },
+  { ...pictures.noon, album: "courtyard", caption: "The courtyard by day", type: "image" },
+  { ...pictures.dusk, album: "courtyard", caption: "The courtyard at dusk", type: "image" },
+  { ...pictures.roots, album: "courtyard", caption: "Banyan roots", type: "image" },
+  { ...pictures.veranda, album: "courtyard", caption: "The verandah", type: "image" },
+  { ...pictures.hills, album: "courtyard", caption: "Hills at dawn", type: "image" }
 ];
 
-/** Shows approved uploads from Supabase when there are any, otherwise the illustrative set. */
+const leaf: ArtRecipe = { style: "marble", colors: ["#0f2c23", "#1d6a4f", "#8fb39f", "#173f32", "#b69558", "#ecdcae"], scale: 0.7, warp: 3.2, angle: 0.6, gloss: 0.4, veins: 0.3 };
+const morning: ArtRecipe = { style: "streak", colors: ["#f5f0e6", "#e4c98f", "#b69558", "#dde5da", "#8fb39f", "#ffffff"], scale: 0.7, warp: 1.5, angle: 0.4, gloss: 0.25, veins: 0 };
+
+/* Ids match gallery_assets.institution, so approved uploads land in the right folder. */
+const albums: { id: string; label: string; page?: { name: string; href: string }; art?: ArtRecipe; seed?: number }[] = [
+  { id: "courtyard", label: "The courtyard" },
+  { id: "academy", label: "Academy", page: { name: "About the Academy", href: "/academy" }, art: leaf, seed: 4 },
+  { id: "school", label: "Bal Sanskar", page: { name: "About the school", href: "/school" }, art: morning, seed: 9 },
+  { id: "trust", label: "Community work", page: { name: "About our work", href: "/our-work" }, art: leaf, seed: 21 }
+];
+const thumb = (item: Item) => (item.remote ? item.src : `/_next/image?url=${encodeURIComponent(item.src)}&w=640&q=75`);
+
+/** Glass folders by album, then every picture. Approved Supabase uploads replace the illustrative set. */
 export default function Gallery() {
   const [approved, setApproved] = useState<Item[]>([]);
   const [active, setActive] = useState<number | null>(null);
@@ -31,14 +46,14 @@ export default function Gallery() {
     if (!client) return;
     let mounted = true;
     void client.from("gallery_assets")
-      .select("storage_path, alt_text, caption, media_type")
+      .select("storage_path, alt_text, caption, media_type, institution")
       .eq("approved_for_publication", true)
       .order("sort_order", { ascending: true })
       .then(({ data, error }) => {
         if (!mounted || error || !data?.length) return;
         setApproved(data.map((row) => ({
           src: client.storage.from(GALLERY_BUCKET).getPublicUrl(row.storage_path).data.publicUrl,
-          alt: row.alt_text, caption: row.caption || "", type: row.media_type === "video" ? "video" : "image", width: 1200, height: 900, remote: true
+          album: row.institution, alt: row.alt_text, caption: row.caption || "", type: row.media_type === "video" ? "video" : "image", width: 1200, height: 900, remote: true
         })));
       });
     return () => { mounted = false; };
@@ -50,37 +65,38 @@ export default function Gallery() {
   const current = active === null ? null : items[active];
 
   return (
-    <>
-      <div className="gallery-head">
-        <h1>Gallery</h1>
-        <p className="lead">{approved.length
-          ? "Photographs and videos from the Academy, the school and the Trust’s work."
-        : "For now, these are illustrative pictures. They do not show the Trust’s own buildings, students or events."}</p>
+    <div className="gallery-page">
+      <PageTop title="Gallery" sub={approved.length
+        ? "Open a folder to look inside. Photographs and videos from the Academy, the school and the Trust’s work."
+        : "Open a folder to look inside. For now the pictures are illustrative, and do not show the Trust’s own buildings, students or events."} />
+      <div className="folders">
+        {albums.filter((album) => album.id !== "courtyard" || !approved.length).map((album, order) => {
+          const inside = items.filter((item) => item.album === album.id);
+          const files: FolderFile[] = inside.length
+            ? inside.map((item) => ({ name: item.caption || item.alt, image: item.type === "image" ? thumb(item) : undefined, meta: item.type === "video" ? "Video" : undefined }))
+            : [{ name: album.page?.name || album.label, meta: "Read the page", href: album.page?.href }];
+          return (
+            <GlassFolder key={album.id + inside.length} label={album.label} files={files} width={300} appearDelay={order * 90}
+              meta={inside.length ? undefined : "Photographs to follow"} image={album.id === "courtyard" ? thumb(illustrative[0]) : undefined} art={album.art} seed={album.seed}
+              action={inside.length ? "more" : "none"} menu={[{ label: "View as large pictures", onSelect: () => open(items.indexOf(inside[0])) }]}
+              onFileSelect={(_, index) => { if (inside[index]) open(items.indexOf(inside[index])); }} />
+          );
+        })}
       </div>
-      <ul className={"gallery-grid" + (approved.length ? " is-approved" : "")}>
+
+      <h2 className="cnl-h2 all-title">All pictures</h2>
+      <ul className="gallery-grid">
         {items.map((item, index) => (
           <li key={item.src}>
             <button type="button" onClick={() => open(index)} aria-label={"View larger: " + (item.caption || item.alt)}>
               {item.type === "video"
                 ? <video src={item.src} muted playsInline preload="metadata" />
-                : <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 760px) 100vw, 60vw" unoptimized={item.remote} preload={index === 0} />}
+                : <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 760px) 100vw, 33vw" unoptimized={item.remote} />}
             </button>
             {item.caption ? <p>{item.caption}</p> : null}
           </li>
         ))}
       </ul>
-
-      {approved.length ? null : (
-        <section className="gallery-next" aria-labelledby="next-title">
-          <h2 id="next-title">Our own photographs come next</h2>
-          <p>Photographs of the Academy, the school and our community work will appear here once the Trust has approved them.</p>
-          <div className="slots">
-            <PhotoSlot label="Academy" shape="left" />
-            <PhotoSlot label="Bal Sanskar school" shape="arch" />
-            <PhotoSlot label="Community work" shape="right" />
-          </div>
-        </section>
-      )}
 
       <dialog ref={dialog} className="lightbox" aria-label="Picture viewer" onClose={() => setActive(null)}
         onKeyDown={(event) => { if (event.key === "ArrowRight") step(1); if (event.key === "ArrowLeft") step(-1); }}
@@ -112,6 +128,6 @@ export default function Gallery() {
           <button type="button" onClick={close} aria-label="Close viewer"><X aria-hidden="true" /></button>
         </div>
       </dialog>
-    </>
+    </div>
   );
 }

@@ -58,12 +58,14 @@ export const navigation = [
 ] as const;
 
 const base = "/images/approved/";
-/** All crops come from one supplied picture. It is illustrative, not a Trust property. */
+/** All crops, including the noon, dusk and night colourings, come from one supplied picture. It is illustrative, not a Trust property. */
 export const pictures = {
   wide: { src: base + "courtyard-wide.webp", width: 2424, height: 1364, alt: "A banyan tree spreading over a tiled-roof courtyard at sunrise, with hills behind" },
-  tall: { src: base + "courtyard-tall.webp", width: 1024, height: 1506, alt: "A banyan tree over a courtyard at sunrise" },
   roots: { src: base + "banyan-roots.webp", width: 955, height: 1257, alt: "The trunk and hanging roots of a banyan tree beside a verandah" },
   veranda: { src: base + "veranda.webp", width: 1120, height: 800, alt: "A long verandah with a tiled roof, seen across a courtyard" },
   hills: { src: base + "hills-at-dawn.webp", width: 1120, height: 800, alt: "Mist over wooded hills at sunrise" },
-  canopy: { src: base + "canopy.webp", width: 1530, height: 952, alt: "Sunlight breaking through the branches of a banyan tree" }
+  canopy: { src: base + "canopy.webp", width: 1530, height: 952, alt: "Sunlight breaking through the branches of a banyan tree" },
+  noon: { src: base + "hour-noon.webp", width: 1700, height: 1192, alt: "The courtyard and banyan in daylight" },
+  dusk: { src: base + "hour-dusk.webp", width: 1900, height: 1257, alt: "The courtyard at dusk" },
+  night: { src: base + "hour-night.webp", width: 2300, height: 1294, alt: "The courtyard at night" }
 } as const;

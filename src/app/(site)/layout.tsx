@@ -1,15 +1,22 @@
 import type { ReactNode } from "react";
-import ScrollMotion from "@/components/scroll-motion";
-import SiteFooter from "@/components/site-footer";
-import SiteHeader from "@/components/site-header";
+import Cta from "@/components/window/cta";
+import Footer from "@/components/window/footer";
+import Header from "@/components/window/header";
+import WindowMotion from "@/components/window/motion";
+import { TalkProvider } from "@/components/window/talk";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <>
-      <SiteHeader />
-      <main id="main-content" tabIndex={-1}>{children}</main>
-      <SiteFooter />
-      <ScrollMotion />
-    </>
+    <div className="cnl-root">
+      <TalkProvider>
+        <Header />
+        <main id="main-content" tabIndex={-1}>
+          {children}
+          <Cta />
+        </main>
+        <Footer />
+        <WindowMotion />
+      </TalkProvider>
+    </div>
   );
 }

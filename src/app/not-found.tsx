@@ -1,17 +1,19 @@
 import Link from "next/link";
-import SiteFooter from "@/components/site-footer";
-import SiteHeader from "@/components/site-header";
+import Footer from "@/components/window/footer";
+import Header from "@/components/window/header";
+import { TalkProvider } from "@/components/window/talk";
+import { PageTop } from "@/components/window/vista";
 
 export default function NotFound() {
   return (
-    <>
-      <SiteHeader />
-      <main id="main-content" className="wrap not-found">
-        <h1>We can’t find that page.</h1>
-        <p>The address may be wrong, or the page may have moved.</p>
-        <Link className="btn btn-solid" href="/">Go to the homepage</Link>
-      </main>
-      <SiteFooter />
-    </>
+    <div className="cnl-root">
+      <TalkProvider>
+        <Header />
+        <main id="main-content" className="not-found">
+          <PageTop title="We can’t find that page." sub="The address may be wrong, or the page may have moved." actions={<Link className="cnl-pill" href="/">Go to the homepage</Link>} />
+        </main>
+        <Footer />
+      </TalkProvider>
+    </div>
   );
 }

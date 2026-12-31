@@ -1,56 +1,39 @@
 # Design system
 
-**Idea: shelter.** The emblem shows one figure sheltering another; the banyan shelters the courtyard. The emblem's arch frames pictures, its half-arches frame the two institutions, and its line is what animates.
+**Idea: windows.** Every section opens onto the same courtyard at a different hour: sunrise, noon, dusk, night. Calm white and dark cards float inside. The structure follows the "Cairn" landing page the owner supplied (see THIRD_PARTY.md), with the Trust's own content, colours and logo.
 
-Tokens live in `src/styles/tokens.css`.
+## Files
 
-## Colour: green leads
+- `src/styles/kit.css`: the adapted kit. `src/styles/site.css`: our additions. `tokens.css`: shared values.
+- `src/components/window/`: header, windows, buttons, dialog, hero chat, finder, story player, counters, beliefs, night window, footer.
+- `src/components/glass-folder.tsx`: supplied folder component, used in the Gallery.
 
-| Token | Value | Use |
-|---|---|---|
-| `--forest` | #173F32 | Header, openings, main bands, buttons on light |
-| `--forest-deep` | #0F2C23 | Footer arch, picture viewer |
-| `--sage` / `--sand` | #B9CBBE / #DDE5DA | Bal Sanskar, second halves, notices |
-| `--ivory` | #F5F0E6 | Reading sections; text and buttons on green |
-| `--gold` / `--gold-light` | #B69558 / #D8BE8A | The emblem's sun, the emblem diagram's lines, the smallest nested stage |
-| `--charcoal`, `--ink-soft` | #232A27, #4B5650 | Body text |
+## Colour
 
-Copper is no longer used.
+| Use | Value |
+|---|---|
+| Page | #F7F7F5 |
+| Text and main buttons | #111211 |
+| Brand green: logo, giant name, results | #173F32 |
+| Links, switches, progress | #1D6A4F |
+| Accent dots and step numbers | #8F6A22 |
+| Dark cards | #0B0B0C |
 
 ## Type
 
-- **Tiro Devanagari Marathi** (headings, motto) and **Mukta** (everything else). Both come from Indian type foundries and draw Latin and Devanagari together, so a Marathi version needs no new fonts.
-- Fluid `clamp()` scale from `--t-hero` to `--t-small`. Nothing is smaller than 16px.
-- Only Latin is preloaded. Devanagari loads when a page uses it.
+Newsreader for headings, Inter for everything else, JetBrains Mono for the badge, clock and counters, Tiro Devanagari Marathi for the motto. Text and touch targets are larger than in the reference.
 
-## Layout: each page takes its shape from its content
+## Replaced from the reference
 
-| Page | Structure |
+| Reference | Here |
 |---|---|
-| Home | An arch you scroll through; the emblem as a labelled diagram; two institutions under one full-width arch; 88 arches for 88 SSC students; the courtyard through a colonnade |
-| About | Large type over a panorama; vision and mission as two halves; values climbing like steps |
-| Our Work | Opens as an index of the four areas |
-| Academy | The twelve standards are the opening, with the picture inside the steps |
-| Bal Sanskar | The emblem's child under an arch; four stages as nested arches |
-| Gallery | Collage; collapses to one column |
-| Contact | Two full-height halves: phone number, form |
-| Support | An ivory arch standing in front of the picture |
+| AI support chat | Example questions families ask, answered with supplied facts |
+| Live call counter | The time in Shahuwadi |
+| Customer logos | Examination names |
+| Build, test and deploy an agent | Find the right place for your child, ending in a real enquiry |
+| "Run 500 calls" | Count the 88 SSC 2025 students |
+| Recorded support call | The Trust's story, read along or aloud |
+| Customer quotes | Belief, vision and mission |
+| Email capture | A question that opens as a text message |
 
-Header: links either side of a hanging emblem (1180px and up), menu button (tablets), fixed Call / Write / Menu bar (phones). Every page ends under one wide footer arch (`--arch`).
-
-## Components
-
-| Component | File |
-|---|---|
-| Header, menu | `site-header.tsx` |
-| Closing motto and footer | `site-footer.tsx` |
-| Emblem, lockup, shared outlines | `brand.tsx` |
-| Picture and reserved photo slot | `picture.tsx` |
-| Results, one arch per student | `results.tsx` |
-| Gallery and viewer | `gallery.tsx` |
-| Colonnade | `colonnade.tsx` |
-| Enquiry form | `contact-form.tsx` |
-
-## Avoid
-
-Glows, gradient text, glass panels, icon-card grids, labels above headings, decorative numbering, all-caps labels, sections that fade in as you scroll, and any fact the Trust has not supplied.
+Never add testimonials, numbers, offices or partners the Trust has not supplied.
