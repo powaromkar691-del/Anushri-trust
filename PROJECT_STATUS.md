@@ -18,7 +18,7 @@ Updated 31 December 2026. The window design is on branch `feat/window-design`; p
 | Lint, types, build | Pass; one lint warning, an `<img>` in admin |
 | 8 routes × 10 screen sizes: overflow, clipping, overlap, header, images, console | Clean |
 | axe WCAG 2.2 AA at 390px and 1440px | No violations. Text over the hero picture was judged by eye |
-| Chat, finder, player, folders, menu, dialog, form | 24 of 24 pass |
+| Chat, finder, player, folders, menu, dialog, form | 25 of 25 pass on the deployed preview |
 | No JavaScript; reduced motion | All content visible |
 | Slow phone simulation | Homepage headline 2.3s, picture 2.4s |
 
