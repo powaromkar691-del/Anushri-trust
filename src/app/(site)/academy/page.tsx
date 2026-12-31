@@ -1,3 +1,4 @@
+import Admissions from "@/components/window/admissions";
 import { Pill } from "@/components/window/pill";
 import ExamMarquee from "@/components/window/marquee";
 import Stats from "@/components/window/stats";
@@ -7,7 +8,7 @@ import Results from "@/components/results";
 import { academy, trust } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/academy", "Anushri Educational Academy, Malkapur", "Standards 1 to 12 in Malkapur: SSC and CBSE, English and Semi-English, with guidance for JEE, NEET, CET, NDA, NMMS and scholarship examinations.");
+export const metadata = pageMetadata("/academy", "Anushri Educational Academy, Malkapur", "Standards 1 to 12 in Malkapur: SSC and CBSE, Marathi, English and Semi-English, with guidance for JEE, NEET, CET, NDA, NMMS and scholarship examinations.");
 
 export default function AcademyPage() {
   return (
@@ -19,12 +20,13 @@ export default function AcademyPage() {
             <dl className="card-list">
               <div><dt>Standards</dt><dd>1 to 12</dd></div>
               <div><dt>Boards</dt><dd>{academy.boards.join(" and ")}</dd></div>
-              <div><dt>Medium</dt><dd>{academy.mediums.join(" and ")}</dd></div>
+              <div><dt>Medium</dt><dd>{academy.mediums.join(", ").replace(/, ([^,]*)$/, " and $1")}</dd></div>
             </dl>
           </AppCard>
         </Vista>
       </PageTop>
       <ExamMarquee />
+      <Admissions />
       <section className="cnl-stats">
         <h2 className="cnl-h2" data-reveal="">What each examination is</h2>
         <dl className="cnl-stat-grid is-words is-three">{academy.exams.map((exam) => <div key={exam.short} className="cnl-stat" data-reveal=""><dt>{exam.short}</dt><dd>{exam.full}</dd></div>)}</dl>

@@ -27,7 +27,8 @@ const jsonLd = {
     {
       "@type": "EducationalOrganization",
       name: academy.name,
-      description: "Educational services for Standards 1–12, with SSC, CBSE, English and Semi-English medium, and competitive examination guidance."
+      description: "Educational services for Standards 1–12, with SSC, CBSE, Marathi, English and Semi-English medium, and competitive examination guidance.",
+      sameAs: [academy.links.instagram, academy.links.youtube]
     },
     {
       "@type": "EducationalOrganization",

@@ -30,7 +30,7 @@ Updated 31 December 2026. The window design is published to production from `mai
 2. Supabase project details, so enquiries, gallery uploads and admin work. Until then the form prepares a text message and says so.
 3. Confirmation of new wording: vision and mission, values, and the description of the emblem.
 4. Confirmation of the SSC 2025 results and "10+ years" / "1,000+ students".
-5. Institution addresses, official email, social links, governing body.
+5. Institution addresses, official email, governing body. Update the admission year each season in `src/lib/site-content.ts` (`admissions.year`).
 6. Verified donation details. Payments stay off.
 
 ## Known

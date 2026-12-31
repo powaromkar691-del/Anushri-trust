@@ -22,7 +22,19 @@ export const academy = {
   displayName: "Anushri Educational Academy",
   place: "Malkapur",
   boards: ["SSC", "CBSE"],
-  mediums: ["English", "Semi-English"],
+  mediums: ["Marathi", "English", "Semi-English"],
+  courses: [
+    { title: "बालसंस्कार व ब्रेन डेव्हलपमेंट स्कूल", text: "Bal Sanskar & Brain Development School, Shahuwadi", lang: "mr" },
+    { title: "1st to 10th", text: "Marathi, Semi-English, English and CBSE" },
+    { title: "NMMS and Scholarship", text: "Guidance for NMMS and scholarship examinations" },
+    { title: "11th and 12th Science", text: "Science stream" },
+    { title: "NEET, JEE and MHT-CET", text: "Foundation courses" }
+  ],
+  links: {
+    information: "https://winapp.in/anushrieducationalacademy",
+    instagram: "https://www.instagram.com/anushriacadamy",
+    youtube: "https://www.youtube.com/@anushri_educational_academy"
+  },
   exams: [
     { short: "JEE", full: "Joint Entrance Examination" },
     { short: "NEET", full: "National Eligibility cum Entrance Test" },
@@ -37,6 +49,13 @@ export const academy = {
     { label: "First Class", students: 41 },
     { label: "Second Class", students: 25 }
   ]
+} as const;
+
+/** Update the year here each season; it appears on the homepage, Academy and Bal Sanskar pages. */
+export const admissions = {
+  year: "2026–27",
+  welcome: "Welcome to Anushri School & Academy, Malkapur.",
+  promise: "Quality education, personal attention and a bright future."
 } as const;
 
 export const school = {

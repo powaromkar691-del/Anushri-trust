@@ -2,7 +2,7 @@ import { Emblem } from "@/components/brand";
 import { PhotoSlot } from "@/components/picture";
 import { Pill } from "@/components/window/pill";
 import { AppCard, PageTop, ScrubHeading, Vista } from "@/components/window/vista";
-import { school, trust } from "@/lib/site-content";
+import { admissions, school, trust } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("/school", "Bal Sanskar & Brain Development School, Shahuwadi", "Play Group, Nursery, Junior KG and Senior KG in Shahuwadi for children aged 2 to 6, with activity-based and play-led learning.");
@@ -17,7 +17,7 @@ export default function SchoolPage() {
       <section className="cnl-stats">
         <h2 className="cnl-h2" data-reveal="">Four stages, from first steps to primary school</h2>
         <ol className="cnl-stat-grid is-words">{school.stages.map((stage, index) => <li key={stage} className="cnl-stat" data-reveal=""><small>Stage {index + 1}</small><strong>{stage}</strong></li>)}</ol>
-        <p className="source">Call us to find the right stage for your child.</p>
+        <p className="source">Admissions open {admissions.year}. Call us to find the right stage for your child.</p>
       </section>
       <section className="cnl-way"><ScrubHeading text={"Learning that feels like play,\nand values that stay for life"} /></section>
       <section className="split" aria-labelledby="day-title">

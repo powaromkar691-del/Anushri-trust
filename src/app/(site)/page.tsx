@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import Admissions from "@/components/window/admissions";
 import Beliefs from "@/components/window/beliefs";
 import Finder from "@/components/window/finder";
 import HeroChat from "@/components/window/hero-chat";
@@ -21,6 +22,7 @@ export default function HomePage() {
         <Vista picture="wide" className="cnl-hero-vista is-tall" position="62% 45%" priority><HeroChat /></Vista>
       </PageTop>
       <ExamMarquee />
+      <Admissions />
       <Finder />
       <Story />
       <Stats title="Every SSC student passed." source="Figures as supplied by the Academy." items={[

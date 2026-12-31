@@ -7,7 +7,7 @@ import { useReducedMotion } from "motion/react";
 
 /** Questions a family might ask, answered only with facts the Trust has supplied. */
 const scenes = [
-  { label: "Academy", ask: "My son is starting Standard 9. Can you help with his studies?", reply: "Yes. Our Academy in Malkapur supports Standards 1 to 12, in SSC and CBSE, English and Semi-English.", link: { label: "See the Academy", href: "/academy" }, then: "And he can prepare for JEE or NEET?" },
+  { label: "Academy", ask: "My son is starting Standard 9. Can you help with his studies?", reply: "Yes. Our Academy in Malkapur supports Standards 1 to 12, in SSC and CBSE, Marathi, English and Semi-English.", link: { label: "See the Academy", href: "/academy" }, then: "And he can prepare for JEE or NEET?" },
   { label: "Bal Sanskar", ask: "My daughter is only three. Is she too young for school?", reply: "Not at all. Our school in Shahuwadi welcomes children from 2 to 6, and learning begins with play.", link: { label: "See the school", href: "/school" }, then: "So she starts in Play Group?" },
   { label: "The Trust", ask: "Is the Trust only about teaching?", reply: "Education is where it starts. We also work for health awareness, social service and rural development.", link: { label: "See our work", href: "/our-work" }, then: "How can I help?" }
 ];

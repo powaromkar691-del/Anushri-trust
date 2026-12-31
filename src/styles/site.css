@@ -5,7 +5,7 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 p { text-wrap: pretty; }
 address { font-style: normal; }
 button { cursor: pointer; touch-action: manipulation; }
-:lang(sa) { font-family: var(--font-devanagari), "Noto Serif Devanagari", serif; letter-spacing: 0; }
+:lang(sa), :lang(mr) { font-family: var(--font-devanagari), "Noto Serif Devanagari", serif; letter-spacing: 0; }
 main:focus { outline: none; }
 .skip-link { position: fixed; z-index: 100; top: .75rem; left: .75rem; padding: .7rem 1.1rem; border-radius: 999px; background: #111211; color: #fff; transform: translateY(-300%); }
 .skip-link:focus { transform: none; }
@@ -187,3 +187,11 @@ html:has(dialog[open]) { overflow: hidden; }
 .folders { gap: 56px 28px; }
 @media (max-width: 640px) { .cnl-form input { flex: none; height: 48px; } .cnl-form .cnl-pill { height: 48px; } }
 .cnl-step-body > div { visibility: hidden; transition: visibility 0s .5s; } .cnl-steps li.is-on .cnl-step-body > div { visibility: visible; transition-delay: 0s; }
+
+/* Admissions and official links */
+.text-link { color: var(--cnl-agent); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.is-words dt:lang(mr) { line-height: 1.35; }
+.admissions-action { margin-top: 1.6rem; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.contact-links a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
+[aria-labelledby="admissions-title"] dt { text-wrap: balance; }

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Lockup } from "@/components/brand";
-import { trust } from "@/lib/site-content";
+import { academy, trust } from "@/lib/site-content";
 
 const columns = [
   { title: "The Trust", links: [{ label: "About", href: "/about" }, { label: "Our work", href: "/our-work" }, { label: "Gallery", href: "/gallery" }, { label: "Support us", href: "/donate" }] },
   { title: "Learn", links: [{ label: "Educational Academy, Malkapur", href: "/academy" }, { label: "Bal Sanskar school, Shahuwadi", href: "/school" }] },
-  { title: "Contact", links: [{ label: trust.phone, href: trust.phoneHref }, { label: "Write to us", href: "/contact" }] }
+  { title: "Contact", links: [{ label: trust.phone, href: trust.phoneHref }, { label: "Write to us", href: "/contact" }, { label: "Instagram", href: academy.links.instagram }, { label: "YouTube", href: academy.links.youtube }, { label: "Academy information", href: academy.links.information }] }
 ];
 
 export default function Footer() {
@@ -20,7 +20,7 @@ export default function Footer() {
         {columns.map((column) => (
           <div key={column.title} className="cnl-foot-col">
             <h2>{column.title}</h2>
-            <ul>{column.links.map((link) => <li key={link.href}>{link.href.startsWith("/") ? <Link href={link.href}>{link.label}</Link> : <a href={link.href}>{link.label}</a>}</li>)}</ul>
+            <ul>{column.links.map((link) => <li key={link.href}>{link.href.startsWith("/") ? <Link href={link.href}>{link.label}</Link> : <a href={link.href} {...(link.href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{link.label}</a>}</li>)}</ul>
           </div>
         ))}
       </div>
