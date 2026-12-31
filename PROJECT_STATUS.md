@@ -1,6 +1,6 @@
 # Project status
 
-Updated 31 December 2026. Branch `feat/premium-redesign`; `main` is unchanged.
+Updated 31 December 2026. Published to production from `main`.
 
 ## Done
 
@@ -36,5 +36,5 @@ Updated 31 December 2026. Branch `feat/premium-redesign`; `main` is unchanged.
 ## Known
 
 - The Figma file shows the first layout, not this one.
-- `anushri-trust-live-op-76b1.vercel.app` sends `X-Robots-Tag: noindex`, so Google will not list it. `anushri-trust-live.vercel.app` does not. The canonical address is still the first, as the brief requires. Set `NEXT_PUBLIC_SITE_URL` to the final address to change it everywhere.
+- Main address: `anushri-trust-live.vercel.app`. The older `anushri-trust-live-op-76b1.vercel.app` still works, but Vercel sends `noindex` there, so Google will not list it. When the Trust has its own domain, set `NEXT_PUBLIC_SITE_URL` in Vercel and redeploy.
 - Admin reviewers see only a text description of pending uploads, not the picture. Fix this before real photographs of children are uploaded.
