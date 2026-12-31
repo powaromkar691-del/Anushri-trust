@@ -1,11 +1,8 @@
 "use client";
 
+import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { withMotion } from "@/lib/gsap";
 
 /**
  * Scroll motion shared by every page. Load-time motion is CSS, so nothing flashes.
@@ -15,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export default function WindowMotion() {
   const pathname = usePathname();
 
-  useGSAP(() => {
+  useLayoutEffect(() => withMotion(({ gsap, ScrollTrigger }) => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const all = (selector: string) => gsap.utils.toArray<HTMLElement>(selector);
@@ -68,9 +65,9 @@ export default function WindowMotion() {
       all("[data-foot-word]").forEach((word) => gsap.fromTo(word, { yPercent: 70 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: word.parentElement, start: "top bottom", end: "bottom bottom", scrub: true } }));
       return () => undo.forEach((fn) => fn());
     });
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    if (document.fonts?.status === "loading") document.fonts.ready.then(() => ScrollTrigger.refresh());
     return () => media.revert();
-  }, { dependencies: [pathname], revertOnUpdate: true });
+  }), [pathname]);
 
   return null;
 }

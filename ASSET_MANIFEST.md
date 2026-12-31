@@ -34,6 +34,8 @@ To fill a slot: add the file to `public/images/approved/`, add an entry to `pict
 | `canopy.webp` | 1530×952 | Home |
 | `hour-noon.webp`, `hour-dusk.webp`, `hour-night.webp` | 1700, 1900 and 2300 wide | The same scene recoloured for noon, dusk and night (stars drawn in). Windows across the site |
 
+Resized copies are cached for 31 days, so give a replacement picture a new file name. Widths stop at 1920 (`next.config.ts`) because the original is 1672px wide; raise that if a larger original arrives.
+
 Alt text is kept beside each picture in `src/lib/site-content.ts`; focal points are set where each picture is used.
 
 Crops are enlarged 1.45 to 2 times from a 1672px original. A larger original would look sharper on big monitors. The scene appears to be generated artwork, so the site calls it illustrative.
@@ -48,3 +50,7 @@ Crops are enlarged 1.45 to 2 times from a 1672px original. A larger original wou
 | `../favicon.svg`, `src/app/apple-icon.png` | Browser and phone icons |
 
 The sheet is a small JPG, so vectors were derived from it. The emblem's centre lines were fitted to the original pixels (squared error 0.24% of the emblem's total). The lettering was traced. In page lockups the Sanskrit motto is outlined from Mukta Medium for sharpness. **If the designer has the original vector file, use it instead.** The earlier flame-and-book concept is kept in `docs/archive/previous-logo-concept/`.
+
+## Font file (`src/fonts/`)
+
+`tiro-devanagari-marathi-subset.woff2` (23 KB) holds the letters used in our own Marathi and Sanskrit text, with all their joined forms. If new text needs another letter, the browser fetches the full 62 KB face, which is still in the build, by itself, so nothing breaks. Remake the subset when that happens often.

@@ -2,16 +2,14 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MessageSquareText, PencilLine, Phone } from "lucide-react";
-import { useReducedMotion } from "motion/react";
 import { openTextMessage } from "@/lib/enquiry";
+import { motionNow, withMotion } from "@/lib/gsap";
 import { academy, school, trust } from "@/lib/site-content";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useTalk } from "./talk";
 import { ScrubHeading, Vista } from "./vista";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
   { title: "Tell us your child’s stage", text: "Choose the early years, or a standard from 1 to 12, to see which of our two places fits.", head: "Your child" },
@@ -41,7 +39,7 @@ export default function Finder() {
   const reduced = useReducedMotion();
   const talk = useTalk();
 
-  useLayoutEffect(() => {
+  useLayoutEffect(() => withMotion(({ gsap, ScrollTrigger }) => {
     const el = section.current;
     if (!el || !pin.current) return;
     const media = gsap.matchMedia();
@@ -58,7 +56,7 @@ export default function Finder() {
       return () => { trigger.current = null; el.style.removeProperty("--cnl-sp"); };
     });
     return () => media.revert();
-  }, []);
+  }), []);
 
   /* The card changes height between steps and its content re-enters. */
   useLayoutEffect(() => {
@@ -67,7 +65,8 @@ export default function Finder() {
     const to = el.offsetHeight;
     const from = height.current;
     height.current = to;
-    if (!from || reduced) return;
+    const gsap = motionNow()?.gsap;
+    if (!from || reduced || !gsap) return;
     const context = gsap.context(() => {
       if (Math.abs(from - to) > 1) gsap.fromTo(el, { height: from }, { height: to, duration: 0.7, ease: "expo.inOut", clearProps: "height" });
       gsap.fromTo(el.querySelectorAll("[data-st]"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.045, delay: 0.08, ease: "power3.out", clearProps: "all" });

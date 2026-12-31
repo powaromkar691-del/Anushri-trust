@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, ImagePlus, LogOut, ShieldCheck, Trash2, UploadCloud } from "lucide-react";
-import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { supabase } from "@/lib/supabase";
+import { isSupabaseConfigured } from "@/lib/supabase-config";
 
 type AdminProfile = { role: "super_admin" | "content_editor" | "finance_admin" };
 type PendingAsset = {

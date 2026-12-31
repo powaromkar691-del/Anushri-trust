@@ -218,7 +218,7 @@
 .cnl-wave[data-who=caller] i{background:color-mix(in oklab,var(--cnl-accent) 75%,#fff)}
 .cnl-wave[data-who=agent] i{background:color-mix(in oklab,var(--cnl-agent) 55%,#fff)}
 .cnl-tx{position:relative;height:196px;overflow:hidden;margin-top:8px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 78%,transparent)}
-.cnl-tx-track{padding:18px 2px 80px}
+.cnl-tx-track{padding:18px 2px 80px;transition:transform .7s var(--cnl-ease)}
 .cnl-tx-line{padding:7px 0;transition:opacity .5s}
 .cnl-tx-line small{display:block;font:500 12px/1 var(--cnl-mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:6px}
 .cnl-tx-line[data-who=agent] small{color:color-mix(in oklab,var(--cnl-agent) 60%,#fff)}

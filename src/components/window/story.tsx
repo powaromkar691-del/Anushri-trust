@@ -1,10 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { Check, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
-import { useReducedMotion } from "motion/react";
 import { Emblem } from "@/components/brand";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Lines, Vista } from "./vista";
 
 /** The Trust's story in its own supplied facts. Each line can add a fact to the card beside the player. */
@@ -95,8 +94,8 @@ export default function Story() {
 
   useLayoutEffect(() => {
     const el = track.current?.children[index] as HTMLElement | undefined;
-    if (el) gsap.to(track.current, { y: -Math.max(0, el.offsetTop - 26), duration: reduced ? 0 : 0.7, ease: "expo.out" });
-  }, [index, reduced]);
+    if (el) track.current!.style.transform = `translateY(${-Math.max(0, el.offsetTop - 26)}px)`;
+  }, [index]);
   useEffect(() => draw(now.current), [draw]);
 
   const seek = (to: number) => { now.current = to; setT(to); draw(to); speaking.current = false; window.speechSynthesis?.cancel(); };

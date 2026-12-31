@@ -1,16 +1,12 @@
 import { createBrowserClient } from "@supabase/ssr";
-
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-export const isSupabaseConfigured = Boolean(url && key);
+import { isSupabaseConfigured, supabaseKey, supabaseUrl } from "./supabase-config";
 
 /**
  * Browser client only. Keep all privileged payment and service-role operations
  * in server-side route handlers; never ship a service-role key to the browser.
+ *
+ * Public pages load this file with import() when they need it: it is about 68 KB.
  */
 export const supabase = isSupabaseConfigured
-  ? createBrowserClient(url!, key!)
+  ? createBrowserClient(supabaseUrl!, supabaseKey!)
   : null;
-
-export const GALLERY_BUCKET = "trust-gallery-public";

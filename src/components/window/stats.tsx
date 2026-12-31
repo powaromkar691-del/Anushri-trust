@@ -1,18 +1,15 @@
 "use client";
 
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useLayoutEffect, useRef } from "react";
+import { withMotion } from "@/lib/gsap";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 export type Stat = { value: number; suffix?: string; label: string; note?: string };
 const format = (stat: Stat, value: number) => Math.round(value).toLocaleString("en-IN") + (stat.suffix || "");
 
 /** Numbers count up on arrival. The real value is in the markup, so nothing depends on the animation. */
 export default function Stats({ title, items, source }: { title: string; items: Stat[]; source?: string }) {
   const grid = useRef<HTMLDivElement>(null);
-  useGSAP(() => {
+  useLayoutEffect(() => withMotion(({ gsap }) => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       if (!grid.current || grid.current.getBoundingClientRect().top < window.innerHeight) return;
@@ -22,7 +19,7 @@ export default function Stats({ title, items, source }: { title: string; items: 
       });
     });
     return () => media.revert();
-  }, { scope: grid });
+  }), [items]);
   return (
     <section className="cnl-stats">
       <h2 className="cnl-h2" data-reveal="">{title}</h2>

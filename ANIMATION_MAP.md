@@ -1,18 +1,20 @@
 # Animation map
 
-CSS runs load motion. GSAP runs scroll motion, the hero chat and the finder. Motion for React runs the picture viewer.
+CSS runs load motion. It also runs the picture viewer and the story text. GSAP runs scroll motion, the hero chat and the finder. It is fetched after the page is on screen, and not at all with reduced motion, so start it with `withMotion` from `src/lib/gsap.ts` and never import it directly.
+
+The headline and the main window move in but do not fade in. Starting them transparent delays the largest paint.
 
 | Where | What happens | Trigger | Reduced motion |
 |---|---|---|---|
 | Page opening | Headline lines rise from a mask, the window lifts in | Load | Still |
 | Main window | Opens from framed to full width; picture and cards drift with the mouse | Scroll, mouse | Still |
-| Hero chat | Question, typing dots that become the answer, follow-up. Pauses on hover, keyboard focus or off screen | Automatic | Finished state |
+| Hero chat | The first conversation is there from the start. Then: question, typing dots that become the answer, follow-up. Pauses on hover, keyboard focus or off screen | Automatic | Finished state |
 | Examination names | Endless row, pauses on hover | Automatic | Static row |
 | Headings | Words brighten as they arrive | Scroll | Full colour |
 | Finder | Pinned four steps on screens 1024px and wider; the card changes height | Scroll or click | Click only |
 | Story player | Waveform and words follow the voice. Sound is off until asked for | First view | Does not start by itself |
 | Counters | Count up | First view | Final value |
-| Beliefs | Move on every 7 seconds; pause on hover or focus | Automatic | Click only |
+| Beliefs | Move on every 7 seconds; pause on hover, focus or off screen | Automatic | Click only |
 | Other windows | Open from a smaller frame | Scroll | Still |
 | Giant name | Rises | Scroll | Still |
 | Glass folders | Lean, lift and fan their files | Hover, click | Instant |

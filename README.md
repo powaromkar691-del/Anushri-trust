@@ -32,7 +32,7 @@ Project documents: [status](PROJECT_STATUS.md), [design system](DESIGN_SYSTEM.md
 
 - Next.js App Router, React, TypeScript
 - Tailwind CSS v4 base with a bespoke stylesheet in `src/styles`
-- GSAP and ScrollTrigger for scroll animation, Motion for the gallery viewer
+- GSAP and ScrollTrigger for scroll animation, fetched after the page is on screen (`src/lib/gsap.ts`)
 - Supabase (optional until configured)
 - Lucide icons
 

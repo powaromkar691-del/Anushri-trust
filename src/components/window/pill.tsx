@@ -2,7 +2,7 @@
 
 import { useRef, type PointerEvent } from "react";
 import Link from "next/link";
-import gsap from "gsap";
+import { motionNow } from "@/lib/gsap";
 import { useTalk } from "./talk";
 
 type PillProps = { label: string; href?: string; tone?: "light" | "ghost"; size?: "lg"; talk?: number | true };
@@ -15,9 +15,9 @@ export function Pill({ label, href, tone, size, talk }: PillProps) {
     const el = ref.current;
     if (!el || event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = el.getBoundingClientRect();
-    gsap.to(el, { x: (event.clientX - box.left - box.width / 2) * 0.22, y: (event.clientY - box.top - box.height / 2) * 0.3, duration: 0.4, ease: "power3.out" });
+    motionNow()?.gsap.to(el, { x: (event.clientX - box.left - box.width / 2) * 0.22, y: (event.clientY - box.top - box.height / 2) * 0.3, duration: 0.4, ease: "power3.out" });
   };
-  const rest = () => { if (ref.current) gsap.to(ref.current, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1,0.45)" }); };
+  const rest = () => { if (ref.current) motionNow()?.gsap.to(ref.current, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1,0.45)" }); };
   const props = { className: "cnl-pill" + (size ? " is-lg" : "") + (tone ? " is-" + tone : ""), onPointerMove: lean, onPointerLeave: rest };
   const inner = <span className="cnl-roll" data-t={label}><span>{label}</span></span>;
   const attach = (node: HTMLElement | null) => { ref.current = node; };

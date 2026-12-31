@@ -1,5 +1,5 @@
 import { trust } from "@/lib/site-content";
-import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { isSupabaseConfigured } from "@/lib/supabase-config";
 
 export const enquirySubjects = ["Academy admission, Malkapur", "Bal Sanskar school admission, Shahuwadi", "The Trust’s work", "Supporting the Trust", "Something else"] as const;
 
@@ -16,12 +16,13 @@ export function openTextMessage(text: string): EnquiryResult {
 
 /** Stores the enquiry when Supabase is configured; otherwise prepares a text message and says so. */
 export async function submitEnquiry(values: Enquiry): Promise<EnquiryResult> {
-  if (!supabase) {
+  if (!isSupabaseConfigured) {
     const contact = [values.name, values.phone, values.email].filter(Boolean).join(", ");
     return openTextMessage(`${values.subject}\n${values.message}\n${contact}`);
   }
   try {
-    const { error } = await supabase.from("enquiries").insert(values);
+    const { supabase } = await import("@/lib/supabase");
+    const { error } = await supabase!.from("enquiries").insert(values);
     if (!error) return { kind: "sent", text: "Thank you. We have received your message." };
   } catch { /* handled below */ }
   return { kind: "failed", text: `Your message was not sent. It is still here, so you can try again, or call ${trust.phone}.` };
