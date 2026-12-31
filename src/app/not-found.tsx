@@ -1,12 +1,17 @@
 import Link from "next/link";
+import SiteFooter from "@/components/site-footer";
+import SiteHeader from "@/components/site-header";
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="not-found">
-      <span className="eyebrow">404 · Page not found</span>
-      <h1 className="display">This page is not here.</h1>
-      <p>The page may have moved. Return to the Anushri Charitable Trust homepage.</p>
-      <Link className="btn btn-dark" href="/">Back to home</Link>
-    </main>
+    <>
+      <SiteHeader />
+      <main id="main-content" className="wrap not-found">
+        <h1>We can’t find that page.</h1>
+        <p>The address may be wrong, or the page may have moved.</p>
+        <Link className="btn btn-solid" href="/">Go to the homepage</Link>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

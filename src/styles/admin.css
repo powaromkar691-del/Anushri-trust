@@ -1,0 +1,17 @@
+.admin-page { min-height: 100svh; padding: 1.5rem var(--gutter) 4rem; }
+.admin-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.admin-top a, .admin-top span, .admin-note, .admin-signout { display: inline-flex; align-items: center; gap: .5rem; }
+.admin-panel { max-width: 58rem; margin: 3rem auto 0; padding: clamp(1.5rem, 4vw, 3.5rem); background: #fffdf8; border: 1px solid var(--line); border-radius: var(--radius); }
+.admin-logo { width: 13rem; margin-bottom: 2.5rem; }
+.admin-page h1 { font-size: var(--t-2); margin-block: .4rem .8rem; }
+.admin-page h2 { font-size: var(--t-3); margin-block: .3rem .6rem; }
+.admin-form, .admin-upload { display: grid; gap: 1.1rem; max-width: 32rem; }
+.admin-dashboard { display: grid; gap: 2.5rem; }
+.admin-welcome, .pending-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.pending-item { padding-block: 1rem; border-top: 1px solid var(--line); }
+.pending-item-info { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.pending-item-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.pending-item-actions button, .admin-signout { min-height: 2.8rem; padding: .5rem 1rem; display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--line); border-radius: var(--radius); background: none; }
+.review-approve { background: var(--forest) !important; color: var(--ivory); }
+.review-reject { color: var(--error); }
+.admin-page .form-status { margin-top: 1.5rem; padding: 1rem; background: var(--sand); }

@@ -1,6 +1,6 @@
 # ANUSHRI CHARITABLE TRUST, SHAHUWADI
 
-A premium, photography-led institutional website for Anushri Charitable Trust and its two educational institutions.
+The website for Anushri Charitable Trust and its two educational institutions.
 
 ## Brand identity
 
@@ -11,7 +11,9 @@ A premium, photography-led institutional website for Anushri Charitable Trust an
 - **Location:** Ganesh Nagar, Shahuwadi, District Kolhapur, Maharashtra, India
 - **Phone:** +91 9405262503
 
-The custom logo combines a traditional arch (shelter and continuity), an open book (education) and a flame (knowledge and service). The SVG files in `public/brand` are editable vector artwork. This is a proposed concept awaiting Trust approval, not a previously supplied official logo.
+The logo is the emblem supplied by the Trust. See [ASSET_MANIFEST.md](ASSET_MANIFEST.md).
+
+Project documents: [status](PROJECT_STATUS.md), [design system](DESIGN_SYSTEM.md), [animation map](ANIMATION_MAP.md), [assets](ASSET_MANIFEST.md), [skills audit](SKILLS_AUDIT.md).
 
 ## Institutions
 
@@ -28,26 +30,22 @@ The custom logo combines a traditional arch (shelter and continuity), an open bo
 
 ## Tech stack
 
-- Next.js App Router, React and TypeScript
-- Tailwind CSS v4 plus a bespoke editorial CSS design system
-- Motion for React for interactions, in-view reveals and scroll-linked parallax
-- GSAP for the intro sequence
-- React Three Fiber + Three.js for a small brand-specific 3D open-book/flame crest
-- Supabase PostgreSQL, Auth and Storage-ready integration
-- Lucide React icons
-
-Selected component ecosystems (React Bits, Magic UI, Aceternity UI, Motion Primitives, Cult UI and shadcn/ui) are documented in `docs/component-system.md`. The repo owns locally customised patterns rather than loading six overlapping component frameworks.
+- Next.js App Router, React, TypeScript
+- Tailwind CSS v4 base with a bespoke stylesheet in `src/styles`
+- GSAP and ScrollTrigger for scroll animation, Motion for the gallery viewer
+- Supabase (optional until configured)
+- Lucide icons
 
 ## Routes
 
-- `/` — cinematic intro and homepage
+- `/` — homepage, with a short first-visit intro
 - `/about` — Trust, mission and governing body
 - `/our-work` — focus areas
 - `/academy` — Educational Academy
 - `/school` — Bal Sanskar & Brain Development School
 - `/gallery` — image/video gallery and lightbox
 - `/contact` — contact details and enquiry form
-- `/donate` — UPI/card setup preview, not live payment collection
+- `/donate` — how to support the Trust; payments are off
 - `/admin` — Supabase-authenticated media upload/review console
 
 ## Run locally
@@ -73,11 +71,9 @@ Requires Node.js 20.9+ (Node 22 recommended).
 
 The admin route `/admin` supports authorised sign-in and private gallery uploads, a pending review queue, and approval/rejection. Test every Storage and RLS policy before using real photographs. Uploads are not public until reviewed and approved.
 
-## Demo photography and authenticity
+## Pictures
 
-Current photo backgrounds use real Unsplash image CDN photographs as illustrative stock photography. They do not depict verified Anushri students, staff, facilities, trustees or Trust events. The interface labels these images as illustrative. Replace them with the Trust's original, permission-cleared photographs and videos before launch.
-
-No invented trustees, student testimonials, programme counts, awards, Academy/School addresses or social-media URLs are included. Only the President and Secretary names supplied by the Trust are shown.
+Every picture is a crop of one illustrative scene supplied for the project. It does not show the Trust's buildings, students or events, and the site says so. Places for real photographs are visibly reserved.
 
 ## Donations
 
@@ -100,9 +96,8 @@ Page metadata, canonical routes, robots.txt, sitemap.xml, structured data and Op
 
 ## Quality checks
 
-GitHub Actions is configured to run `npm install`, `npm run lint`, `npm run typecheck` and `npm run build` on pushes and pull requests. Confirm the latest workflow result before production release. The first initial run surfaced lint failures; internal navigation and effect lifecycle fixes were subsequently committed, and the latest commit still requires an updated CI result.
+GitHub Actions runs install, lint, type check and build on pushes and pull requests to `main`.
 
-## Deployment status
+## Deployment
 
-Source is committed to the `main` branch. Vercel Git project creation was attempted, but Vercel reported that its GitHub integration must first be installed for this repository. No production deployment is claimed. Connect the GitHub integration in Vercel, then link this repo to create automatic preview/production deployments.
-
+Vercel project `anushri-trust-live` deploys `main` to production and other branches to previews.

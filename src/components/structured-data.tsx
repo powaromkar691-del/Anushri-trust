@@ -1,6 +1,7 @@
 import { trust, academy, school } from "@/lib/site-content";
+import { siteUrl } from "@/lib/site";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anushri-trust-live-op-76b1.vercel.app";
+const baseUrl = siteUrl;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -11,6 +12,9 @@ const jsonLd = {
   foundingDate: "2025",
   description: "Anushri Charitable Trust promotes quality education, health awareness, social service and rural development, with a special focus on children and students from rural areas.",
   slogan: trust.motto,
+  url: baseUrl,
+  logo: baseUrl + "/brand/anushri-logo.svg",
+  image: baseUrl + "/brand/social-cover.jpg",
   telephone: trust.phone,
   address: {
     "@type": "PostalAddress",
