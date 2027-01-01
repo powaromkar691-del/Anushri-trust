@@ -184,7 +184,7 @@ export default function AdminConsole() {
   }
 
   return (
-    <main id="main-content" className="admin-page">
+    <main id="main-content" tabIndex={-1} className="admin-page">
       <div className="admin-top"><Link href="/" className="admin-back"><ArrowLeft size={15} /> Back to website</Link><span><ShieldCheck size={15} /> Secure content area</span></div>
       <section className="admin-panel">
         <img className="admin-logo" src="/brand/anushri-logo.svg" alt="Anushri Charitable Trust" />
@@ -229,7 +229,7 @@ export default function AdminConsole() {
             <p className="admin-note"><ImagePlus size={15} /> Confirm usage rights and parent/guardian permissions before publishing photographs of children.</p>
           </div>
         )}
-        {status ? <p className="form-status" role="status">{status}</p> : null}
+        <div role="status">{status ? <p className="form-status">{status}</p> : null}</div>
       </section>
     </main>
   );
