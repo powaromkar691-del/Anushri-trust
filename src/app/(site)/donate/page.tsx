@@ -3,7 +3,7 @@ import { AppCard, PageTop, Vista } from "@/components/window/vista";
 import { trust } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/donate", "Support our work", "How to support Anushri Charitable Trust. Online donations are not open yet; please call to talk about helping.");
+export const metadata = pageMetadata("/donate", "Support Anushri Charitable Trust, Shahuwadi", `How to support Anushri Charitable Trust, Shahuwadi. Online donations are not open yet; please call ${trust.phone} to talk about helping.`);
 
 export default function DonatePage() {
   return (

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import StructuredData from "@/components/structured-data";
@@ -11,8 +10,9 @@ import { Pill } from "@/components/window/pill";
 import Stats from "@/components/window/stats";
 import Story from "@/components/window/story";
 import { PageTop, Vista } from "@/components/window/vista";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata = pageMetadata("/", "Anushri Charitable Trust, Shahuwadi | School and Academy", "Anushri Charitable Trust, Shahuwadi, District Kolhapur: Bal Sanskar school for ages 2 to 6, Academy in Malkapur for Standards 1 to 12, and social service.");
 
 export default function HomePage() {
   return (

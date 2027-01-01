@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { Inter, JetBrains_Mono, Newsreader, Tiro_Devanagari_Marathi } from "next/font/google";
 import localFont from "next/font/local";
 import { BrandSprite } from "@/components/brand";
-import { pageMetadata } from "@/lib/metadata";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -14,13 +13,9 @@ const mono = JetBrains_Mono({ weight: ["500"], subsets: ["latin"], variable: "--
 const marathi = localFont({ src: "../fonts/tiro-devanagari-marathi-subset.woff2", weight: "400", variable: "--font-marathi", display: "swap", preload: false, adjustFontFallback: false });
 const devanagari = Tiro_Devanagari_Marathi({ weight: "400", subsets: ["devanagari"], variable: "--font-devanagari", display: "swap", preload: false });
 
-const description = "Anushri Charitable Trust, Shahuwadi works for quality education, health awareness, social service and rural development, with a special focus on children and students.";
-
 export const metadata: Metadata = {
-  ...pageMetadata("/", "Anushri Charitable Trust, Shahuwadi", description),
   metadataBase: new URL(siteUrl),
-  title: { default: "Anushri Charitable Trust, Shahuwadi | Education, care and service", template: "%s | Anushri Charitable Trust" },
-  alternates: undefined,
+  title: { default: "Anushri Charitable Trust, Shahuwadi", template: "%s | Anushri Charitable Trust" },
   applicationName: "Anushri Charitable Trust",
   /* Listing any icon here switches off the automatic ones, so every icon has to be listed. */
   icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", type: "image/svg+xml" }], apple: { url: "/apple-icon.png", sizes: "180x180" } }

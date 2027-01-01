@@ -3,7 +3,7 @@ import { AppCard, PageTop, Vista } from "@/components/window/vista";
 import { academy, pictures, school } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/our-work", "Our work", "Educational support, child development, community initiatives and social welfare: how Anushri Charitable Trust works in Shahuwadi and Malkapur.");
+export const metadata = pageMetadata("/our-work", "Our work in Shahuwadi and Malkapur | Anushri Charitable Trust", "Educational support, child development, community initiatives and social welfare: how Anushri Charitable Trust works in Shahuwadi and Malkapur.");
 
 const areas: { id: string; title: string; text: string; picture: keyof typeof pictures; position: string; card: string; rows: readonly string[]; link?: { label: string; href: string } }[] = [
   { id: "education", title: "Educational support", text: "At Anushri Educational Academy in Malkapur, students from Standard 1 to 12 get help with school subjects and guidance for the examinations ahead.", picture: "noon", position: "50% 40%", card: "At the Academy", rows: academy.features, link: { label: "Visit the Academy page", href: "/academy" } },

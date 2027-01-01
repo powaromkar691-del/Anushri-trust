@@ -6,10 +6,10 @@ import { AppCard, PageTop, Vista } from "@/components/window/vista";
 import { PhotoSlot } from "@/components/picture";
 import Results from "@/components/results";
 import StructuredData from "@/components/structured-data";
-import { academy, trust } from "@/lib/site-content";
+import { academy, admissions, trust } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/academy", "Anushri Educational Academy, Malkapur", "Standards 1 to 12 in Malkapur: SSC and CBSE, Marathi, English and Semi-English, with guidance for JEE, NEET, CET, NDA, NMMS and scholarship examinations.");
+export const metadata = pageMetadata("/academy", "Anushri Educational Academy, Malkapur | Standards 1 to 12", `Standards 1 to 12 in Malkapur: SSC and CBSE, in Marathi, English and Semi-English, with guidance for NEET, JEE, CET, NDA and NMMS. Admissions open ${admissions.year}.`);
 
 export default function AcademyPage() {
   return (

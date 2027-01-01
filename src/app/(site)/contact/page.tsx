@@ -3,7 +3,7 @@ import { AppCard, PageTop, Vista } from "@/components/window/vista";
 import { academy, trust } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/contact", "Contact", "Call Anushri Charitable Trust on +91 9405262503, or visit Ganesh Nagar, Shahuwadi, District Kolhapur, Maharashtra.");
+export const metadata = pageMetadata("/contact", "Contact Anushri Charitable Trust, Shahuwadi, Kolhapur", `Call ${trust.phone}, or visit Ganesh Nagar, Shahuwadi, District Kolhapur, Maharashtra. Ask about admission to the Academy or the Bal Sanskar school.`);
 
 export default function ContactPage() {
   return (

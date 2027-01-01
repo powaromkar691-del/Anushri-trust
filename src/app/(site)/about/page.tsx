@@ -4,7 +4,7 @@ import { Emblem } from "@/components/brand";
 import { trust } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/about", "About the Trust", "Anushri Charitable Trust was established in Shahuwadi in 2025 to work for education, health awareness, social service and rural development.");
+export const metadata = pageMetadata("/about", "About Anushri Charitable Trust, Shahuwadi, Kolhapur", "Anushri Charitable Trust was established in Shahuwadi, District Kolhapur, in 2025 to work for education, health awareness, social service and rural development.");
 
 const values = [
   { title: "Education", text: "Making quality learning easier to reach for children and students in rural areas." },

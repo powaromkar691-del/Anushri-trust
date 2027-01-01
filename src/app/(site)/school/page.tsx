@@ -6,7 +6,7 @@ import { AppCard, PageTop, ScrubHeading, Vista } from "@/components/window/vista
 import { admissions, school, trust } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("/school", "Bal Sanskar & Brain Development School, Shahuwadi", "Play Group, Nursery, Junior KG and Senior KG in Shahuwadi for children aged 2 to 6, with activity-based and play-led learning.");
+export const metadata = pageMetadata("/school", "Anushri Bal Sanskar & Brain Development School, Shahuwadi", `Play Group, Nursery, Junior KG and Senior KG in Shahuwadi for children aged 2 to 6, with activity-based and play-led learning. Admissions open ${admissions.year}.`);
 
 export default function SchoolPage() {
   return (

@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/window/footer";
 import Header from "@/components/window/header";
 import { TalkProvider } from "@/components/window/talk";
 import { PageTop } from "@/components/window/vista";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
