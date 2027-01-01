@@ -36,7 +36,8 @@ export default function ContactForm({ id = "form", subjectIndex }: { id?: string
     setStatus(result);
   }
 
-  const invalid = (name: Field) => ({ "aria-invalid": errors[name] ? true : undefined, "aria-describedby": errors[name] ? `${id}-${name}-error` : undefined });
+  /* The error sits inside the label, so the field is named by the label text alone. Otherwise the error is read twice. */
+  const invalid = (name: Field) => ({ "aria-labelledby": `${id}-${name}-label`, "aria-invalid": errors[name] ? true : undefined, "aria-describedby": errors[name] ? `${id}-${name}-error` : undefined });
   const error = (name: Field) => (errors[name] ? <em id={`${id}-${name}-error`}>{errors[name]}</em> : null);
   const field = (name: Field, wide = false) => "cnl-field" + (wide ? " is-wide" : "") + (errors[name] ? " is-bad" : "");
 
@@ -44,11 +45,11 @@ export default function ContactForm({ id = "form", subjectIndex }: { id?: string
     <form className="contact-form" onSubmit={submit} noValidate>
       {canSendOnline ? null : <p className="form-notice">Online enquiries are not switched on yet. This form fills in a text message for you to send from your phone. For a quick answer, please call.</p>}
       <div className="cnl-fields">
-        <label className={field("name", true)}>Your name<input name="name" autoComplete="name" required maxLength={120} {...invalid("name")} />{error("name")}</label>
-        <label className={field("phone")}>Phone<input name="phone" type="tel" autoComplete="tel" maxLength={24} {...invalid("phone")} />{error("phone")}</label>
-        <label className={field("email")}>Email<input name="email" type="email" autoComplete="email" maxLength={180} {...invalid("email")} />{error("email")}</label>
+        <label className={field("name", true)}><span id={`${id}-name-label`}>Your name</span><input name="name" autoComplete="name" required maxLength={120} {...invalid("name")} />{error("name")}</label>
+        <label className={field("phone")}><span id={`${id}-phone-label`}>Phone</span><input name="phone" type="tel" autoComplete="tel" maxLength={24} {...invalid("phone")} />{error("phone")}</label>
+        <label className={field("email")}><span id={`${id}-email-label`}>Email</span><input name="email" type="email" autoComplete="email" maxLength={180} {...invalid("email")} />{error("email")}</label>
         <label className="cnl-field is-wide">What is it about?<select name="subject" ref={subject} defaultValue={enquirySubjects[4]}>{enquirySubjects.map((item) => <option key={item}>{item}</option>)}</select></label>
-        <label className={field("message", true)}>Your message<textarea name="message" required maxLength={5000} rows={4} {...invalid("message")} />{error("message")}</label>
+        <label className={field("message", true)}><span id={`${id}-message-label`}>Your message</span><textarea name="message" required maxLength={5000} rows={4} {...invalid("message")} />{error("message")}</label>
       </div>
       <label className="honeypot" aria-hidden="true">Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
       <button className="cnl-run" type="submit" disabled={busy}>{busy ? "Sending…" : canSendOnline ? "Send message" : "Open as text message"}</button>

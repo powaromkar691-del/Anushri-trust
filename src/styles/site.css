@@ -127,7 +127,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .cnl-app .form-notice { margin-top: 0; }
 .cnl-field { font-size: 15px; } .cnl-field :is(input, textarea, select) { font-size: 16.5px; } .cnl-field select { height: 46px; padding: 0 10px; border: 0; border-radius: 9px; background: #f1f1ef; box-shadow: inset 0 0 0 1px #8a8d88; width: 100%; } .cnl-field input, .cnl-field textarea { box-shadow: inset 0 0 0 1px #8a8d88; }
 .cnl-field textarea { height: 110px; resize: vertical; } .cnl-field em { font-size: 14px; color: var(--error); } .cnl-field.is-bad :is(input, textarea) { box-shadow: inset 0 0 0 2px var(--error); }
-.form-result:empty { display: none; } .form-result p { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #e8f1ec; font-size: 15px; line-height: 1.5; } .form-result p[data-kind="failed"] { background: #f8e6e1; }
+.form-result p { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #e8f1ec; font-size: 15px; line-height: 1.5; } .form-result p[data-kind="failed"] { background: #f8e6e1; }
 
 /* Page sections */
 .split { display: grid; grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr); gap: 56px; align-items: center; max-width: 1440px; margin: 0 auto; padding: 60px 48px; }
