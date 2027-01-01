@@ -60,6 +60,7 @@ main:focus { outline: none; }
 .cnl-rule { font-size: 14.5px; }
 .cnl-row b { font-size: 15.5px; } .cnl-row span span { font-size: 14px; }
 .cnl-run { font-size: 15.5px; text-decoration: none; }
+.cnl-run[aria-disabled=true] { opacity: .5; cursor: default; }
 .cnl-lbl b, .cnl-range-top b { font-size: 15px; } .cnl-range-top span { font-size: 15px; } .cnl-chip, .cnl-seg button { font-size: 14.5px; }
 .cnl-chip { color: var(--cnl-card-ink); }
 .cnl-app-title { font-size: 15.5px; } .cnl-orb.is-sm { display: none; }

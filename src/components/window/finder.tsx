@@ -88,7 +88,7 @@ export default function Finder() {
     if (st) window.scrollTo({ top: st.start + (st.end - st.start) * ((step + 0.12) / steps.length), behavior: "smooth" });
     else setActive(step);
   };
-  const run = () => { if (reduced) { setCount(total); return; } setCount(0); setCounting(true); };
+  const run = () => { if (counting) return; if (reduced) { setCount(total); return; } setCount(0); setCounting(true); };
   const early = place === 0;
   const summary = early ? `${stage}, ${school.displayName}` : `Standard ${standard}, ${board}, ${medium}${exams.length ? ", " + exams.join(", ") : ""}, ${academy.displayName}`;
   const switchTab = (event: KeyboardEvent) => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); const next = early ? 1 : 0; setPlace(next); (event.currentTarget.parentElement?.children[next] as HTMLElement).focus(); } };
@@ -123,15 +123,17 @@ export default function Finder() {
               <div className="cnl-app-body" ref={body}>
                 {active === 0 ? <>
                   <div className="cnl-seg is-two" role="tablist" aria-label="Stage" style={{ "--cnl-i": place } as CSSProperties} data-st="">
-                    {["Ages 2 to 6", "Standards 1 to 12"].map((label, index) => <button key={label} type="button" role="tab" aria-selected={place === index} tabIndex={place === index ? 0 : -1} onClick={() => setPlace(index as 0 | 1)} onKeyDown={switchTab}>{label}</button>)}
+                    {["Ages 2 to 6", "Standards 1 to 12"].map((label, index) => <button key={label} type="button" role="tab" id={"finder-tab-" + index} aria-controls="finder-panel" aria-selected={place === index} tabIndex={place === index ? 0 : -1} onClick={() => setPlace(index as 0 | 1)} onKeyDown={switchTab}>{label}</button>)}
                   </div>
-                  {early ? chips("Which stage?", school.stages, (s) => s === stage, setStage) : (
-                    <div className="cnl-range" data-st="">
-                      <div className="cnl-range-top"><b id="standard-label">Which standard?</b><span>Standard {standard}</span></div>
-                      <input type="range" min={1} max={12} value={standard} aria-labelledby="standard-label" aria-valuetext={"Standard " + standard} onChange={(event) => setStandard(Number(event.target.value))} />
-                    </div>
-                  )}
-                  <p className="cnl-rule" data-st="">That is <em>{early ? school.displayName : academy.displayName}</em> in {early ? school.place : academy.place}.</p>
+                  <div role="tabpanel" id="finder-panel" aria-labelledby={"finder-tab-" + place}>
+                    {early ? chips("Which stage?", school.stages, (s) => s === stage, setStage) : (
+                      <div className="cnl-range" data-st="">
+                        <div className="cnl-range-top"><b id="standard-label">Which standard?</b><span>Standard {standard}</span></div>
+                        <input type="range" min={1} max={12} value={standard} aria-labelledby="standard-label" aria-valuetext={"Standard " + standard} onChange={(event) => setStandard(Number(event.target.value))} />
+                      </div>
+                    )}
+                    <p className="cnl-rule" data-st="">That is <em>{early ? school.displayName : academy.displayName}</em> in {early ? school.place : academy.place}.</p>
+                  </div>
                 </> : null}
                 {active === 1 ? (early
                   ? school.approach.map((item) => <div key={item} className="cnl-row" data-st=""><b>{item}</b></div>)
@@ -144,7 +146,7 @@ export default function Finder() {
                   <div className="count-field" aria-hidden="true" data-st="">{academy.results.flatMap((row, group) => Array.from({ length: row.students }, (_, n) => ({ group, n }))).map((dot, index) => <i key={index} data-group={dot.group} data-on={index < count || undefined} />)}</div>
                   <div className="cnl-sim-top" data-st=""><span>Students counted</span><b>{count} / {total}</b></div>
                   <div className="cnl-tiles" data-st="">{tiles.map((tile) => <div key={tile.label} className="cnl-tile"><b>{tile.value}</b><span>{tile.label}</span></div>)}</div>
-                  <button type="button" className="cnl-run" data-st="" disabled={counting} onClick={run}>{counting ? "Counting…" : count === total ? "Count again" : `Count all ${total} students`}</button>
+                  <button type="button" className="cnl-run" data-st="" aria-disabled={counting || undefined} onClick={run}>{counting ? "Counting…" : count === total ? "Count again" : `Count all ${total} students`}</button>
                   <p className="cnl-rule" role="status">{count === total ? "All 88 passed: a 100% result, as supplied by the Academy." : "Figures as supplied by the Academy."}</p>
                 </> : null}
                 {active === 3 ? <>
