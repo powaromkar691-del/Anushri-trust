@@ -17,9 +17,15 @@ export const motionNow = () => loaded;
  * Without GSAP the page stays as the server sent it, which is complete.
  */
 export function withMotion(setup: (motion: Motion) => (() => void) | void): () => void {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
   let live = true;
   let undo: (() => void) | void;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (calm.matches) {
+    /* Nothing is fetched unless the visitor turns motion back on while the page is open. */
+    const start = () => { undo = withMotion(setup); };
+    calm.addEventListener("change", start, { once: true });
+    return () => { calm.removeEventListener("change", start); undo?.(); };
+  }
   if (loaded) undo = setup(loaded);
   else load().then((motion) => { if (live) undo = setup(motion); }, () => {});
   return () => { live = false; undo?.(); };
