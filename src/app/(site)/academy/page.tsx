@@ -5,6 +5,7 @@ import Stats from "@/components/window/stats";
 import { AppCard, PageTop, Vista } from "@/components/window/vista";
 import { PhotoSlot } from "@/components/picture";
 import Results from "@/components/results";
+import StructuredData from "@/components/structured-data";
 import { academy, trust } from "@/lib/site-content";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -13,6 +14,7 @@ export const metadata = pageMetadata("/academy", "Anushri Educational Academy, M
 export default function AcademyPage() {
   return (
     <>
+      <StructuredData page="academy" />
       <PageTop title={"Anushri Educational\nAcademy, Malkapur"} sub="Steady support from Standard 1 to Standard 12, and guidance for the examinations that open the next door."
         actions={<><Pill label="Ask about admission" talk={0} /><Pill label={"Call " + trust.phone} href={trust.phoneHref} tone="ghost" /></>}>
         <Vista picture="noon" className="cnl-hero-vista" position="50% 45%" priority>

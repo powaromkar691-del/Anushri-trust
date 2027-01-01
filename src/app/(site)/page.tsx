@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import StructuredData from "@/components/structured-data";
 import Admissions from "@/components/window/admissions";
 import Beliefs from "@/components/window/beliefs";
 import Finder from "@/components/window/finder";
@@ -16,6 +17,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function HomePage() {
   return (
     <>
+      <StructuredData page="home" />
       <PageTop title={"Building brighter futures through\neducation, care and humanity."} sub="Creating opportunities, nurturing young minds and strengthening communities through meaningful service."
         badge={<Link className="cnl-badge" href="/about"><span className="cnl-badge-dot" aria-hidden="true" />Rooted in Shahuwadi since 2025 <ChevronRight className="cnl-svg" size={14} aria-hidden="true" /></Link>}
         actions={<Pill label="Talk to us" talk />}>

@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { Inter, JetBrains_Mono, Newsreader, Tiro_Devanagari_Marathi } from "next/font/google";
 import localFont from "next/font/local";
 import { BrandSprite } from "@/components/brand";
-import StructuredData from "@/components/structured-data";
 import { pageMetadata } from "@/lib/metadata";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -36,7 +35,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <BrandSprite />
-        <StructuredData />
         {children}
       </body>
     </html>

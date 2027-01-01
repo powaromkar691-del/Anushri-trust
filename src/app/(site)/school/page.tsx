@@ -1,5 +1,6 @@
 import { Emblem } from "@/components/brand";
 import { PhotoSlot } from "@/components/picture";
+import StructuredData from "@/components/structured-data";
 import { Pill } from "@/components/window/pill";
 import { AppCard, PageTop, ScrubHeading, Vista } from "@/components/window/vista";
 import { admissions, school, trust } from "@/lib/site-content";
@@ -10,6 +11,7 @@ export const metadata = pageMetadata("/school", "Bal Sanskar & Brain Development
 export default function SchoolPage() {
   return (
     <>
+      <StructuredData page="school" />
       <PageTop title={"Anushri Bal Sanskar &\nBrain Development School"} sub="A gentle first school in Shahuwadi for children aged 2 to 6, where learning begins with play."
         actions={<><Pill label="Ask about admission" talk={1} /><Pill label={"Call " + trust.phone} href={trust.phoneHref} tone="ghost" /></>}>
         <Vista picture="canopy" className="cnl-hero-vista" position="40% 50%" priority><div className="mark-note"><Emblem /></div></Vista>
