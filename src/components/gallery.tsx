@@ -56,6 +56,8 @@ export default function Gallery() {
         src: client.storage.from(GALLERY_BUCKET).getPublicUrl(row.storage_path).data.publicUrl,
         album: row.institution, alt: row.alt_text, caption: row.caption || "", type: row.media_type === "video" ? "video" : "image", width: 1200, height: 900, remote: true
       })));
+      /* A viewer that is already open moves to the first approved picture: its old place may not exist in the new list. */
+      setActive((now) => (now === null ? now : 0));
     };
     fetchApproved().catch(() => { /* The illustrative pictures stay. */ });
     return () => { mounted = false; };
