@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
     /* Keep resized pictures for 31 days. Give a replacement picture a new file name. */
     minimumCacheTTL: 2678400
   },
+  /* Pictures in public/images are otherwise checked again on every visit, one round trip each. By the Next.js
+     docs the resized copies follow this header too; check that on the live site. Same rule as above: a replacement picture needs a new file name. */
+  async headers() {
+    return [{ source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2678400" }] }];
+  },
   poweredByHeader: false,
   reactStrictMode: true
 };
