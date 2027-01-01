@@ -12,7 +12,7 @@ export default function NotFound() {
     <div className="cnl-root">
       <TalkProvider>
         <Header />
-        <main id="main-content" className="not-found">
+        <main id="main-content" tabIndex={-1} className="not-found">
           <PageTop title="We can’t find that page." sub="The address may be wrong, or the page may have moved." actions={<Link className="cnl-pill" href="/">Go to the homepage</Link>} />
         </main>
         <Footer />
