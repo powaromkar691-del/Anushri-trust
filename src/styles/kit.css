@@ -40,7 +40,7 @@
 .cnl-pill:disabled{opacity:.45;cursor:not-allowed}
 .cnl-roll{position:relative;display:inline-block;overflow:hidden;height:1.3em;line-height:1.3em}
 .cnl-roll>span{display:block;transition:transform .5s var(--cnl-ease)}
-.cnl-roll::after{content:attr(data-t);position:absolute;left:0;top:100%;transition:transform .5s var(--cnl-ease)}
+.cnl-roll::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:100%;transition:transform .5s var(--cnl-ease)}
 @media (hover:hover) and (pointer:fine){.cnl-pill:hover .cnl-roll>span,.cnl-pill:hover .cnl-roll::after{transform:translateY(-100%)}}
 
 .cnl-hero{padding:40px 0 0}
