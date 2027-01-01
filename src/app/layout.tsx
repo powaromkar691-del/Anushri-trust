@@ -23,7 +23,8 @@ export const metadata: Metadata = {
   title: { default: "Anushri Charitable Trust, Shahuwadi | Education, care and service", template: "%s | Anushri Charitable Trust" },
   alternates: undefined,
   applicationName: "Anushri Charitable Trust",
-  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] }
+  /* Listing any icon here switches off the automatic ones, so every icon has to be listed. */
+  icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", type: "image/svg+xml" }], apple: { url: "/apple-icon.png", sizes: "180x180" } }
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#f7f7f5" };

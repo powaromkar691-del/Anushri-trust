@@ -47,7 +47,7 @@ Crops are enlarged 1.45 to 2 times from a 1672px original. A larger original wou
 | `anushri-logo.svg` / `anushri-logo-light.svg` | Full lockup for light / dark backgrounds |
 | `anushri-emblem.svg` / `anushri-emblem-light.svg` | Emblem alone |
 | `social-cover.jpg` (1200×630) | Link previews |
-| `../favicon.svg`, `src/app/apple-icon.png` | Browser and phone icons |
+| `../favicon.svg`, `../favicon.ico`, `src/app/apple-icon.png` | Browser, search result and phone icons. The `.ico` is made from the SVG |
 
 The sheet is a small JPG, so vectors were derived from it. The emblem's centre lines were fitted to the original pixels (squared error 0.24% of the emblem's total). The lettering was traced. In page lockups the Sanskrit motto is outlined from Mukta Medium for sharpness. **If the designer has the original vector file, use it instead.** The earlier flame-and-book concept is kept in `docs/archive/previous-logo-concept/`.
 
