@@ -48,3 +48,62 @@
 @keyframes card-dim { 66% { opacity: .68; } to { opacity: .68; } }
 @keyframes rail-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes rail-count { 0%, 14% { transform: translateY(0); } 20%, 47% { transform: translateY(-25%); } 53%, 80% { transform: translateY(-50%); } 86%, 100% { transform: translateY(-75%); } }
+
+/* Academy and school: the line from Play Group to the entrance examinations */
+.path { --w: 84; --line: 4; --bend: 26px; display: grid; margin: 40px 0 0; padding: 0; list-style: none; container-type: inline-size; }
+.path-stop { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 18px; padding: 26px 0 0 var(--bend); }
+.path-arch { position: relative; width: calc(var(--w) * 1px); }
+/* Whole pixels, so that the arches and the ground between them meet exactly. */
+.path-arch svg { position: relative; display: block; width: 100%; height: auto; height: round(var(--w) * var(--h) * .01px, 1px); overflow: visible; fill: none; stroke: #dcdcd7; stroke-width: calc(var(--line) * 100 / var(--w)); }
+.path-arch .path-ink { stroke: var(--forest); stroke-dasharray: 1; }
+.path-window { position: absolute; inset: 9px 9px 0; overflow: hidden; border-radius: 99px 99px 3px 3px; background: #e9e9e5; }
+.path-stop:not(.is-mine) .path-window { background: none; } .path-view { position: absolute; inset: 0; background: #dfe8e2; } .path-view img { object-fit: cover; object-position: calc(100% * var(--k) / (var(--of) - 1)) 50%; }
+.path-turn, .path-run { position: absolute; display: block; }
+.path-run { bottom: calc(var(--line) * -.5px); left: calc(var(--bend) + var(--w) * 1px); right: var(--bend); height: calc(var(--line) * 1px); background: #dcdcd7; } .path-run::after { content: ""; position: absolute; inset: 0; background: var(--forest); transform-origin: 0 50%; }
+.path-turn, .path-turn::after { border: calc(var(--line) * 1px) solid #dcdcd7; border-right: 0; border-radius: var(--bend) 0 0 var(--bend); }
+.path-turn { left: 0; top: calc(var(--line) * -.5px); bottom: calc(var(--line) * -.5px); width: var(--bend); } .path-turn::after { content: ""; position: absolute; inset: calc(var(--line) * -1px) 0 calc(var(--line) * -1px) calc(var(--line) * -1px); border-color: var(--forest); }
+.path-stop:first-child .path-turn { display: none; }
+.path-label { display: block; padding-bottom: 16px; }
+.path-label strong { display: block; font: 400 24px/28px var(--cnl-serif); letter-spacing: -.015em; text-wrap: balance; } .path-label strong + span { display: block; margin-top: 5px; font-size: 15px; line-height: 22px; color: var(--cnl-mute); }
+a.path-label strong { color: var(--cnl-mute); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } a.path-label::after { content: ""; position: absolute; inset: 0; } a.path-label:focus-visible { outline: 0; } a.path-label:focus-visible::after { outline: 2px solid var(--cnl-agent); outline-offset: 2px; border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) { a.path-label:hover strong { color: var(--cnl-ink); } }
+.path-note { margin-top: 30px; max-width: 64ch; font-size: 15px; line-height: 1.65; color: var(--cnl-mute); }
+/* On a phone the line turns at the end of every row, so every second row runs from right to left. */
+@media (max-width: 699px) {
+  .path-stop:nth-child(even) { grid-template-columns: minmax(0, 1fr) auto; padding: 26px var(--bend) 0 0; } .path-stop:nth-child(even) .path-label { grid-area: 1 / 1; } .path-stop:nth-child(even) .path-arch { grid-area: 1 / 2; }
+  .path-stop:nth-child(even) svg { transform: scaleX(-1); }
+  .path-stop:nth-child(even) .path-run { left: var(--bend); right: calc(var(--bend) + var(--w) * 1px); } .path-stop:nth-child(even) .path-run::after { transform-origin: 100% 50%; }
+  .path-stop:nth-child(even) .path-turn { left: auto; right: 0; transform: scaleX(-1); }
+  .path-stop:last-child .path-run { right: 0; }
+}
+@media (min-width: 700px) {
+  .path { --w: 72; --col: calc(100cqw / 7); grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto auto; }
+  .path-stop { grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: none; padding: 0; } .path-turn { display: none; }
+  .path-run { position: relative; grid-area: 1 / 1; align-self: end; left: calc(var(--w) * 1px); right: auto; bottom: calc(var(--line) * -.5px); width: calc(100% - var(--w) * 1px); } .path-arch { grid-area: 1 / 1; }
+  .path-stop:last-child .path-run { display: none; }
+  .path-label { align-self: start; padding: 18px 12px 0 0; } .path-label strong { font-size: 19px; line-height: 22px; } .path-label strong + span { font-size: 14px; line-height: 20px; }
+  /* The windows of one place look out on one picture, each at its own part of it. */
+  .path-view { left: calc(var(--k) * var(--col) * -1); right: auto; width: calc(var(--of) * var(--col)); } .path-view img { object-position: 50% 50%; }
+}
+@media (min-width: 1024px) { .path { --w: 124; margin-top: 56px; } .path-window { inset: 12px 12px 0; } .path-label strong { font-size: 24px; line-height: 28px; } .path-label strong + span { font-size: 15px; line-height: 22px; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* Each stop draws its own piece of the line. --from holds a piece back until the one before it is done. */
+  .path { --from: 24svh; --len: 150px; }
+  @supports (animation-timeline: view()) {
+    .path-stop { view-timeline: --stop; }
+    .path-stop :is(.path-ink, .path-view), .path-stop :is(.path-turn, .path-run)::after { animation-timeline: --stop; animation-timing-function: linear; animation-fill-mode: both; }
+    .path-stop .path-turn::after { animation-name: path-turn; animation-range: cover var(--from) cover calc(var(--from) + .4 * var(--len)); }
+    .path-stop .path-ink { animation-name: path-ink; animation-range: cover calc(var(--from) + .4 * var(--len)) cover calc(var(--from) + .75 * var(--len)); }
+    .path-stop .path-view { animation-name: path-open; animation-range: cover calc(var(--from) + .5 * var(--len)) cover calc(var(--from) + 1.1 * var(--len)); }
+    .path-stop .path-run::after { animation-name: path-run; animation-range: cover calc(var(--from) + .75 * var(--len)) cover calc(var(--from) + var(--len)); }
+  }
+  @supports not (animation-timeline: view()) {
+    .path-stop { --wait: 0s; } .path-ink { transition: stroke-dashoffset .4s linear var(--wait); } .path-view { transition: opacity .7s ease calc(var(--wait) + .25s); } .path-run::after { transition: transform .15s linear calc(var(--wait) + .3s); } .path-turn::after { transition: clip-path .2s linear; }
+    [data-arrive="wait"] .path-ink { stroke-dashoffset: 1; } [data-arrive="wait"] .path-view { opacity: 0; } [data-arrive="wait"] .path-run::after { transform: scaleX(0); } [data-arrive="wait"] .path-turn::after { clip-path: inset(0 0 100%); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 700px) { .path-stop { --len: 12svh; --from: calc(16svh + var(--i) * 7svh); --wait: calc(var(--i) * .28s); } }
+@keyframes path-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes path-open { from { opacity: 0; } to { opacity: 1; } }
+@keyframes path-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes path-turn { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }

@@ -1,3 +1,4 @@
+import LearningPath from "@/components/live/learning-path";
 import Admissions from "@/components/window/admissions";
 import { Pill } from "@/components/window/pill";
 import ExamMarquee from "@/components/window/marquee";
@@ -29,6 +30,11 @@ export default function AcademyPage() {
       </PageTop>
       <ExamMarquee />
       <Admissions />
+      <section className="cnl-stats" aria-labelledby="path-title">
+        <h2 className="cnl-h2" id="path-title" data-reveal="">From Play Group to the entrance examinations</h2>
+        <LearningPath here="academy" />
+        <p className="path-note">The four early stages are at our Bal Sanskar school in Shahuwadi. Moving from one place to the other is not automatic, so please ask about admission.</p>
+      </section>
       <section className="cnl-stats">
         <h2 className="cnl-h2" data-reveal="">What each examination is</h2>
         <dl className="cnl-stat-grid is-words is-three">{academy.exams.map((exam) => <div key={exam.short} className="cnl-stat" data-reveal=""><dt>{exam.short}</dt><dd>{exam.full}</dd></div>)}</dl>

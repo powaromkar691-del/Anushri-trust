@@ -1,4 +1,5 @@
 import { Emblem } from "@/components/brand";
+import LearningPath from "@/components/live/learning-path";
 import { PhotoSlot } from "@/components/picture";
 import StructuredData from "@/components/structured-data";
 import { Pill } from "@/components/window/pill";
@@ -18,8 +19,9 @@ export default function SchoolPage() {
       </PageTop>
       <section className="cnl-stats">
         <h2 className="cnl-h2" data-reveal="">Four stages, from first steps to primary school</h2>
-        <ol className="cnl-stat-grid is-words">{school.stages.map((stage, index) => <li key={stage} className="cnl-stat" data-reveal=""><small>Stage {index + 1}</small><strong>{stage}</strong></li>)}</ol>
+        <LearningPath here="school" />
         <p className="source">Admissions open {admissions.year}. Call us to find the right stage for your child.</p>
+        <p className="path-note">Standards 1 to 12 and guidance for examinations are at our Academy in Malkapur. A place there is not automatic, so please ask about admission.</p>
       </section>
       <section className="cnl-way"><ScrubHeading text={"Learning that feels like play,\nand values that stay for life"} /></section>
       <section className="split" aria-labelledby="day-title">

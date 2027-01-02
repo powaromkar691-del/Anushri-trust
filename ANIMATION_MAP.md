@@ -16,6 +16,7 @@ The headline and the main window move in but do not fade in. Starting them trans
 | Counters | Count up | First view | Final value |
 | Beliefs | Move on every 7 seconds; pause on hover, focus or off screen | Automatic | Click only |
 | Our Work cards | Each picture card arrives tilted and lands flat while the ones below tip back, shrink and darken | Scroll; not on screens under 500px high | Plain list |
+| Learning path, Academy and school | One line draws itself over an arch for each stage, and each arch lights up as the line passes | Scroll | Drawn and lit |
 | Other windows | Open from a smaller frame | Scroll | Still |
 | Giant name | Rises | Scroll | Still |
 | Glass folders | Lean, lift and fan their files | Hover, click | Instant |

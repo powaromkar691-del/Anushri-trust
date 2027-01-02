@@ -6,6 +6,7 @@
 
 - `src/styles/kit.css`: the adapted kit. `src/styles/site.css`: our additions. `tokens.css`: shared values.
 - `src/components/window/`: header, windows, buttons, dialog, hero chat, finder, story player, counters, beliefs, night window, footer.
+- `src/components/live/` and `src/styles/live-pages.css`: the card pile on Our Work and the learning path on the Academy and school pages.
 - `src/components/glass-folder.tsx`: supplied folder component, used in the Gallery.
 
 ## Colour
