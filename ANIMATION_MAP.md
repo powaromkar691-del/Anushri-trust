@@ -10,11 +10,13 @@ The headline and the main window move in but do not fade in. Starting them trans
 | Main window | Opens from framed to full width; picture and cards drift with the mouse | Scroll, mouse | Still |
 | Hero chat | The first conversation is there from the start. Then: question, typing dots that become the answer, follow-up. Pauses on hover, keyboard focus or off screen | Automatic | Finished state |
 | Examination names | Endless row, pauses on hover | Automatic | Static row |
+| Two places to learn | The card turns a few degrees to face the mouse and its rim is lit there; on touch it presses in. CSS, with the mouse position from `tilt-card.tsx` | Mouse, touch | Still |
 | Headings | Words brighten as they arrive | Scroll | Full colour |
 | Finder | Pinned four steps on screens 1024px and wider; the card changes height | Scroll or click | Click only |
 | Story player | Waveform and words follow the voice. Sound is off until asked for | First view | Does not start by itself |
 | Counters | Count up | First view | Final value |
 | Beliefs | Move on every 7 seconds; pause on hover, focus or off screen | Automatic | Click only |
+| What we do, and where | Five panels wait open by the same amount, the first opens on arrival, then the one pointed at, focused or tapped. CSS only, from five registered numbers in `live-home.css` | First view, mouse, tap, keys | First one open, others open at once |
 | Other windows | Open from a smaller frame | Scroll | Still |
 | Giant name | Rises | Scroll | Still |
 | Glass folders | Lean, lift and fan their files | Hover, click | Instant |

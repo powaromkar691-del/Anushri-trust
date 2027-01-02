@@ -63,11 +63,9 @@ export default function PhotoAccordion() {
         {panels.map((panel, index) => {
           const before = panels.slice(0, index).map((_, n) => ` + var(--o${n})`).join("");
           return (
-            <li key={panel.id} className={"acc-panel" + (index === active ? " is-on" : "")} style={{ "--i": index, "--own": `var(--o${index})`, "--before": `calc(0${before})` } as CSSProperties} onPointerEnter={(event) => enter(event, index)}>
-              <h3><button type="button" className="acc-btn" aria-expanded={index === active} aria-controls={"work-" + panel.id} onClick={() => setActive(index)} onFocus={() => setActive(index)} onKeyDown={(event) => steer(event, index)}>
-                <span className="acc-pic" aria-hidden="true"><Image src={pictures[panel.picture].src} alt="" fill sizes="(max-width: 700px) 440px, (max-width: 1023px) 94vw, 860px" style={{ objectPosition: panel.position }} /></span>
-                <span className="acc-label"><span>{panel.title}</span></span>
-              </button></h3>
+            <li key={panel.id} className={"acc-panel" + (index === active ? " is-on" : "")} style={{ "--i": index, "--own": `var(--o${index})`, "--before": `calc(0${before})` } as CSSProperties} onPointerEnter={(event) => enter(event, index)} onClick={() => setActive(index)}>
+              <span className="acc-pic" aria-hidden="true"><span><Image src={pictures[panel.picture].src} alt="" fill sizes="(max-width: 700px) 440px, (max-width: 1023px) 94vw, 860px" style={{ objectPosition: panel.position }} /></span></span>
+              <h3><button type="button" className="acc-btn" aria-expanded={index === active} aria-controls={"work-" + panel.id} onFocus={() => setActive(index)} onKeyDown={(event) => steer(event, index)}><span>{panel.title}</span></button></h3>
               <div className="acc-card" id={"work-" + panel.id}>
                 <p>{panel.text}</p>
                 <Link className="text-link" href={panel.link.href}>{panel.link.label}</Link>
