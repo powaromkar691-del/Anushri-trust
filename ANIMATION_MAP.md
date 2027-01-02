@@ -22,5 +22,6 @@ The headline and the main window move in but do not fade in. Starting them trans
 | Other windows | Open from a smaller frame | Scroll | Still |
 | Giant name | Rises | Scroll | Still |
 | Glass folders | Lean, lift and fan their files | Hover, click | Instant |
+| Ribbon cutting, `/inauguration` only | The cursor is a pair of scissors; the cut ribbon falls, confetti and petals fly, the curtain opens on the homepage. Web Animations, canvas and timers, no CSS motion | Click, tap, Enter or Space | Plays in full, on purpose: the page is opened only for the ceremony |
 
 Content waiting to appear stays reachable by keyboard, and anything scrolled past quickly is always revealed.

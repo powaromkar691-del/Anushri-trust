@@ -1,0 +1,47 @@
+/* The ribbon cutting at /inauguration. Movement is in ceremony.tsx, on purpose: nothing here may animate. */
+.cer { position: fixed; z-index: 200; inset: 0 auto 0 0; width: 100vw; overflow: hidden; color: #f8efdc; cursor: none; user-select: none; -webkit-user-select: none; touch-action: none; }
+.cer, .cer * { box-sizing: border-box; }
+/* The scroll bar comes back behind the moving curtain, so the page does not jump when the cover goes. */
+html:has(.cer:not([data-open])) { overflow: hidden; }
+.cer[data-open] { pointer-events: none; cursor: auto; }
+@media (scripting: none) { .cer { display: none; } html:has(.cer) { overflow: auto; } }
+
+/* Each half reaches past the edge of the screen, so its lower corner can trail behind without uncovering the side. */
+.cer-half { position: absolute; top: 0; bottom: 0; width: 64.1vw; will-change: translate, scale, transform; background: linear-gradient(rgb(2 12 8 / .6), transparent 30% 68%, rgb(2 12 8 / .5)), repeating-linear-gradient(90deg, #0b2a20 0, #1b4a3a 2.1vw, #2a6650 3vw, #173f32 3.9vw, #0a261d 5.3vw), #173f32; }
+.cer-left { left: -14vw; transform-origin: 0 0; }
+.cer-right { right: -14vw; transform-origin: 100% 0; }
+.cer-half canvas { display: block; width: 100%; height: 100%; }
+.cer-right canvas { transform: scaleX(-1); }
+.cer-half::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 3.4vw; background: linear-gradient(90deg, transparent, rgb(1 10 7 / .5)); }
+.cer-right::after { inset: 0 auto 0 0; transform: scaleX(-1); }
+
+.cer-light, .cer-glow, .cer-ribbon { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cer-light { background: radial-gradient(62% 74% at 50% 42%, rgb(255 232 178 / .17), transparent 70%), radial-gradient(90% 90% at 50% 46%, transparent 52%, rgb(0 8 5 / .55)); }
+.cer-glow { opacity: 0; background: radial-gradient(56% 58% at 50% 42%, rgb(255 205 110 / .34), rgb(255 190 90 / .12) 48%, transparent 76%); }
+.cer-flash { position: absolute; left: var(--x, 50%); top: var(--y, 58%); width: 70vh; height: 70vh; margin: -35vh 0 0 -35vh; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, rgb(255 246 214 / .95), rgb(255 206 110 / .45) 34%, transparent); }
+.cer-garland { position: absolute; top: 0; left: 0; width: 100%; height: 42vh; min-height: 220px; pointer-events: none; will-change: translate; }
+
+.cer-before, .cer-open { position: absolute; left: 0; right: 0; display: grid; justify-items: center; text-align: center; pointer-events: none; }
+.cer-before { top: 18.5vh; gap: 2.6vh; }
+.cer-open { top: 23vh; gap: 3.2vh; visibility: hidden; will-change: opacity, translate, scale; }
+.cer h1, .cer-open p { margin: 0; font-family: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 400; line-height: 1.08; letter-spacing: -.022em; text-shadow: 0 2px 18px rgb(0 12 8 / .55); }
+.cer h1 { font-size: clamp(2rem, min(5.4vw, 9.4vh), 7rem); }
+.cer-open p { font-size: clamp(2.4rem, min(7.2vw, 12.4vh), 9.5rem); }
+.cer-before .lockup { --u: clamp(1.9rem, 6.6vh, 5rem); }
+.cer-open .lockup { --u: clamp(2.2rem, 8.6vh, 7rem); }
+.cer .lockup { color: #f8efdc; gap: calc(var(--u) * .28); filter: drop-shadow(0 2px 8px rgb(0 12 8 / .5)); }
+.cer .lockup > .emblem { width: var(--u); }
+.cer .lockup-text { gap: calc(var(--u) * .1); }
+.cer .lockup .wordmark { width: calc(var(--u) * 2.91); }
+.cer .lockup-motto { width: calc(var(--u) * 1.98); color: #e6c98c; }
+.cer .emblem-sun { fill: #e2b860; }
+.cer-hint { position: absolute; left: 0; right: 0; top: calc(58vh + clamp(112px, 19vh, 215px)); margin: 0; padding: 0 20px; text-align: center; font-size: clamp(1.05rem, 2.7vh, 1.7rem); line-height: 1.4; color: #f1e6cd; text-shadow: 0 1px 10px rgb(0 12 8 / .7); pointer-events: none; }
+
+.cer-band { position: absolute; left: 0; right: 0; top: calc(58vh - 115px); width: 100%; height: 230px; margin: 0; padding: 0; border: 0; background: none; cursor: none; outline: none; }
+.cer[data-keys] .cer-band:focus-visible { outline: 3px solid #ffd98a; outline-offset: -6px; border-radius: 14px; }
+.cer[data-cut] .cer-band { pointer-events: none; }
+.cer-quiet { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 14px 18px; pointer-events: none; }
+.cer-quiet > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font: 400 15px/1 var(--font-sans), "Segoe UI", Arial, sans-serif; color: rgb(248 239 220 / .74); text-decoration: none; cursor: pointer; pointer-events: auto; }
+.cer-quiet > :hover { color: #fff; }
+.cer-quiet > :focus-visible { outline: 2px solid #ffd98a; outline-offset: -2px; }
+.cer[data-open] .cer-quiet > * { pointer-events: none; }
