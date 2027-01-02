@@ -1,0 +1,48 @@
+/* Gallery page. --gf-k is the size of a folder: 1 is 340px wide. */
+.gallery-page { padding-bottom: 110px; }
+.folders { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; max-width: 1600px; margin: 0 auto; padding: 0 20px; }
+.folders .gf-root { --gf-k: .84; font-family: inherit; }
+.folders .gf-root:is([data-open], :hover, :focus-within) { z-index: 5; }
+.folders .gf-title { font-family: var(--cnl-serif); font-size: 24px; }
+.folders .gf-meta { font-family: inherit; font-size: 15px; letter-spacing: 0; color: rgb(20 20 22 / .78); }
+.folders .gf-label { max-width: 230px; }
+.folders .gf-sheet-name { font-size: 14px; }
+.folders .gf-sheet-meta { font-family: inherit; font-size: 13px; color: rgb(24 24 27 / .72); }
+.folders .gf-sheet--art .gf-sheet-meta { color: rgb(250 250 250 / .86); }
+.folders .gf-menu-item { padding: 14px; font-size: 15.5px; }
+.gallery-top .cnl-hero { padding-bottom: 66px; }
+.gallery-top .folders { padding-top: 8px; }
+/* The pictures of an open folder reach past its sides, so on a phone the fan is a little narrower to stay on the screen. */
+@media (max-width: 599px) { .folders .gf-root[data-open] { --gf-spread: 28px; --gf-fan: 4.4deg; --gf-stack: 36px; } .folders + .folders, .gallery-top + .folders { padding-top: 0; } }
+@media (min-width: 352px) { .folders .gf-root { --gf-k: .93; } }
+@media (min-width: 385px) { .folders .gf-root { --gf-k: 1; } }
+@media (hover: none) and (prefers-reduced-motion: no-preference) { .folders .gf-root[data-near]:not([data-open]) { --gf-hinge: -11deg; --gf-lift: -34px; --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; } }
+
+@media (min-width: 600px) {
+  .folders .gf-root { --gf-k: .98; }
+  .folders { gap: 24px 28px; }
+  .gallery-top + .folders { padding-top: 24px; }
+  .gallery-top:not([data-first]) .cnl-hero { padding-bottom: 60px; }
+}
+@media (min-width: 720px) {
+  .gallery-top[data-first] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 5vw, 96px); max-width: 1380px; margin: 0 auto; padding: 78px clamp(36px, 5vw, 84px) 0 clamp(24px, 4vw, 48px); }
+  .gallery-top[data-first] .folders { padding: 0; }
+  .gallery-top[data-first] .folders .gf-root { --gf-k: 1.14; }
+  /* Level with the folder itself, not with the room kept above it. */
+  .gallery-top[data-first] .cnl-hero { padding: 8% 0 0; }
+  .gallery-top[data-first] .cnl-hero-copy { align-items: flex-start; padding: 0; text-align: left; }
+  .gallery-top[data-first] .cnl-title { font-size: clamp(3.4rem, 7.2vw, 7rem); }
+}
+@media (min-width: 1024px) { .folders { gap: 30px 34px; } .folders .gf-root { --gf-k: .88; } .gallery-top[data-first] .folders .gf-root { --gf-k: 1.42; } .gallery-top + .folders { padding-top: 40px; } }
+@media (min-width: 1280px) { .folders { gap: 40px 56px; } .folders .gf-root { --gf-k: 1.06; } .gallery-top[data-first] .folders .gf-root { --gf-k: 1.66; } }
+@media (min-width: 1600px) { .folders .gf-root { --gf-k: 1.2; } .gallery-top[data-first] .folders .gf-root { --gf-k: 1.84; } }
+
+/* Chromium frosts only part of the glass once it is drawn larger than it was laid out. Above 340px the folder is therefore laid out
+   at twice the size and drawn smaller, which looks the same. Other browsers do not need this, and the last two tests leave them out. */
+@supports (zoom: 2) and (not (-moz-appearance: none)) and (not (font: -apple-system-body)) {
+  @media (min-width: 720px) { .gallery-top[data-first] .gf-stage { zoom: 2; transform: translateY(calc(27px * var(--gf-k))) scale(calc(var(--gf-k) / 2)); } }
+  @media (min-width: 1280px) { .folders .gf-stage { zoom: 2; transform: translateY(calc(27px * var(--gf-k))) scale(calc(var(--gf-k) / 2)); } }
+}
+
+/* Without JavaScript nothing tells a folder to assemble itself. */
+@media (scripting: none) { .folders .gf-root :is(.gf-back, .gf-back-rim, .gf-sheet, .gf-front, .gf-shadow) { translate: none; opacity: 1; } .folders .gf-key { display: none; } }
