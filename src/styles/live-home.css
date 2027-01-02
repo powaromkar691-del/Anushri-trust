@@ -1,0 +1,93 @@
+/* Homepage: the two places to learn, and the row of five windows. Sizes and colours come from kit.css. */
+.live-sec { max-width: 1240px; margin: 0 auto; padding: 110px 24px 40px; }
+.live-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 40px; margin-bottom: 44px; }
+.live-head .cnl-h2 { margin: 0; }
+.live-head p { max-width: 46ch; font-size: 16.5px; line-height: 1.7; color: var(--cnl-mute); }
+
+/* Two places to learn */
+.places { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6.6fr); gap: 20px; }
+.tilt { --tx: 0; --ty: 0; position: relative; perspective: 1200px; }
+.tilt-in { position: relative; display: flex; align-items: flex-end; height: 100%; min-height: 540px; padding: 18px; transform-style: preserve-3d; transform: rotateX(calc(var(--ty) * -6deg)) rotateY(calc(var(--tx) * 8deg)) scale(var(--press, 1)); transition: transform .9s var(--cnl-ease); }
+.tilt-view { position: absolute; inset: 0; }
+.tilt-view .cnl-vista-media { will-change: auto; }
+.tilt-drift { position: absolute; inset: -14px; transform: translate(calc(var(--tx) * -24px), calc(var(--ty) * -18px)); transition: transform .9s var(--cnl-ease); }
+.tilt-card { position: relative; width: min(340px, 100%); padding: 22px; border-radius: 14px; background: var(--cnl-card); color: var(--cnl-card-ink); box-shadow: 0 12px 22px -16px rgb(0 0 0 / .6), 0 0 0 1px rgb(0 0 0 / .05); transform: translateZ(calc(var(--lift, 0) * 34px)); transition: transform .9s var(--cnl-ease); }
+.tilt-card h3 { font-family: var(--cnl-serif); font-size: 31px; line-height: 1.1; letter-spacing: -.022em; }
+.tilt-card > p { margin-top: 6px; font-size: 17px; line-height: 1.45; }
+.tilt-card dl { margin: 16px 0 18px; }
+.tilt-card dl div { display: grid; grid-template-columns: 82px 1fr; padding: 11px 0; border-top: 1px solid var(--cnl-card-line); font-size: 15.5px; line-height: 1.45; }
+.tilt-card dt { color: var(--cnl-card-mute); }
+.tilt-card dd { margin: 0; text-wrap: balance; }
+.tilt.is-dark .tilt-card { --cnl-card: var(--cnl-dark); --cnl-card-ink: #f2f2ef; --cnl-card-mute: #b3b5b0; --cnl-card-line: rgb(255 255 255 / .16); }
+.tilt-link { position: absolute; inset: 0; border-radius: 14px; }
+.cnl-root .tilt-link:focus-visible { outline: 3px solid var(--cnl-agent); outline-offset: 4px; border-radius: 14px; }
+/* A two-pixel rim, lit where the mouse is: the disc moves, the mask lets only the rim through. */
+.tilt-edge { position: absolute; inset: 0; z-index: 1; overflow: hidden; padding: 2px; border-radius: inherit; opacity: 0; transition: opacity .6s; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.tilt-edge::before { content: ""; position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgb(255 255 255 / .55) 45%, transparent); transform: translate(var(--mx, 0), var(--my, 0)); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt:hover { --lift: 1; z-index: 1; }
+  .tilt:hover :is(.tilt-in, .tilt-drift, .tilt-card) { transition-duration: .4s; }
+  .tilt:hover .tilt-edge { opacity: 1; }
+  .tilt:hover .cnl-roll > span, .tilt:hover .cnl-roll::after { transform: translateY(-100%); }
+}
+@media (prefers-reduced-motion: reduce) { .tilt-in, .tilt-drift { transform: none; } }
+@media (hover: none) { .tilt:active { --press: .98; } .tilt:active .tilt-in { transition-duration: .15s; } }
+@media (max-width: 1023px) { .places { grid-template-columns: 1fr 1fr; gap: 14px; } .tilt-in { min-height: 500px; padding: 12px; } .tilt-card { width: 100%; padding: 18px; } }
+@media (max-width: 700px) {
+  .live-sec { padding: 84px 16px 24px; } .live-head { margin-bottom: 26px; padding-inline: 4px; }
+  .places { grid-template-columns: 1fr; } .tilt-in { min-height: 0; padding: 156px 10px 10px; }
+  .tilt-card dl { margin: 12px 0 14px; } .tilt-card dl div { padding: 9px 0; } .tilt-card .cnl-pill { width: 100%; height: 48px; }
+}
+
+/* The row of five, adapted from "Hover Expand Gallery" by Kedhareswer Naidu, MIT. See THIRD_PARTY.md.
+   --o0 to --o4 are how open each panel is; registering them lets the numbers themselves move. */
+@property --o0 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o1 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o2 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o3 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o4 { syntax: "<number>"; inherits: true; initial-value: 0; }
+.acc {
+  --len: 100cqi; --rail: 64px; --pad: 12px; --grow: calc(var(--len) - 5 * var(--rail)); --slide: .62s cubic-bezier(.32, .72, 0, 1);
+  --sum: calc(var(--o0) + var(--o1) + var(--o2) + var(--o3) + var(--o4));
+  container-type: inline-size; position: relative; height: 540px; overflow: clip; box-shadow: inset -1px 0 var(--cnl-line);
+  transition: --o0 var(--slide), --o1 var(--slide), --o2 var(--slide), --o3 var(--slide), --o4 var(--slide);
+}
+/* A panel always has its full size. A transform puts it in place, the next one lies over the part that is shut and the picture is clipped to what shows:
+   it looks like a growing width, but nothing is laid out again and nothing counts as a layout shift. */
+.acc-panel {
+  --open: calc(var(--own) / var(--sum)); --at: calc(var(--i) * var(--rail) + var(--grow) * var(--before) / var(--sum)); --cut: calc(var(--grow) * (1 - var(--open)));
+  position: absolute; left: 0; top: 0; width: calc(var(--rail) + var(--grow)); height: 100%; border-left: 1px solid var(--cnl-line); transform: translateX(var(--at));
+}
+.acc-pic { position: absolute; inset: 0 var(--pad) 0 var(--rail); overflow: hidden; border-radius: 14px; background: #33403f; opacity: calc(var(--open) * 5); clip-path: inset(0 var(--cut) 0 0 round 14px); }
+/* The picture slides the other way while its window opens, so it is 48px wider than the window. */
+.acc-pic > span { position: absolute; inset: 0 0 0 -48px; transform: translateX(calc((1 - var(--open)) * 48px)); } .acc-pic img { object-fit: cover; }
+.acc-btn { position: absolute; left: 0; top: 0; display: flex; flex-direction: column-reverse; align-items: center; justify-content: space-between; width: var(--rail); height: 100%; padding: 6px 0; font-family: var(--cnl-serif); font-size: 25px; line-height: 1.2; letter-spacing: -.015em; color: var(--cnl-mute); transition: color .4s; }
+.acc-btn > span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.acc-btn:hover, .acc-panel.is-on .acc-btn { color: var(--cnl-ink); }
+.acc-btn::after { content: ""; width: 15px; height: 15px; margin-top: 4px; background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat; opacity: calc(1 - var(--open) * 2); }
+.cnl-root .acc-btn:focus-visible { outline: 0; }
+.acc-btn:focus-visible > span { outline: 2px solid var(--cnl-agent); outline-offset: 5px; border-radius: 6px; }
+.acc-card { position: absolute; left: calc(var(--rail) + 18px); bottom: 18px; width: 350px; padding: 20px 22px 10px; border-radius: 14px; background: var(--cnl-card); color: var(--cnl-card-ink); box-shadow: 0 12px 22px -16px rgb(0 0 0 / .6), 0 0 0 1px rgb(0 0 0 / .05); visibility: hidden; opacity: 0; transform: translateY(16px); transition: opacity .12s, transform .12s, visibility 0s .12s; }
+.acc-panel.is-on .acc-card { visibility: visible; opacity: 1; transform: none; transition: opacity .35s .2s, transform .7s var(--cnl-ease) .2s, visibility 0s; }
+.acc-card p { font-family: var(--cnl-serif); font-size: 23px; line-height: 1.28; letter-spacing: -.012em; }
+.acc-card .text-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 4px; }
+/* On a phone or a tablet the same five panels are stacked, and the open one is tall instead of wide. */
+@media (max-width: 1023px) {
+  .acc { --len: 46rem; --pad: 16px; height: var(--len); box-shadow: inset 0 -1px var(--cnl-line); }
+  .acc-panel { width: 100%; height: calc(var(--rail) + var(--grow)); border: 0; border-top: 1px solid var(--cnl-line); transform: translateY(var(--at)); }
+  .acc-pic { inset: var(--rail) 0 var(--pad); clip-path: inset(0 0 var(--cut) 0 round 14px); } .acc-pic > span { inset: -48px 0 0; transform: translateY(calc((1 - var(--open)) * 48px)); }
+  .acc-btn { flex-direction: row; width: 100%; height: var(--rail); padding: 0 6px 0 4px; } .acc-btn > span { writing-mode: horizontal-tb; transform: none; } .acc-btn::after { margin: 0; }
+  .acc-card { left: 14px; bottom: calc(var(--pad) + 14px); }
+}
+@media (max-width: 700px) {
+  .acc { --len: 41rem; --rail: 60px; --pad: 14px; }
+  .acc-card { left: 10px; right: 10px; bottom: calc(var(--pad) + 10px); width: auto; padding: 14px 18px 4px; } .acc-card p { font-size: 20px; }
+}
+/* Without JavaScript nothing can be opened, so everything is open. */
+@media (scripting: none) {
+  .acc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px 20px; height: auto; box-shadow: none; }
+  .acc-panel { position: relative; width: auto; height: 440px; border: 0; transform: none; }
+  .acc-pic { inset: 60px 0 0; opacity: 1; clip-path: none; } .acc-pic > span { inset: 0; transform: none; }
+  .acc-btn { flex-direction: row; width: 100%; height: 60px; color: var(--cnl-ink); } .acc-btn > span { writing-mode: horizontal-tb; transform: none; } .acc-btn::after { content: none; }
+  .acc-card { left: 10px; right: 10px; bottom: 10px; width: auto; visibility: visible; opacity: 1; transform: none; }
+}
