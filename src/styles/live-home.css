@@ -1,0 +1,40 @@
+/* Homepage: the two places to learn, and the row of five windows. Sizes and colours come from kit.css. */
+.live-sec { max-width: 1240px; margin: 0 auto; padding: 110px 24px 40px; }
+.live-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 40px; margin-bottom: 44px; }
+.live-head .cnl-h2 { margin: 0; }
+.live-head p { max-width: 38ch; font-size: 16.5px; line-height: 1.7; color: var(--cnl-mute); }
+
+/* Two places to learn */
+.places { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6.6fr); gap: 20px; }
+.tilt { --tx: 0; --ty: 0; position: relative; perspective: 1200px; }
+.tilt-in { position: relative; display: flex; align-items: flex-end; height: 100%; min-height: 540px; padding: 18px; transform-style: preserve-3d; transform: rotateX(calc(var(--ty) * -6deg)) rotateY(calc(var(--tx) * 8deg)) scale(var(--press, 1)); transition: transform .9s var(--cnl-ease); }
+.tilt-view { position: absolute; inset: 0; }
+.tilt-view .cnl-vista-media { will-change: auto; }
+.tilt-drift { position: absolute; inset: -14px; transform: translate(calc(var(--tx) * -24px), calc(var(--ty) * -18px)); transition: transform .9s var(--cnl-ease); }
+.tilt-card { position: relative; width: min(340px, 100%); padding: 22px; border-radius: 14px; background: var(--cnl-card); color: var(--cnl-card-ink); box-shadow: 0 12px 22px -16px rgb(0 0 0 / .6), 0 0 0 1px rgb(0 0 0 / .05); transform: translateZ(calc(var(--lift, 0) * 34px)); transition: transform .9s var(--cnl-ease); }
+.tilt-card h3 { font-family: var(--cnl-serif); font-size: 31px; line-height: 1.1; letter-spacing: -.022em; }
+.tilt-card > p { margin-top: 6px; font-size: 17px; line-height: 1.45; }
+.tilt-card dl { margin: 16px 0 18px; }
+.tilt-card dl div { display: grid; grid-template-columns: 82px 1fr; padding: 11px 0; border-top: 1px solid var(--cnl-card-line); font-size: 15.5px; line-height: 1.45; }
+.tilt-card dt { color: var(--cnl-card-mute); }
+.tilt-card dd { margin: 0; text-wrap: balance; }
+.tilt.is-dark .tilt-card { --cnl-card: var(--cnl-dark); --cnl-card-ink: #f2f2ef; --cnl-card-mute: #b3b5b0; --cnl-card-line: rgb(255 255 255 / .16); }
+.tilt-link { position: absolute; inset: 0; border-radius: 14px; }
+.cnl-root .tilt-link:focus-visible { outline: 3px solid var(--cnl-agent); outline-offset: 4px; border-radius: 14px; }
+/* A two-pixel rim, lit where the mouse is: the disc moves, the mask lets only the rim through. */
+.tilt-edge { position: absolute; inset: 0; z-index: 1; overflow: hidden; padding: 2px; border-radius: inherit; opacity: 0; transition: opacity .6s; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.tilt-edge::before { content: ""; position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgb(255 255 255 / .55) 45%, transparent); transform: translate(var(--mx, 0), var(--my, 0)); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt:hover { --lift: 1; z-index: 1; }
+  .tilt:hover :is(.tilt-in, .tilt-drift, .tilt-card) { transition-duration: .4s; }
+  .tilt:hover .tilt-edge { opacity: 1; }
+  .tilt:hover .cnl-roll > span, .tilt:hover .cnl-roll::after { transform: translateY(-100%); }
+}
+@media (prefers-reduced-motion: reduce) { .tilt-in, .tilt-drift { transform: none; } }
+@media (hover: none) { .tilt:active { --press: .98; } .tilt:active .tilt-in { transition-duration: .15s; } }
+@media (max-width: 1023px) { .places { grid-template-columns: 1fr 1fr; gap: 14px; } .tilt-in { min-height: 500px; padding: 12px; } .tilt-card { width: 100%; padding: 18px; } }
+@media (max-width: 700px) {
+  .live-sec { padding: 84px 16px 24px; } .live-head { margin-bottom: 26px; padding-inline: 4px; }
+  .places { grid-template-columns: 1fr; } .tilt-in { min-height: 0; padding: 156px 10px 10px; }
+  .tilt-card dl { margin: 12px 0 14px; } .tilt-card dl div { padding: 9px 0; } .tilt-card .cnl-pill { width: 100%; height: 48px; }
+}

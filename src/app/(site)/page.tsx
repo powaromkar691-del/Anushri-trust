@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import TwoPlaces from "@/components/live/two-places";
 import StructuredData from "@/components/structured-data";
 import Admissions from "@/components/window/admissions";
 import Beliefs from "@/components/window/beliefs";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Vista picture="wide" className="cnl-hero-vista is-tall" position="62% 45%" priority><HeroChat /></Vista>
       </PageTop>
       <ExamMarquee />
+      <TwoPlaces />
       <Admissions />
       <Finder />
       <Story />
