@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { pictures } from "@/lib/site-content";
 import { GALLERY_BUCKET, isSupabaseConfigured } from "@/lib/supabase-config";
 import GlassFolder, { type ArtRecipe, type FolderFile } from "./glass-folder";
+import { calm } from "./live/motion";
+import PictureViewer, { type Small } from "./live/picture-viewer";
+import PictureWall, { ALL } from "./live/picture-wall";
 import { Pill } from "./window/pill";
 import { PageTop } from "./window/vista";
 
-type Item = { album: string; src: string; alt: string; caption: string; type: "image" | "video"; width: number; height: number; remote?: boolean };
+/** `credit` is optional: the small line under a caption that says whose photograph it is. */
+export type Item = { album: string; src: string; alt: string; caption: string; type: "image" | "video"; width: number; height: number; credit?: { text: string; href?: string }; remote?: boolean };
 
 const illustrative: Item[] = [
   { ...pictures.wide, album: "courtyard", caption: "The courtyard at sunrise", type: "image" },
@@ -48,17 +50,15 @@ const bringIntoView = (folder: HTMLElement | null) => {
   const above = box.top - (box.width / 340) * 62 - 76;
   const below = box.bottom + 20 - window.innerHeight;
   const by = above < 0 ? above : Math.max(0, Math.min(below, above));
-  if (by) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (by) window.scrollBy({ top: by, behavior: calm() ? "auto" : "smooth" });
 };
 
 /** Glass folders by album, then every picture. Approved Supabase uploads replace the illustrative set. */
 export default function Gallery() {
   const [approved, setApproved] = useState<Item[]>([]);
-  const [active, setActive] = useState<number | null>(null);
-  /* The picture just left, kept while it fades out. A video goes at once, so its sound stops. */
-  const [leaving, setLeaving] = useState<number | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const touchX = useRef<number | null>(null);
+  const [album, setAlbum] = useState(ALL);
+  /* The open picture: its place in an album, or in all pictures. `folder` is the one it was picked from, if any. */
+  const [viewed, setViewed] = useState<{ album: string; at: number; folder: Element | null; small: Small } | null>(null);
   const page = useRef<HTMLDivElement>(null);
   const items = approved.length ? approved : illustrative;
 
@@ -76,8 +76,9 @@ export default function Gallery() {
         src: client.storage.from(GALLERY_BUCKET).getPublicUrl(row.storage_path).data.publicUrl,
         album: row.institution, alt: row.alt_text, caption: row.caption || "", type: row.media_type === "video" ? "video" : "image", width: 1200, height: 900, remote: true
       })));
+      setAlbum(ALL);
       /* A viewer that is already open moves to the first approved picture: its old place may not exist in the new list. */
-      setActive((now) => (now === null ? now : 0));
+      setViewed((now) => now && { album: ALL, at: 0, folder: null, small: null });
     };
     fetchApproved().catch(() => { /* The illustrative pictures stay. */ });
     return () => { mounted = false; };
@@ -91,13 +92,15 @@ export default function Gallery() {
     return () => near.disconnect();
   }, [approved]);
 
-  const open = (index: number) => { setLeaving(null); setActive(index); dialog.current?.showModal(); };
-  const close = () => dialog.current?.close();
-  const show = (index: number | null) => { setLeaving(active !== null && items[active]?.type === "image" ? active : null); setActive(index); };
-  const step = (by: number) => { if (active !== null && items.length > 1) show((active + by + items.length) % items.length); };
-  const current = active === null ? null : items[active];
-
-  const shelf = albums.filter((album) => album.id !== "courtyard" || !approved.length).map((album) => ({ ...album, inside: items.filter((item) => item.album === album.id) }));
+  const inAlbum = (id: string) => (id === ALL ? items : items.filter((item) => item.album === id));
+  const copies = (item: Item, within: Element | null) => [...within?.querySelectorAll<HTMLElement>(`[data-picture="${CSS.escape(item.src)}"]`) ?? []];
+  /* The largest copy of the picture that the page has already loaded. */
+  const smallOf = (item: Item): Small => {
+    const loaded = copies(item, page.current).flatMap((copy) => copy.querySelector("img") ?? []).filter((img) => img.complete && img.naturalWidth).sort((a, b) => b.naturalWidth - a.naturalWidth)[0];
+    return loaded ? { src: loaded.currentSrc, shape: loaded.naturalWidth / loaded.naturalHeight } : null;
+  };
+  const open = (id: string, item: Item, from: Element | null = null) => setViewed({ album: id, at: inAlbum(id).indexOf(item), folder: from?.closest(".gf-root") ?? null, small: smallOf(item) });
+  const shelf = albums.filter((album) => !approved.length || !illustrative.some((item) => item.album === album.id)).map((album) => ({ ...album, inside: items.filter((item) => item.album === album.id) }));
   const filled = shelf.filter((album) => album.inside.length);
   /* While only one album has pictures, its folder opens the page at full size and the others wait below. */
   const first = filled.length === 1 ? filled[0] : undefined;
@@ -108,10 +111,10 @@ export default function Gallery() {
       : [{ name: link?.name || label, meta: "Read the page", href: link?.href }];
     return (
       <GlassFolder key={id + inside.length} label={label} files={files} appearDelay={order * 110}
-        meta={describe(inside) || "Photographs to follow"} image={id === "courtyard" ? thumb(inside[0], 640) : undefined} art={art} seed={seed}
-        action={inside.length ? "more" : "none"} menu={[{ label: "View as large pictures", onSelect: () => open(items.indexOf(inside[0])) }]}
+        meta={describe(inside) || "Photographs to follow"} image={!art && inside.length ? thumb(inside[0], 640) : undefined} art={art} seed={seed}
+        action={inside.length ? "more" : "none"} menu={[{ label: "View as large pictures", onSelect: () => open(id, inside[0]) }]}
         onOpenChange={(opened, element) => { if (opened) bringIntoView(element); }}
-        onFileSelect={(_, index) => { if (sheets[index]) open(items.indexOf(sheets[index])); }} />
+        onFileSelect={(_, index, sheet) => { if (sheets[index]) open(id, sheets[index], sheet); }} />
     );
   };
 
@@ -125,51 +128,12 @@ export default function Gallery() {
       </div>
       <div className="folders">{shelf.filter((album) => album !== first).map(folder)}</div>
 
-      <h2 className="cnl-h2 all-title" id="pictures">All pictures</h2>
-      <ul className="gallery-grid">
-        {items.map((item, index) => (
-          <li key={item.src}>
-            <button type="button" onClick={() => open(index)} aria-label={"View larger: " + (item.caption || item.alt)}>
-              {item.type === "video"
-                ? <video src={item.src} muted playsInline preload="metadata" />
-                : <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 760px) 100vw, 33vw" unoptimized={item.remote} />}
-            </button>
-            {item.caption ? <p>{item.caption}</p> : null}
-          </li>
-        ))}
-      </ul>
-
-      <dialog ref={dialog} className="lightbox" aria-label="Picture viewer" onClose={() => show(null)}
-        onKeyDown={(event) => { if (event.key === "ArrowRight") step(1); if (event.key === "ArrowLeft") step(-1); }}
-        onClick={(event) => { if (event.target === event.currentTarget) close(); }}
-        onPointerDown={(event) => { touchX.current = event.pointerType === "touch" ? event.clientX : null; }}
-        onPointerUp={(event) => {
-          if (touchX.current === null) return;
-          const moved = event.clientX - touchX.current;
-          touchX.current = null;
-          if (Math.abs(moved) > 50) step(moved < 0 ? 1 : -1);
-        }}>
-        <div className="lightbox-stage">
-          {[leaving, active].map((index, layer) => {
-            const item = index === null || (layer === 0 && index === active) ? undefined : items[index];
-            if (!item) return null;
-            const gone = layer === 0;
-            return (
-              <figure key={item.src} className={gone ? "is-leaving" : undefined} aria-hidden={gone || undefined} onAnimationEnd={gone ? () => setLeaving(null) : undefined}>
-                {item.type === "video"
-                  ? <video src={item.src} controls autoPlay playsInline />
-                  : <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="96vw" unoptimized={item.remote} />}
-              </figure>
-            );
-          })}
-        </div>
-        <div className="lightbox-bar">
-          <p aria-live="polite">{current ? `${current.caption || current.alt} (${(active ?? 0) + 1} of ${items.length})` : ""}</p>
-          <button type="button" onClick={() => step(-1)} aria-label="Previous picture"><ChevronLeft aria-hidden="true" /></button>
-          <button type="button" onClick={() => step(1)} aria-label="Next picture"><ChevronRight aria-hidden="true" /></button>
-          <button type="button" onClick={close} aria-label="Close viewer"><X aria-hidden="true" /></button>
-        </div>
-      </dialog>
+      <PictureWall items={items} albums={shelf} album={album} onAlbum={setAlbum} onPick={(index, tile) => open(album, inAlbum(album)[index], tile)} />
+      {viewed ? (
+        <PictureViewer list={inAlbum(viewed.album)} at={viewed.at} small={viewed.small} onClose={() => setViewed(null)}
+          onStep={(at) => setViewed({ ...viewed, at, small: smallOf(inAlbum(viewed.album)[at]) })}
+          placeOf={(item) => copies(item, viewed.folder ?? page.current!.querySelector(".wall"))[0] ?? null} />
+      ) : null}
     </div>
   );
 }

@@ -152,34 +152,13 @@ html:has(dialog[open]) { overflow: hidden; }
 :is(.results-field, .results-key) [data-group="1"], .results-key [data-group="1"]::before { background: #6d9080; } :is(.results-field) [data-group="2"], .results-key [data-group="2"]::before { background: #a5bbad; } .results-key [data-group] { background: none; }
 
 /* Gallery: folders, wall and viewer are in live-gallery.css */
-.all-title { max-width: 1240px; margin: 70px auto 34px; padding: 0 24px; }
-.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; max-width: 1240px; margin: 0 auto; padding: 0 24px; list-style: none; }
-.gallery-grid button { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--sand); cursor: zoom-in; } .gallery-grid :is(img, video) { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--cnl-ease); } .gallery-grid li > p { margin-top: 8px; }
-@media (hover: hover) and (pointer: fine) { .gallery-grid button:hover img { transform: scale(1.03); } }
-.lightbox { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b0b0c; color: #f2f2ef; opacity: 0; transition: opacity 240ms ease, overlay 240ms allow-discrete, display 240ms allow-discrete; touch-action: pan-y pinch-zoom; }
-.lightbox[open] { opacity: 1; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-@starting-style { .lightbox[open] { opacity: 0; } }
-.lightbox-stage { position: relative; min-height: 0; }
-.lightbox figure { position: absolute; inset: 0; margin: 0; padding: max(1rem, env(safe-area-inset-top)) 1rem 0; display: grid; place-items: center; pointer-events: none; }
-.lightbox figure { animation: picture-in .28s cubic-bezier(.23, 1, .32, 1); }
-.lightbox figure.is-leaving { animation: picture-out .2s ease both; }
-@keyframes picture-in { from { opacity: 0; transform: scale(.985); } }
-@keyframes picture-out { to { opacity: 0; } }
-.lightbox figure img, .lightbox figure video { width: 100%; height: 100%; min-height: 0; object-fit: contain; pointer-events: auto; }
-.lightbox-bar { display: flex; align-items: center; gap: .4rem; padding: .8rem max(1rem, env(safe-area-inset-right)) max(.8rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
-.lightbox-bar p { flex: 1; min-width: 0; line-height: 1.35; }
-.lightbox-bar button { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgb(255 255 255 / .25); border-radius: var(--radius); background: none; color: inherit; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
-.lightbox-bar button:active { transform: scale(.95); }
-@media (hover: hover) and (pointer: fine) { .lightbox-bar button:hover { background: #262827; } }
-
-
 
 .not-found { min-height: 60svh; display: grid; align-content: center; }
 
 @media (max-width: 1180px) { .cnl-signin { display: none; } }
 @media (max-width: 1023px) { .split { grid-template-columns: 1fr; gap: 32px; padding: 48px 24px; } .is-flipped > :first-child { order: 0; } .split-vista { height: 500px; } .split .slot { height: 340px; } .contact-in { grid-template-columns: 1fr; padding: 48px 24px; } .is-three { grid-template-columns: 1fr 1fr; } .is-three .cnl-stat:nth-child(n) { padding-left: 0; border-left: 0; } .is-three .cnl-stat:nth-child(n + 3) { border-top: 1px solid var(--cnl-line); } .cnl-canvas-vista { height: 640px; } .cnl-call-vista { height: auto; } .cnl-mem-list { min-height: 0; } }
-@media (max-width: 760px) { .prose-pair { grid-template-columns: 1fr; padding-inline: 20px; } .gallery-grid { grid-template-columns: 1fr; padding-inline: 20px; } .results-field { grid-template-columns: repeat(11, 1fr); gap: 5px; } .count-field { gap: 2px; } }
-@media (max-width: 640px) { .cnl-title .cnl-line { display: inline; overflow: visible; } .cnl-title .cnl-line-in { display: inline; animation: none; } .cnl-title { font-size: clamp(2.25rem, 10.6vw, 3rem); animation: title-up .9s var(--cnl-ease) both; text-wrap: balance; } .cnl-stat-grid:has(> :nth-child(2):last-child), .is-three { grid-template-columns: 1fr; } .is-words .cnl-stat { border-top: 1px solid var(--cnl-line); } .is-words .cnl-stat:first-child { border-top: 0; } .split { padding-inline: 16px; } .split-copy { padding-inline: 4px; } .contact-in { padding: 36px 14px; } .cnl-hero-stage { margin-top: 40px; } .cnl-hero-vista.is-tall { height: 640px; } .cnl-voice { font-size: 14.5px; } .cnl-lbl { margin-top: 12px; } .cnl-app-body { padding: 14px; } .cnl-canvas-vista { height: 620px; } .cnl-person { padding-inline: 0; } .results-section { padding-inline: 20px; } .all-title { padding-inline: 20px; } }
+@media (max-width: 760px) { .prose-pair { grid-template-columns: 1fr; padding-inline: 20px; } .results-field { grid-template-columns: repeat(11, 1fr); gap: 5px; } .count-field { gap: 2px; } }
+@media (max-width: 640px) { .cnl-title .cnl-line { display: inline; overflow: visible; } .cnl-title .cnl-line-in { display: inline; animation: none; } .cnl-title { font-size: clamp(2.25rem, 10.6vw, 3rem); animation: title-up .9s var(--cnl-ease) both; text-wrap: balance; } .cnl-stat-grid:has(> :nth-child(2):last-child), .is-three { grid-template-columns: 1fr; } .is-words .cnl-stat { border-top: 1px solid var(--cnl-line); } .is-words .cnl-stat:first-child { border-top: 0; } .split { padding-inline: 16px; } .split-copy { padding-inline: 4px; } .contact-in { padding: 36px 14px; } .cnl-hero-stage { margin-top: 40px; } .cnl-hero-vista.is-tall { height: 640px; } .cnl-voice { font-size: 14.5px; } .cnl-lbl { margin-top: 12px; } .cnl-app-body { padding: 14px; } .cnl-canvas-vista { height: 620px; } .cnl-person { padding-inline: 0; } .results-section { padding-inline: 20px; } }
 @media (prefers-reduced-motion: reduce) { .cnl-root *, .cnl-root *::before, .cnl-root *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } .cnl-person i { animation: none !important; } .cnl-track { width: auto; animation: none !important; } }
 
 /* Corrections after review */

@@ -46,3 +46,60 @@
 
 /* Without JavaScript nothing tells a folder to assemble itself. */
 @media (scripting: none) { .folders .gf-root :is(.gf-back, .gf-back-rim, .gf-sheet, .gf-front, .gf-shadow) { translate: none; opacity: 1; } .folders .gf-key { display: none; } }
+
+/* Every picture. --a, --b and --c are its share of a row on a phone, a tablet and a desk screen; --ag, --bg and --cg the gaps in that row. */
+.wall { --gap: 12px; max-width: 1368px; margin: 0 auto; padding: 76px 20px 0; }
+.wall-head { display: grid; gap: 24px; margin-bottom: 26px; }
+.wall-head .cnl-h2 { margin: 0; }
+.wall-albums { position: relative; display: flex; flex-wrap: wrap; gap: 8px; width: fit-content; }
+.wall-albums :is(button, span) { display: inline-flex; align-items: center; height: 48px; padding: 0 19px; border-radius: 999px; font-size: 16px; font-weight: 500; white-space: nowrap; }
+.wall-albums button { box-shadow: inset 0 0 0 1px rgb(17 18 17 / .2); transition: background-color .2s; }
+.wall-albums:not([data-cut]) button[aria-pressed=true] { background: #111211; color: #f7f7f5; }
+.wall-albums button:focus-visible { border-radius: 999px; }
+.wall-cut { position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 8px; color: #f7f7f5; clip-path: var(--cut, inset(0 100% 100% 0)); pointer-events: none; transition: clip-path .5s var(--cnl-ease); }
+.wall-cut span { background: #111211; }
+.wall-room { position: relative; }
+.wall-list { --share: var(--a); --gaps: var(--ag); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px var(--gap); margin: 0; padding: 0; list-style: none; }
+.wall-list li { --share: var(--a); --gaps: var(--ag); flex: none; width: calc((100% - var(--gap) * var(--gaps)) * var(--share) - .05px); }
+.wall-tile { display: block; position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: var(--sand); cursor: zoom-in; transform-origin: 0 0; }
+.wall .wall-tile:focus-visible { border-radius: 14px; }
+.wall-tile :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--cnl-ease); }
+.wall-play { position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #111211; color: #fff; }
+.wall-play svg { width: 18px; fill: currentColor; }
+.wall-list li > p { margin-top: 9px; font-size: 15.5px; line-height: 1.4; }
+.wall-list li > .wall-credit { margin-top: 2px; font-size: 14px; color: var(--cnl-mute); }
+.wall-credit a { display: inline-block; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(17 18 17 / .3); }
+.wall-leaving { position: absolute; inset: 0; pointer-events: none; }
+.wall-leaving .wall-tile { transform-origin: 50% 50%; }
+.wall-empty { display: grid; justify-items: start; gap: 14px; }
+.wall-empty .slot { width: min(100%, 520px); aspect-ratio: 3 / 2; }
+.wall-empty .text-link { padding: 12px 0; }
+@media (hover: hover) and (pointer: fine) { .wall-albums button:hover { background: var(--cnl-soft); } .wall-tile:hover img { transform: scale(1.03); } }
+@media (min-width: 600px) { .wall { --gap: 16px; padding-inline: 24px; } .wall-list { row-gap: 28px; } .wall-list li { --share: var(--b); --gaps: var(--bg); } .wall-tile, .wall .wall-tile:focus-visible { border-radius: 18px; } }
+@media (min-width: 1024px) { .wall { --gap: 20px; padding-top: 110px; } .wall-head { grid-template-columns: auto auto; align-items: center; justify-content: space-between; margin-bottom: 36px; } .wall-list { row-gap: 34px; } .wall-list li { --share: var(--c); --gaps: var(--cg); } }
+@media (scripting: none) { .wall-albums { display: none; } }
+
+/* Picture viewer */
+.viewer { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: #f2f2ef; touch-action: pan-y pinch-zoom; }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer::backdrop { background: none; }
+.viewer-shade { position: absolute; inset: 0; background: #0b0b0c; }
+.viewer-stage { position: relative; min-height: 0; }
+.viewer figure { position: absolute; inset: max(1rem, env(safe-area-inset-top)) 1rem 0; margin: 0; background: center / contain no-repeat; }
+.viewer figure :is(img, video) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.viewer figure.is-next { animation: picture-in .42s var(--cnl-ease); }
+.viewer figure.is-leaving { animation: picture-out .24s ease-out both; pointer-events: none; }
+@keyframes picture-in { from { opacity: 0; transform: translateX(calc(var(--turn) * 72px)); } }
+@keyframes picture-out { from { transform: translateX(var(--from, 0px)); } to { opacity: 0; transform: translateX(calc(var(--from, 0px) - var(--turn) * 72px)); } }
+.viewer-bar { position: relative; display: flex; align-items: center; gap: 1rem; padding: .9rem max(1rem, env(safe-area-inset-right)) max(.9rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+.viewer-keys { display: flex; gap: .5rem; order: 2; margin-left: auto; }
+.viewer-keys button { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgb(255 255 255 / .3); border-radius: 50%; transition: background-color .16s, transform .16s; }
+.viewer-keys button:active { transform: scale(.94); }
+.viewer .viewer-keys button:focus-visible { outline-color: #fff; border-radius: 50%; }
+.viewer-words { min-width: 0; line-height: 1.4; }
+.viewer-words p > span { color: rgb(242 242 239 / .74); white-space: nowrap; }
+.viewer-words .wall-credit { font-size: 14px; color: rgb(242 242 239 / .8); }
+.viewer-words .wall-credit a { padding: 8px 0; text-decoration-color: currentColor; }
+.viewer-words a:focus-visible { outline-color: #fff; }
+@media (hover: hover) and (pointer: fine) { .viewer-keys button:hover { background: #2b2d2c; } }
+@media (max-width: 599px) { .wall-albums :is(button, span) { padding: 0 15px; font-size: 15.5px; } .viewer-bar { flex-direction: column; align-items: stretch; gap: .7rem; } .viewer-keys button:last-child { margin-left: auto; } .viewer-keys { margin: 0; } }
