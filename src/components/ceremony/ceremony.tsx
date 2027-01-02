@@ -30,7 +30,7 @@ export default function Ceremony({ children }: { children: ReactNode }) {
   const cover = useRef<HTMLDivElement>(null);
   const band = useRef<HTMLButtonElement>(null);
   const scissors = useRef<ScissorsHandle>(null);
-  const cutMiddle = useRef(() => {});
+  const cutHere = useRef(() => {});
 
   useEffect(() => {
     const root = cover.current, page = site.current;
@@ -42,7 +42,9 @@ export default function Ceremony({ children }: { children: ReactNode }) {
     const listening = new AbortController();
     const on = { signal: listening.signal };
     const skip = document.querySelector(".skip-link");
-    let ribbon: Ribbon | undefined, cut = false, resizing = 0;
+    let ribbon: Ribbon | undefined, cut = false, busy = false, resizing = 0;
+    /* Where the scissors are. They wait at this resting place, set in scissors.tsx, until the mouse moves. */
+    const here = { x: window.innerWidth * 0.72, y: window.innerHeight * 0.74 };
 
     /* Set here and not in the HTML, so the page still works without JavaScript. */
     page.inert = true;
@@ -58,6 +60,9 @@ export default function Ceremony({ children }: { children: ReactNode }) {
     if (cloth) attempt(() => { ribbon = startRibbon(cloth, LINE); });
 
     const point = (x: number, y: number) => attempt(() => {
+      /* During the cut the scissors belong to the ceremony, not to the mouse. */
+      if (busy) return;
+      Object.assign(here, { x, y });
       const away = cut ? 999 : ribbon?.distance(x, y) ?? Math.abs(y - window.innerHeight * LINE);
       scissors.current?.moveTo(x, y, Math.min(1, Math.max(0, (260 - away) / 200)));
     });
@@ -82,7 +87,7 @@ export default function Ceremony({ children }: { children: ReactNode }) {
       skip?.toggleAttribute("inert", false);
       attempt(() => scissors.current?.hide());
       for (const name of ["light", "quiet", "ribbon"]) move(name, [{ opacity: 1 }, { opacity: 0 }], { duration: 500 });
-      move("open", [{ opacity: 1, scale: 1 }, { opacity: 0, scale: 1.06 }], { duration: 620, easing: "ease-in" });
+      move("open", [{ opacity: 1, scale: 1 }, { opacity: 0, scale: 1.06 }], { duration: 420, easing: "ease-in" });
       move("garland", [{ translate: "0 0" }, { translate: "0 -104%" }], { duration: 1500, delay: 120, easing: "cubic-bezier(.6, 0, .6, 1)" });
       for (const [name, side] of [["left", -1], ["right", 1]] as const) {
         /* The rail pulls the top away first and the floor end trails behind it, as heavy cloth does. */
@@ -95,15 +100,29 @@ export default function Ceremony({ children }: { children: ReactNode }) {
       if (cut) return;
       cut = true;
       root.dataset.cut = "";
+      /* The ribbon is never cut through its bow or at its very ends, so from there the scissors first glide to the place of the cut. */
+      const from = { ...here }, to = attempt(() => ribbon?.aim(x)) ?? { x, y: window.innerHeight * LINE };
+      const glide = Math.abs(to.x - from.x) > 12 ? Math.min(460, 160 + Math.hypot(to.x - from.x, to.y - from.y) * 0.7) : 0;
       /* These come first and alone: whatever fails below, the curtain opens. The blades need about 130 ms to meet, and everything else counts from there. */
-      later(3030, open);
-      later(4980, () => setOver(true));
+      later(3030 + glide, open);
+      later(4980 + glide, () => setOver(true));
 
-      const middle = window.innerHeight * LINE;
-      attempt(() => scissors.current?.moveTo(x, middle, 1));
+      busy = true;
+      if (glide) {
+        const began = performance.now();
+        const step = () => {
+          const t = Math.min(1, (performance.now() - began) / glide), k = t * t * (3 - 2 * t);
+          attempt(() => scissors.current?.moveTo(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k, 1));
+          if (t < 1 && !listening.signal.aborted) requestAnimationFrame(step);
+        };
+        step();
+        await new Promise((done) => later(glide + 30, () => done(null)));
+      }
+      attempt(() => scissors.current?.moveTo(to.x, to.y, 1));
       await Promise.race([attempt(() => scissors.current?.snip())?.catch(() => {}), new Promise((done) => later(260, () => done(null)))]);
       if (listening.signal.aborted) return;
-      const at = attempt(() => ribbon?.cut(x)) ?? { x, y: middle };
+      const at = attempt(() => ribbon?.cut(x)) ?? to;
+      later(350, () => { busy = false; });
       celebrate(at.x, at.y);
       attempt(() => {
         root.style.setProperty("--x", at.x + "px");
@@ -112,13 +131,13 @@ export default function Ceremony({ children }: { children: ReactNode }) {
       move("flash", [{ opacity: 0, scale: 0.2 }, { opacity: 1, scale: 0.7, offset: 0.14 }, { opacity: 0, scale: 1.5 }], { duration: 900, easing: "ease-out" });
       move("glow", [{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 3200, easing: "ease-in-out" });
       later(250, () => {
-        move("before", [{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: "0 -18px" }], { duration: 380, easing: "ease-in" });
+        move("before", [{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: "0 -18px" }], { duration: 300, easing: "ease-in" });
         move("hint", [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
-        move("open", [{ opacity: 0, scale: 0.9, translate: "0 26px", visibility: "visible" }, { opacity: 1, scale: 1, translate: "0 0", visibility: "visible" }], { duration: 1100, delay: 260, easing: SETTLE });
+        move("open", [{ opacity: 0, scale: 0.9, translate: "0 26px", visibility: "visible" }, { opacity: 1, scale: 1, translate: "0 0", visibility: "visible" }], { duration: 1100, delay: 320, easing: SETTLE });
       });
       later(1400, () => ribbon?.release());
     };
-    cutMiddle.current = () => void start(window.innerWidth / 2);
+    cutHere.current = () => void start(here.x);
 
     const quiet = (event: Event) => event.target instanceof Element && !!event.target.closest(".cer-quiet");
     window.addEventListener("pointermove", (event) => { if (!quiet(event)) point(event.clientX, event.clientY); }, on);
@@ -135,7 +154,7 @@ export default function Ceremony({ children }: { children: ReactNode }) {
       if (event.key === "Tab") root.dataset.keys = "";
       if ((event.key !== "Enter" && event.key !== " ") || quiet(event) || root.dataset.open !== undefined) return;
       event.preventDefault();
-      cutMiddle.current();
+      cutHere.current();
     }, on);
     window.addEventListener("resize", () => {
       window.clearTimeout(resizing);
@@ -193,7 +212,7 @@ export default function Ceremony({ children }: { children: ReactNode }) {
           </div>
           <div className="cer-flash" />
           {/* The mouse cuts on press, above. This click is the one a screen reader sends. */}
-          <button ref={band} type="button" className="cer-band" aria-label="Cut the ribbon" aria-describedby="cer-hint" onClick={(event) => { if (!event.detail) cutMiddle.current(); }} />
+          <button ref={band} type="button" className="cer-band" aria-label="Cut the ribbon" aria-describedby="cer-hint" onClick={(event) => { if (!event.detail) cutHere.current(); }} />
           <Scissors ref={scissors} />
           <div className="cer-quiet">
             <button type="button" onClick={fullScreen}>{full ? "Leave full screen" : "Full screen"}</button>

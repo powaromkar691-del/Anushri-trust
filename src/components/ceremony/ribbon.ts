@@ -249,7 +249,7 @@ const tail = (side: number): Curve => (u) => {
 };
 
 const knot: Curve = (u) => {
-  const a = (u - 0.5) * 2.9, w = 0.23 + 0.035 * Math.abs(Math.sin(a));
+  const a = (u - 0.5) * 2.6, w = 0.23 + 0.035 * Math.abs(Math.sin(a));
   return { x: 0, y: 0.31 * Math.sin(a) - 0.12, z: 0.3 * Math.cos(a) + 0.02, wx: w, wy: 0, wz: 0 };
 };
 
@@ -296,7 +296,7 @@ function tie(silk: Silk, height: number): { loops: Sprite; tails: Sprite } {
       g.shadowColor = "rgb(16 2 5 / .7)"; g.shadowBlur = h * 0.1;
       const cover = sheet(4.2 * h, 2.7 * h);
       strip(cover.pen, own, x, y, knot, -1, 0.4);
-      pleats(cover.pen, h, x, y, knot, 0, 0.8, [-0.45, 0.35]);
+      pleats(cover.pen, h, x, y, knot, 0.1, 0.8, [-0.45, 0.35]);
       pleats(cover.pen, h, x, y, knot, 1, 0.3, [-0.1, 0.6]);
       g.drawImage(cover.canvas, 0, 0);
     }),
@@ -378,10 +378,17 @@ export function startRibbon(canvas: HTMLCanvasElement, line: number): Ribbon {
     const speed = (620 * unit * STEP) / gap, carry = Math.min(0.9, speed * speed), inset = h * 0.62, below = vh * line + h * 0.6;
     since += STEP;
     for (const [from, to] of pieces) {
+      // Each node takes over some of its neighbours' speed and place, as cloth does; without it the band crumples into a zigzag.
+      let bx = X[from], by = Y[from], bu = bx - OX[from], bv = by - OY[from];
       for (let i = from; i <= to; i++) {
-        const vx = (X[i] - OX[i]) * slow, vy = (Y[i] - OY[i]) * slow;
-        OX[i] = X[i]; OY[i] = Y[i];
-        if (free[i]) { X[i] += vx; Y[i] += vy + pull; }
+        const x = X[i], y = Y[i], u = x - OX[i], v = y - OY[i], j = i < to ? i + 1 : i, inner = i > from && i < to ? 0.12 : 0;
+        const ax = X[j], ay = Y[j], au = ax - OX[j], av = ay - OY[j];
+        OX[i] = x; OY[i] = y;
+        if (free[i]) {
+          X[i] = x + (u + (bu + au - 2 * u) * 0.24) * slow + (bx + ax - 2 * x) * inner;
+          Y[i] = y + (v + (bv + av - 2 * v) * 0.24) * slow + (by + ay - 2 * y) * inner + pull;
+        }
+        bx = x; by = y; bu = u; bv = v;
       }
       for (let pass = 0; pass < PASSES; pass++) {
         if (pass % 2) for (let i = to - 1; i >= from; i--) hold(i, i + 1, L[i], false, 1);
@@ -397,12 +404,12 @@ export function startRibbon(canvas: HTMLCanvasElement, line: number): Ribbon {
         const out = from ? w - inset - X[i] : inset - X[i];
         if (from ? out < 0 : out > 0) X[i] += out * 0.02;
       }
-      // The cloth turns about its own length: a damped wave that runs in from the loose end.
+      // The cloth turns about its own length: a damped wave that runs in from the loose end and stops at the bow.
       let left = A[from];
       for (let i = from; i <= to; i++) {
         const here = A[i], right = i < to ? A[i + 1] : here, v = (here - OA[i]) * (1 - 1.5 * STEP);
         OA[i] = here;
-        if (free[i]) A[i] = here + v + (left + right - 2 * here) * carry - Math.sin(here) * 9 * STEP * STEP;
+        if (free[i] && Math.abs(M[i]) > h) A[i] = here + v + (left + right - 2 * here) * carry - Math.sin(here) * 9 * STEP * STEP;
         left = here;
       }
     }
@@ -416,15 +423,19 @@ export function startRibbon(canvas: HTMLCanvasElement, line: number): Ribbon {
   const band = (from: number, to: number) => {
     let sx = PX[from + 1] - PX[from], sy = PY[from + 1] - PY[from], size = Math.sqrt(sx * sx + sy * sy) || 1;
     sx /= size; sy /= size;
+    let lit = light(PA[from], Math.atan2(sy, sx), M[from]);
     for (let i = from; i < to; i++) {
       const x0 = PX[i], y0 = PY[i], x1 = PX[i + 1], y1 = PY[i + 1], end = i + 2 <= to ? i + 2 : to;
       const length = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)) || 1;
       let ex = PX[end] - x0, ey = PY[end] - y0;
       size = Math.sqrt(ex * ex + ey * ey) || 1; ex /= size; ey /= size;
-      const bend = Math.abs(sx * ey - sy * ex), a0 = PA[i], a1 = PA[i + 1];
-      const parts = clamp(Math.ceil(((bend + Math.abs(Math.cos(a1) - Math.cos(a0))) * h) / 2 / 0.8), 2, 10), over = (bend / parts) * h * 0.5 + 0.8, cloth = (M[i + 1] - M[i]) / parts;
+      const bend = Math.abs(sx * ey - sy * ex), a0 = PA[i], a1 = PA[i + 1], next = light(a1, Math.atan2(ey, ex), M[i + 1]);
+      // As many slices as it takes to keep steps in the edge under a pixel and steps in the light out of sight.
+      const parts = clamp(Math.ceil(Math.max(((bend + Math.abs(Math.cos(a1) - Math.cos(a0))) * h) / 1.6, (Math.abs(next - lit) * silk.levels) / 2.4)), 1, 10), over = (bend / parts) * h * 0.5 + 0.8, cloth = (M[i + 1] - M[i]) / parts;
+      // What hangs below the screen costs nothing.
+      const seen = Math.min(y0, y1) < vh + h;
       let qx = x0, qy = y0;
-      for (let j = 1; j <= parts; j++) {
+      for (let j = 1; seen && j <= parts; j++) {
         const u = j / parts, v = 1 - u, mid = u - 0.5 / parts;
         // Hermite curve through the nodes, so the edge stays round between them.
         const nx = j === parts ? x1 : x0 * (1 + 2 * u) * v * v + x1 * u * u * (3 - 2 * u) + length * (sx * u * v * v - ex * u * u * v);
@@ -433,10 +444,10 @@ export function startRibbon(canvas: HTMLCanvasElement, line: number): Ribbon {
         const d = Math.sqrt(dx * dx + dy * dy) || 1, a = a0 + (a1 - a0) * mid, c = Math.cos(a), at = M[i] + cloth * (j - 1);
         dx /= d; dy /= d;
         const wide = (c < 0 ? -1 : 1) * Math.max(0.05, Math.abs(c)) * h * 0.5;
-        slice(g, silk, dpr, qx, qy, nx, ny, -dy * wide, dx * wide, at, cloth, i === from && j === 1 ? 0 : over, i === to - 1 && j === parts ? 0 : over, light(a, Math.atan2(dy, dx), at), c < 0);
+        slice(g, silk, dpr, qx, qy, nx, ny, -dy * wide, dx * wide, at, cloth, i === from && j === 1 ? 0 : over, i === to - 1 && j === parts ? 0 : over, lit + (next - lit) * mid, c < 0);
         qx = nx; qy = ny;
       }
-      sx = ex; sy = ey;
+      sx = ex; sy = ey; lit = next;
     }
   };
 
@@ -445,16 +456,21 @@ export function startRibbon(canvas: HTMLCanvasElement, line: number): Ribbon {
     s.setTransform(1, 0, 0, 1, 0, 0);
     s.clearRect(0, 0, shade.canvas.width, shade.canvas.height);
     s.setTransform(k, 0, 0, k, 0, 0);
-    s.lineWidth = h * 0.96; s.lineJoin = "round";
-    for (const [from, to] of pieces) {
+    // Short strokes that overlap, so the shadow narrows where the cloth stands on edge.
+    let top = Infinity, low = -Infinity;
+    for (const [from, to] of pieces) for (let i = from; i < to; i += 2) {
+      top = Math.min(top, PY[i]); low = Math.max(low, PY[i]);
+      s.lineWidth = h * (0.1 + 0.86 * Math.abs(Math.cos(PA[i])));
       s.beginPath();
-      s.moveTo(PX[from], PY[from]);
-      for (let i = from + 1; i <= to; i++) s.lineTo(PX[i], PY[i]);
+      s.moveTo(PX[i], PY[i]);
+      for (let j = i + 1; j <= Math.min(to, i + 3); j++) s.lineTo(PX[j], PY[j]);
       s.stroke();
     }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const first = Math.max(0, Math.floor((top - h) * k)), rows = Math.min(shade.canvas.height, Math.ceil((low + h) * k)) - first;
+    if (rows <= 0) return;
     g.globalAlpha = 0.34;
-    g.drawImage(shade.canvas, h * 0.05, h * 0.16, shade.canvas.width * SMALL, shade.canvas.height * SMALL);
+    g.drawImage(shade.canvas, 0, first, shade.canvas.width, rows, h * 0.05, first * SMALL + h * 0.16, shade.canvas.width * SMALL, rows * SMALL);
     g.globalAlpha = 1;
   };
 
@@ -525,7 +541,7 @@ export function startRibbon(canvas: HTMLCanvasElement, line: number): Ribbon {
         const side = from ? 1 : -1, f = Math.exp(-Math.abs(M[i] - M[k]) / (h * 1.5));
         if (!free[i]) continue;
         OX[i] -= side * 620 * unit * f * STEP; OY[i] += 520 * unit * f * STEP;
-        OA[i] -= side * 12 * Math.sqrt(f) * STEP;
+        if (M[i] * M[k] > 0 && Math.abs(M[i]) > h) OA[i] -= side * 17 * Math.sqrt(f) * STEP;
       }
       return point;
     },
