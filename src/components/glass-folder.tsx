@@ -59,6 +59,8 @@ export type FolderFile = {
   image?: string
   /** Rendered as a link when the folder is open. */
   href?: string
+  /** Written to `data-picture`, so the page can find this sheet again. */
+  id?: string
 }
 
 export type FolderMenuItem = {
@@ -93,10 +95,10 @@ export type GlassFolderProps = {
   labelPlacement?: "bottom-left" | "top-left" | "top-right"
   open?: boolean
   defaultOpen?: boolean
-  onOpenChange?: (open: boolean) => void
+  onOpenChange?: (open: boolean, folder: HTMLElement | null) => void
   /** Called when a file is chosen while the folder is open. */
-  onFileSelect?: (file: FolderFile, index: number) => void
-  /** Width in px. Everything else scales with it; the height is 0.96 × width. */
+  onFileSelect?: (file: FolderFile, index: number, sheet: HTMLElement) => void
+  /** Width in px. Everything else scales with it; the height is 0.96 × width. Leave it out to set the size in CSS with --gf-k, where 1 is 340px. */
   width?: number
   /** Assemble itself the first time it scrolls into view. */
   appear?: boolean
@@ -545,7 +547,7 @@ export default function GlassFolder({
   defaultOpen = false,
   onOpenChange,
   onFileSelect,
-  width = 340,
+  width,
   appear = true,
   appearDelay = 0,
   className,
@@ -570,14 +572,14 @@ export default function GlassFolder({
   const setOpen = React.useCallback(
     (next: boolean) => {
       if (openProp === undefined) setOpenState(next)
-      onOpenChange?.(next)
+      onOpenChange?.(next, rootRef.current)
     },
     [openProp, onOpenChange],
   )
   const [menuOpen, setMenuOpen] = React.useState(false)
   const [entered, setEntered] = React.useState(!appear)
 
-  const k = width / W
+  const k = (width ?? W) / W
   const density = Math.min(1.5, Math.max(1, typeof window === "undefined" ? 1 : window.devicePixelRatio || 1)) * k
 
   // ---- entrance: assemble the first time the folder is on screen ----------
@@ -720,10 +722,10 @@ export default function GlassFolder({
       data-open={open || undefined}
       data-entered={entered || undefined}
       data-place={labelPlacement}
-      style={{ width, height: (H + HEADROOM) * k, ...style }}
+      style={{ ...(width ? { "--gf-k": k } : null), ...style } as React.CSSProperties}
     >
       <style>{GF_CSS}</style>
-      <div className="gf-stage" style={{ transform: "translateY(" + HEADROOM * k + "px) scale(" + k + ")" }}>
+      <div className="gf-stage">
         <div className="gf-tilt">
           <div className="gf-shadow" aria-hidden="true" />
 
@@ -763,7 +765,7 @@ export default function GlassFolder({
               type="button"
               className="gf-hit"
               aria-expanded={open}
-              aria-label={(open ? "Close " : "Open ") + label + ", " + count + (count === 1 ? " item" : " items")}
+              aria-label={(open ? "Close " : "Open ") + label + ", " + metaLine}
               onClick={() => {
                 setMenuOpen(false)
                 setOpen(!open)
@@ -816,6 +818,7 @@ export default function GlassFolder({
                 </>
               )
               const common = {
+                "data-picture": file.id,
                 className: "gf-sheet" + (picture ? " gf-sheet--art" : "") + (id === dropped ? " gf-sheet--drop" : ""),
                 style: {
                   "--gf-slot": slot,
@@ -829,11 +832,11 @@ export default function GlassFolder({
               return (
                 <div key={id} role="listitem" className="gf-sheet-slot">
                   {file.href ? (
-                    <a {...common} href={file.href} onClick={() => onFileSelect?.(file, start + v)}>
+                    <a {...common} href={file.href} onClick={(e) => onFileSelect?.(file, start + v, e.currentTarget)}>
                       {inner}
                     </a>
                   ) : (
-                    <button {...common} type="button" onClick={() => onFileSelect?.(file, start + v)}>
+                    <button {...common} type="button" onClick={(e) => onFileSelect?.(file, start + v, e.currentTarget)}>
                       {inner}
                     </button>
                   )}
@@ -904,6 +907,8 @@ export default function GlassFolder({
 
 const GF_CSS = `
 .gf-root {
+  width: calc(${W}px * var(--gf-k, 1));
+  height: calc(${H + HEADROOM}px * var(--gf-k, 1));
   --gf-px: 0;
   --gf-py: 0;
   --gf-ease: cubic-bezier(.2, .8, .2, 1);
@@ -935,6 +940,7 @@ const GF_CSS = `
   width: 340px;
   height: 272px;
   transform-origin: 0 0;
+  transform: translateY(calc(${HEADROOM}px * var(--gf-k, 1))) scale(var(--gf-k, 1));
 }
 .gf-tilt {
   position: absolute;

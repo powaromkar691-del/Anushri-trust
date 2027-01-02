@@ -1,0 +1,106 @@
+/* Gallery page. --gf-k is the size of a folder: 1 is 340px wide. */
+.gallery-page { padding-bottom: 110px; }
+.folders { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; max-width: 1600px; margin: 0 auto; padding: 0 20px; }
+.folders .gf-root { --gf-k: .84; font-family: inherit; }
+.folders .gf-root:is([data-open], :hover, :focus-within) { z-index: 5; }
+.folders .gf-title { font-family: var(--cnl-serif); font-size: 24px; }
+.folders .gf-meta { font-family: inherit; font-size: 15px; letter-spacing: 0; color: rgb(20 20 22 / .78); }
+.folders .gf-label { max-width: 230px; }
+.folders .gf-sheet-name { font-size: 14px; }
+.folders .gf-sheet-meta { font-family: inherit; font-size: 13px; color: rgb(24 24 27 / .72); }
+.folders .gf-sheet--art .gf-sheet-meta { color: rgb(250 250 250 / .86); }
+.folders .gf-menu-item { padding: 14px; font-size: 15.5px; }
+.gallery-top .cnl-hero { padding-bottom: 66px; }
+.gallery-top .folders { padding-top: 8px; }
+/* The pictures of an open folder reach past its sides, so on a phone the fan is a little narrower to stay on the screen. */
+@media (max-width: 599px) { .folders .gf-root[data-open] { --gf-spread: 28px; --gf-fan: 4.4deg; --gf-stack: 36px; } .folders + .folders, .gallery-top + .folders { padding-top: 0; } }
+@media (min-width: 352px) { .folders .gf-root { --gf-k: .93; } }
+@media (min-width: 385px) { .folders .gf-root { --gf-k: 1; } }
+@media (hover: none) and (prefers-reduced-motion: no-preference) { .folders .gf-root[data-near]:not([data-open]) { --gf-hinge: -11deg; --gf-lift: -34px; --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; } }
+
+@media (min-width: 600px) {
+  .folders .gf-root { --gf-k: .98; }
+  .folders { gap: 24px 28px; }
+  .gallery-top + .folders { padding-top: 24px; }
+  .gallery-top:not([data-first]) .cnl-hero { padding-bottom: 60px; }
+}
+@media (min-width: 720px) {
+  .gallery-top[data-first] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 5vw, 96px); max-width: 1380px; margin: 0 auto; padding: 78px clamp(36px, 5vw, 84px) 0 clamp(24px, 4vw, 48px); }
+  .gallery-top[data-first] .folders { padding: 0; }
+  .gallery-top[data-first] .folders .gf-root { --gf-k: 1.14; }
+  /* Level with the folder itself, not with the room kept above it. */
+  .gallery-top[data-first] .cnl-hero { padding: 8% 0 0; }
+  .gallery-top[data-first] .cnl-hero-copy { align-items: flex-start; padding: 0; text-align: left; }
+  .gallery-top[data-first] .cnl-title { font-size: clamp(3.4rem, 7.2vw, 7rem); }
+}
+@media (min-width: 1024px) { .folders { gap: 30px 34px; } .folders .gf-root { --gf-k: .88; } .gallery-top[data-first] .folders .gf-root { --gf-k: 1.42; } .gallery-top + .folders { padding-top: 40px; } }
+@media (min-width: 1280px) { .folders { gap: 40px 56px; } .folders .gf-root { --gf-k: 1.06; } .gallery-top[data-first] .folders .gf-root { --gf-k: 1.66; } }
+@media (min-width: 1600px) { .folders .gf-root { --gf-k: 1.2; } .gallery-top[data-first] .folders .gf-root { --gf-k: 1.84; } }
+
+/* Chromium frosts only part of the glass once it is drawn larger than it was laid out. Above 340px the folder is therefore laid out
+   at twice the size and drawn smaller, which looks the same. Other browsers do not need this, and the last two tests leave them out. */
+@supports (zoom: 2) and (not (-moz-appearance: none)) and (not (font: -apple-system-body)) {
+  @media (min-width: 720px) { .gallery-top[data-first] .gf-stage { zoom: 2; transform: translateY(calc(27px * var(--gf-k))) scale(calc(var(--gf-k) / 2)); } }
+  @media (min-width: 1280px) { .folders .gf-stage { zoom: 2; transform: translateY(calc(27px * var(--gf-k))) scale(calc(var(--gf-k) / 2)); } }
+}
+
+/* Without JavaScript nothing tells a folder to assemble itself, and with reduced motion it should not have to. */
+@media (scripting: none) { .gallery-page .folders .gf-root :is(.gf-back, .gf-back-rim, .gf-sheet, .gf-front, .gf-shadow) { translate: none; opacity: 1; } .folders .gf-key { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gallery-page .folders .gf-root :is(.gf-back, .gf-back-rim, .gf-sheet, .gf-front, .gf-shadow, .gf-key) { translate: none; scale: none; opacity: 1; } }
+
+/* Every picture. --a, --b and --c are its share of a row on a phone, a tablet and a desk screen; --ag, --bg and --cg the gaps in that row. */
+.wall { --gap: 12px; max-width: 1368px; margin: 0 auto; padding: 76px 20px 0; }
+.wall-head { display: grid; gap: 24px; margin-bottom: 26px; }
+.wall-head .cnl-h2 { margin: 0; }
+.wall-albums { position: relative; display: flex; flex-wrap: wrap; gap: 8px; width: fit-content; }
+.wall-albums :is(button, span) { display: inline-flex; align-items: center; height: 48px; padding: 0 19px; border-radius: 999px; font-size: 16px; font-weight: 500; white-space: nowrap; }
+.wall-albums button { box-shadow: inset 0 0 0 1px rgb(17 18 17 / .2); transition: background-color .2s; }
+.wall-albums:not([data-cut]) button[aria-pressed=true] { background: #111211; color: #f7f7f5; }
+.wall-albums button:focus-visible { border-radius: 999px; }
+.wall-cut { position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 8px; color: #f7f7f5; clip-path: var(--cut, inset(0 100% 100% 0)); pointer-events: none; transition: clip-path .5s var(--cnl-ease); }
+.wall-cut span { background: #111211; }
+.wall-room { position: relative; }
+.wall-list { --share: var(--a); --gaps: var(--ag); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px var(--gap); margin: 0; padding: 0; list-style: none; }
+.wall-list li { --share: var(--a); --gaps: var(--ag); flex: none; width: calc((100% - var(--gap) * var(--gaps)) * var(--share) - .05px); }
+.wall-tile { display: block; position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: var(--sand); cursor: zoom-in; transform-origin: 0 0; }
+.wall .wall-tile:focus-visible { border-radius: 14px; }
+.wall-tile :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--cnl-ease); }
+.wall-play { position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #111211; color: #fff; }
+.wall-play svg { width: 18px; fill: currentColor; }
+.wall-list li > p { margin-top: 9px; font-size: 15.5px; line-height: 1.4; }
+.wall-list li > .wall-credit { margin-top: 2px; font-size: 14px; color: var(--cnl-mute); }
+.wall-credit a { display: inline-block; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(17 18 17 / .3); }
+.wall-leaving { position: absolute; inset: 0; pointer-events: none; }
+.wall-leaving .wall-tile { transform-origin: 50% 50%; }
+.wall-empty { display: grid; justify-items: start; gap: 14px; }
+.wall-empty .slot { width: min(100%, 520px); aspect-ratio: 3 / 2; }
+.wall-empty .text-link { padding: 12px 0; }
+@media (hover: hover) and (pointer: fine) { .wall-albums button:hover { background: var(--cnl-soft); } .wall-tile:hover img { transform: scale(1.03); } }
+@media (min-width: 600px) { .wall { --gap: 16px; padding-inline: 24px; } .wall-list { row-gap: 28px; } .wall-list li { --share: var(--b); --gaps: var(--bg); } .wall-tile, .wall .wall-tile:focus-visible { border-radius: 18px; } }
+@media (min-width: 1024px) { .wall { --gap: 20px; padding-top: 110px; } .wall-head { grid-template-columns: auto auto; align-items: center; justify-content: space-between; margin-bottom: 36px; } .wall-list { row-gap: 34px; } .wall-list li { --share: var(--c); --gaps: var(--cg); } }
+@media (scripting: none) { .wall-albums { display: none; } }
+
+/* Picture viewer */
+.viewer { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: #f2f2ef; touch-action: pan-y pinch-zoom; }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer::backdrop { background: none; }
+.viewer-shade { position: absolute; inset: 0; background: #0b0b0c; }
+.viewer-stage { position: relative; min-height: 0; }
+.viewer figure { position: absolute; inset: max(1rem, env(safe-area-inset-top)) 1rem 0; margin: 0; background: center / contain no-repeat; }
+.viewer figure :is(img, video) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.viewer figure.is-next { animation: picture-in .42s var(--cnl-ease); }
+.viewer figure.is-leaving { animation: picture-out .24s ease-out both; pointer-events: none; }
+@keyframes picture-in { from { opacity: 0; transform: translateX(calc(var(--turn) * 72px)); } }
+@keyframes picture-out { from { transform: translateX(var(--from, 0px)); } to { opacity: 0; transform: translateX(calc(var(--from, 0px) - var(--turn) * 72px)); } }
+.viewer-bar { position: relative; display: flex; align-items: center; gap: 1rem; padding: .9rem max(1rem, env(safe-area-inset-right)) max(.9rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+.viewer-keys { display: flex; gap: .5rem; order: 2; margin-left: auto; }
+.viewer-keys button { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgb(255 255 255 / .3); border-radius: 50%; transition: background-color .16s, transform .16s; }
+.viewer-keys button:active { transform: scale(.94); }
+.viewer .viewer-keys button:focus-visible { outline-color: #fff; border-radius: 50%; }
+.viewer-words { min-width: 0; line-height: 1.4; }
+.viewer-words p > span { color: rgb(242 242 239 / .74); white-space: nowrap; }
+.viewer-words .wall-credit { font-size: 14px; color: rgb(242 242 239 / .8); }
+.viewer-words .wall-credit a { padding: 8px 0; text-decoration-color: currentColor; }
+.viewer-words a:focus-visible { outline-color: #fff; }
+@media (hover: hover) and (pointer: fine) { .viewer-keys button:hover { background: #2b2d2c; } }
+@media (max-width: 599px) { .wall-albums :is(button, span) { padding: 0 15px; font-size: 15.5px; } .viewer-bar { flex-direction: column; align-items: stretch; gap: .7rem; } .viewer-keys button:last-child { margin-left: auto; } .viewer-keys { margin: 0; } }
