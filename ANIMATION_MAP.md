@@ -15,6 +15,7 @@ The headline and the main window move in but do not fade in. Starting them trans
 | Story player | Waveform and words follow the voice. Sound is off until asked for | First view | Does not start by itself |
 | Counters | Count up | First view | Final value |
 | Beliefs | Move on every 7 seconds; pause on hover, focus or off screen | Automatic | Click only |
+| Our Work cards | Each picture card arrives tilted and lands flat while the ones below tip back, shrink and darken | Scroll; not on screens under 500px high | Plain list |
 | Other windows | Open from a smaller frame | Scroll | Still |
 | Giant name | Rises | Scroll | Still |
 | Glass folders | Lean, lift and fan their files | Hover, click | Instant |
