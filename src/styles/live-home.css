@@ -38,3 +38,57 @@
   .places { grid-template-columns: 1fr; } .tilt-in { min-height: 0; padding: 156px 10px 10px; }
   .tilt-card dl { margin: 12px 0 14px; } .tilt-card dl div { padding: 9px 0; } .tilt-card .cnl-pill { width: 100%; height: 48px; }
 }
+
+/* The row of five, adapted from "Hover Expand Gallery" by Kedhareswer Naidu, MIT. See THIRD_PARTY.md.
+   --o0 to --o4 are how open each panel is; registering them lets the numbers themselves move. */
+@property --o0 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o1 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o2 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o3 { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --o4 { syntax: "<number>"; inherits: true; initial-value: 0; }
+.acc {
+  --len: 100cqi; --rail: 64px; --pad: 12px; --grow: calc(var(--len) - 5 * var(--rail)); --slide: .62s cubic-bezier(.32, .72, 0, 1);
+  --sum: calc(var(--o0) + var(--o1) + var(--o2) + var(--o3) + var(--o4));
+  container-type: inline-size; position: relative; height: 540px; overflow: clip; box-shadow: inset -1px 0 var(--cnl-line);
+  transition: --o0 var(--slide), --o1 var(--slide), --o2 var(--slide), --o3 var(--slide), --o4 var(--slide);
+}
+/* A panel always has its full size. A transform puts it in place, the next one lies over the part that is shut and the picture is clipped to what shows:
+   it looks like a growing width, but nothing is laid out again and nothing counts as a layout shift. */
+.acc-panel {
+  --open: calc(var(--own) / var(--sum)); --at: calc(var(--i) * var(--rail) + var(--grow) * var(--before) / var(--sum)); --cut: calc(var(--grow) * (1 - var(--open)));
+  position: absolute; left: 0; top: 0; width: calc(var(--rail) + var(--grow)); height: 100%; border-left: 1px solid var(--cnl-line); transform: translateX(var(--at));
+}
+.acc-btn { position: absolute; inset: 0; width: 100%; }
+.acc-pic { position: absolute; inset: 0 var(--pad) 0 var(--rail); overflow: hidden; border-radius: 14px; background: #33403f; opacity: calc(var(--open) * 5); clip-path: inset(0 var(--cut) 0 0 round 14px); }
+/* The picture slides the other way while its window opens. */
+.acc-pic img { object-fit: cover; transform: translateX(calc((1 - var(--open)) * 48px)) scale(1.02); }
+.acc-label { position: absolute; left: 0; top: 0; display: flex; flex-direction: column-reverse; align-items: center; justify-content: space-between; width: var(--rail); height: 100%; padding: 6px 0; font-family: var(--cnl-serif); font-size: 25px; line-height: 1.2; letter-spacing: -.015em; color: var(--cnl-mute); transition: color .4s; }
+.acc-label > span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.acc-btn:hover .acc-label, .acc-panel.is-on .acc-label { color: var(--cnl-ink); }
+.acc-label::after { content: ""; width: 15px; height: 15px; margin-top: 4px; background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat; opacity: calc(1 - var(--open) * 2); }
+.cnl-root .acc-btn:focus-visible { outline: 0; }
+.acc-btn:focus-visible .acc-label > span { outline: 2px solid var(--cnl-agent); outline-offset: 5px; border-radius: 6px; }
+.acc-card { position: absolute; left: calc(var(--rail) + 18px); bottom: 18px; width: 350px; padding: 20px 22px 10px; border-radius: 14px; background: var(--cnl-card); color: var(--cnl-card-ink); box-shadow: 0 30px 70px -30px rgb(0 0 0 / .6), 0 0 0 1px rgb(0 0 0 / .05); visibility: hidden; opacity: 0; transform: translateY(16px); transition: opacity .12s, transform .12s, visibility 0s .12s; }
+.acc-panel.is-on .acc-card { visibility: visible; opacity: 1; transform: none; transition: opacity .35s .2s, transform .7s var(--cnl-ease) .2s, visibility 0s; }
+.acc-card p { font-family: var(--cnl-serif); font-size: 23px; line-height: 1.28; letter-spacing: -.012em; }
+.acc-card .text-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 4px; }
+/* On a phone or a tablet the same five panels are stacked, and the open one is tall instead of wide. */
+@media (max-width: 1023px) {
+  .acc { --len: 46rem; --pad: 16px; height: var(--len); box-shadow: inset 0 -1px var(--cnl-line); }
+  .acc-panel { width: 100%; height: calc(var(--rail) + var(--grow)); border: 0; border-top: 1px solid var(--cnl-line); transform: translateY(var(--at)); }
+  .acc-pic { inset: var(--rail) 0 var(--pad); clip-path: inset(0 0 var(--cut) 0 round 14px); } .acc-pic img { transform: translateY(calc((1 - var(--open)) * 48px)) scale(1.02); }
+  .acc-label { flex-direction: row; width: 100%; height: var(--rail); padding: 0 6px 0 4px; } .acc-label > span { writing-mode: horizontal-tb; transform: none; } .acc-label::after { margin: 0; }
+  .acc-card { left: 14px; bottom: calc(var(--pad) + 14px); }
+}
+@media (max-width: 700px) {
+  .acc { --len: 41rem; --rail: 60px; --pad: 14px; }
+  .acc-card { left: 10px; right: 10px; bottom: calc(var(--pad) + 10px); width: auto; padding: 14px 18px 4px; } .acc-card p { font-size: 20px; }
+}
+/* Without JavaScript nothing can be opened, so everything is open. */
+@media (scripting: none) {
+  .acc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px 20px; height: auto; box-shadow: none; }
+  .acc-panel { position: relative; width: auto; height: 440px; border: 0; transform: none; }
+  .acc-pic { inset: 60px 0 0; opacity: 1; clip-path: none; } .acc-pic img { transform: none; }
+  .acc-label { flex-direction: row; width: 100%; height: 60px; color: var(--cnl-ink); } .acc-label > span { writing-mode: horizontal-tb; transform: none; } .acc-label::after { content: none; }
+  .acc-card { left: 10px; right: 10px; bottom: 10px; width: auto; visibility: visible; opacity: 1; transform: none; }
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import PhotoAccordion from "@/components/live/photo-accordion";
 import TwoPlaces from "@/components/live/two-places";
 import StructuredData from "@/components/structured-data";
 import Admissions from "@/components/window/admissions";
@@ -35,6 +36,7 @@ export default function HomePage() {
         { value: 1000, suffix: "+", label: "Students guided by the Academy" },
         { value: 10, suffix: "+", label: "Years of teaching experience" }
       ]} />
+      <PhotoAccordion />
       <Beliefs />
     </>
   );
