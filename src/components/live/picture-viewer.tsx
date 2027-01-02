@@ -91,7 +91,7 @@ export default function PictureViewer({ list, at, small, placeOf, onStep, onClos
   const step = (by: number, from = 0) => {
     if (!many || closing.current) return;
     setTurn(by);
-    setLeft(item.type === "image" ? { item, from } : null);
+    setLeft(item.type === "image" && !calm() ? { item, from } : null);
     onStep((at + by + list.length) % list.length);
   };
 

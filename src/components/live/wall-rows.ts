@@ -20,7 +20,9 @@ export function wallRows(shapes: number[], rhythm: number[], least: number): Pla
       for (let end = i + 1; end <= Math.min(shapes.length, i + 5); end++) {
         sum += shapes[end - 1];
         if (sum < least && end < shapes.length) continue;
-        const cost = Math.log(sum / wanted) ** 2 + best[end][(beat + 1) % beats].cost;
+        /* Where there is width for company, a picture on its own in a row looks forgotten. */
+        const lonely = end === i + 1 && least > 1 ? 0.4 : 0;
+        const cost = Math.log(sum / wanted) ** 2 + lonely + best[end][(beat + 1) % beats].cost;
         if (cost < pick.cost) pick = { cost, end };
       }
       return pick;
@@ -30,7 +32,9 @@ export function wallRows(shapes: number[], rhythm: number[], least: number): Pla
   for (let i = 0, beat = 0; i < shapes.length; beat = (beat + 1) % beats) {
     const { end } = best[i][beat];
     const row = shapes.slice(i, end);
-    const sum = Math.max(least, row.reduce((total, shape) => total + shape, 0));
+    const total = row.reduce((so, shape) => so + shape, 0);
+    /* Nearly full is stretched to full: a small gap at the end would look like a mistake. */
+    const sum = total > least * 0.85 ? total : least;
     places.push(...row.map((shape) => ({ part: shape / sum, gaps: row.length - 1 })));
     i = end;
   }

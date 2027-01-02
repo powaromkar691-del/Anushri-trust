@@ -44,8 +44,9 @@
   @media (min-width: 1280px) { .folders .gf-stage { zoom: 2; transform: translateY(calc(27px * var(--gf-k))) scale(calc(var(--gf-k) / 2)); } }
 }
 
-/* Without JavaScript nothing tells a folder to assemble itself. */
-@media (scripting: none) { .folders .gf-root :is(.gf-back, .gf-back-rim, .gf-sheet, .gf-front, .gf-shadow) { translate: none; opacity: 1; } .folders .gf-key { display: none; } }
+/* Without JavaScript nothing tells a folder to assemble itself, and with reduced motion it should not have to. */
+@media (scripting: none) { .gallery-page .folders .gf-root :is(.gf-back, .gf-back-rim, .gf-sheet, .gf-front, .gf-shadow) { translate: none; opacity: 1; } .folders .gf-key { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gallery-page .folders .gf-root :is(.gf-back, .gf-back-rim, .gf-sheet, .gf-front, .gf-shadow, .gf-key) { translate: none; scale: none; opacity: 1; } }
 
 /* Every picture. --a, --b and --c are its share of a row on a phone, a tablet and a desk screen; --ag, --bg and --cg the gaps in that row. */
 .wall { --gap: 12px; max-width: 1368px; margin: 0 auto; padding: 76px 20px 0; }
